@@ -39,7 +39,7 @@ export default function InteriYOURProject() {
       <section className="project-hero">
         <div className="project-container">
           <h1>InteriYOUR Design</h1>
-          <p>UX/UI design for an interior design mobile app. Features user interviews, surveys, personas, wireframes, and a fully interactive Figma prototype.</p>
+          <p>UX case study for an interior design mobile app. Features user interviews, surveys, personas, wireframes, and a fully interactive Figma prototype.</p>
 
         </div>
       </section>
@@ -59,6 +59,24 @@ export default function InteriYOURProject() {
             <br />
             <p>
               <strong>Research & Validation:</strong> The project was built on extensive user research, including interviews with diverse users (from architects to graphic designers) and surveys that showed 80% of people have redecorated in the past 5-10 years, but almost no one has hired an interior designer due to cost and time constraints. The research validated strong interest in AR technology for interior design.
+            </p>
+          </div>
+        </section>
+
+        {/* Team & Role */}
+        <section>
+          <h2 className="project-section-title">Team <span>&amp; Role</span></h2>
+          <div className="project-overview">
+            <p>
+              <strong>Team:</strong> 2 (UX Designer &amp; Graphic Designer)
+            </p>
+            <br />
+            <p>
+              <strong>My role:</strong> UX research, personas, user journeys, sketches and wireframes. I later independently designed and built the full interactive prototype in Figma.
+            </p>
+            <br />
+            <p>
+              <strong>Collaborator:</strong> Graphic Designer (illustrations and visual design)
             </p>
           </div>
         </section>
@@ -85,7 +103,7 @@ export default function InteriYOURProject() {
             <div className="project-feature-card">
               <h3>1</h3>
               <h4>User Research & Interviews</h4>
-              <p>Conducted in-depth interviews with 5 users (architects, designers, busy professionals) and surveys with 80% homeowners to understand their decorating challenges, preferences, and pain points.</p>
+              <p>Conducted in-depth interviews with 5 users (architects, designers, busy professionals) and surveys showing 80% of respondents own their homes, to understand their decorating challenges, preferences, and pain points.</p>
             </div>
             <div className="project-feature-card">
               <h3>2</h3>
@@ -110,11 +128,11 @@ export default function InteriYOURProject() {
           <h2 className="project-section-title">Full <span>Documentation</span></h2>
           <div className="project-pdf-section">
             <p>
-              The complete UX/UI design documentation includes executive summary, user interviews, surveys, personas, user flows, journey maps, wireframes with 5 rounds of iteration, and the final prototype.
+              The complete UX case study includes executive summary, user interviews, surveys, personas, user flows, journey maps, wireframes with 5 rounds of iteration, and the final prototype.
             </p>
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <a 
-                href="/InteriYOUR-Design.pdf" 
+                href="/interiYour/InteriYOUR-Design_UX-Case-Study.pdf" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="project-btn project-btn-dark"
@@ -129,7 +147,7 @@ export default function InteriYOURProject() {
         <section>
           <h2 className="project-section-title">Built <span>With</span></h2>
           <div className="project-tech-stack">
-            {['Figma', 'User Interviews', 'Surveys', 'Personas', 'Wireframes', 'User Flows', 'Journey Maps', 'AR Technology', 'UX/UI Design'].map((tech, index) => (
+            {['Figma', 'User Interviews', 'Surveys', 'Personas', 'Wireframes', 'User Flows', 'Journey Maps', 'AR Concept Design', 'UX/UI Design'].map((tech, index) => (
               <span key={index} className="project-tech-item">{tech}</span>
             ))}
           </div>
