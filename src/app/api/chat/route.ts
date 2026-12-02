@@ -30,7 +30,7 @@ function getResponse(message: string): string {
   
   // INTERIYOUR project (specific)
   if (m.includes('interiyour') || m.includes('interior design')) {
-    return "InteriYOUR Design is a UX/UI design final project for an interior design app. It includes user interviews, surveys, personas, user flows, journey maps, wireframes, and a final prototype.\n\nView PDF: [https://www.mahsa.website/InteriYOUR-Design_Final-Project.pdf](https://www.mahsa.website/InteriYOUR-Design_Final-Project.pdf)";
+    return "InteriYOUR Design is a UX case study for an interior design mobile app. It includes user interviews, surveys, personas, user flows, journey maps, five rounds of wireframe iteration, and an interactive Figma prototype.\n\nView project: [https://www.mahsa.website/projects/interiyour](https://www.mahsa.website/projects/interiyour)\n\nView PDF: [https://www.mahsa.website/interiYour/InteriYOUR-Design_UX-Case-Study.pdf](https://www.mahsa.website/interiYour/InteriYOUR-Design_UX-Case-Study.pdf)";
   }
   
   // KANBA project
@@ -55,8 +55,8 @@ function getResponse(message: string): string {
       "[https://www.mahsa.website/projects/kanba](https://www.mahsa.website/projects/kanba)\n\n" +
       "Course Platform Analytics - Survey platform for visualizing student course preferences\n" +
       "[https://www.mahsa.website/projects/course-analytics](https://www.mahsa.website/projects/course-analytics)\n\n" +
-      "InteriYOUR Design - UX/UI design project for an interior design app\n" +
-      "[https://www.mahsa.website/InteriYOUR-Design_Final-Project.pdf](https://www.mahsa.website/InteriYOUR-Design_Final-Project.pdf)\n\n" +
+      "InteriYOUR Design - UX case study for an interior design mobile app\n" +
+      "[https://www.mahsa.website/projects/interiyour](https://www.mahsa.website/projects/interiyour)\n\n" +
       "Interactive Robot Patrol - JavaScript animation with dynamic robot behavior\n\n" +
       "MCCP (Maximum Circular Coverage Problem) - Sliding Circle algorithm achieving 94% accuracy, 99% faster\n" +
       "[https://www.mahsa.website/projects/mccp](https://www.mahsa.website/projects/mccp)\n\n" +
@@ -66,9 +66,11 @@ function getResponse(message: string): string {
   // WORK EXPERIENCE
   if (m.includes('experience') || m.includes('work') || m.includes('job') || m.includes('career') || m.includes('employment')) {
     return "Mahsa's work experience includes:\n\n" +
-      "Full-Stack Developer at UGTS\n   Develops full-stack applications with React, backend integrations, custom APIs, performance optimization, and automation.\n\n" +
-      "Full-Stack Developer at Unibuild\n   Built responsive apps with React.js, Node.js, Express, RESTful APIs, refactored legacy code, and led code reviews.\n\n" +
-      "UX/UI Developer at Campus Support\n   Designed interactive interfaces, conducted usability testing, and built reusable UI components.";
+      "Design Engineer at UGTS\n   Designs and builds web experiences end to end, from UX research and UI design to front-end development, and leads the NurKin project.\n\n" +
+      "Web Designer at Unibuild\n   Designed and managed the company website, improved its layout and user experience, maintained content through the CMS, and supported marketing campaigns.\n\n" +
+      "Web Designer at UGTS (2018–2021)\n   Designed and managed the organization's websites and supported its marketing.\n\n" +
+      "Web Designer at CI Employment\n   Designed and managed the company website and supported its marketing.\n\n" +
+      "Multimedia Developer at Campus Support\n   Created visual designs for an educational platform used by universities and colleges.";
   }
   
   // TECHNICAL SKILLS
