@@ -68,9 +68,9 @@ function getResponse(message: string): string {
     return "Mahsa's work experience includes:\n\n" +
       "Design Engineer at UGTS\n   Designs and builds web experiences end to end, from UX research and UI design to front-end development, and leads the NurKin project.\n\n" +
       "Web Designer at Unibuild\n   Designed and managed the company website, improved its layout and user experience, maintained content through the CMS, and supported marketing campaigns.\n\n" +
+      "Multimedia Developer at Campus Support\n   Created visual designs for an educational platform used by universities and colleges.\n\n" +
       "Web Designer at UGTS (2018–2021)\n   Designed and managed the organization's websites and supported its marketing.\n\n" +
-      "Web Designer at CI Employment\n   Designed and managed the company website and supported its marketing.\n\n" +
-      "Multimedia Developer at Campus Support\n   Created visual designs for an educational platform used by universities and colleges.";
+      "Web Designer at CI Employment\n   Designed and managed the company website and supported its marketing.";
   }
   
   // TECHNICAL SKILLS
