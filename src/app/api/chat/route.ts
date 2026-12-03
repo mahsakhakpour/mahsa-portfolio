@@ -156,10 +156,10 @@ function getResponse(message: string): string {
   if (m.includes('skill') || m.includes('technolog') || m.includes('tech stack')) {
     return "Mahsa's skills include:\n\n" +
       "Design: UX research, user interviews, personas, journey mapping, wireframing, prototyping, usability testing, visual design, interaction and motion design\n\n" +
-      "Design tools: Figma, Canva, Photoshop\n\n" +
       "Front-end: JavaScript, TypeScript, React, Next.js, Angular, HTML5, CSS3, Tailwind CSS\n\n" +
-      "Workflow: Git, GitHub\n\n" +
-      "Also familiar with: Node.js, Express, REST APIs, MongoDB, Python";
+      "Design tools: Figma, Canva, Photoshop\n\n" +
+      "Back-end (used in projects): Node.js, Express, REST APIs, MongoDB, Python\n\n" +
+      "Workflow: Git, GitHub";
   }
 
   // REACT
