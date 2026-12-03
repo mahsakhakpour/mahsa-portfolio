@@ -158,13 +158,6 @@ body.dark .design-title {
   border: 1px solid var(--border-color);
 }
 
-.grid-item.square:hover,
-.grid-item.rect:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 32px var(--shadow);
-  border-color: var(--accent);
-}
-
 /* Grid Media */
 .grid-media {
   width: 100%;
@@ -174,10 +167,6 @@ body.dark .design-title {
   transition: transform 0.5s ease;
 }
 
-.grid-item.square:hover .grid-media,
-.grid-item.rect:hover .grid-media {
-  transform: scale(1.02);
-}
 
 /* Modal */
 .modal {

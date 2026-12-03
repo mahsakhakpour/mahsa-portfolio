@@ -142,11 +142,6 @@ body {
   margin-left: 16px;
 }
 
-.theme-toggle:hover {
-  background: rgba(255,255,255,0.3);
-  transform: rotate(15deg);
-}
-
 /* Header */
 .main-header {
   display: flex;
@@ -174,9 +169,6 @@ body {
   transition: transform 0.3s ease;
 }
 
-.logo:hover {
-  transform: scale(1.05);
-}
 
 .site-name {
   font-weight: 700;
@@ -305,8 +297,6 @@ body {
 .dropdownLink:hover {
   background: var(--dropdown-hover-bg) !important;
   color: var(--dropdown-hover-text) !important;
-  padding-left: 28px;
-  transform: scale(1.02) translateX(4px);
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
 
@@ -369,11 +359,6 @@ body {
   height: 28px;
   color: white;
   fill: white;
-}
-
-.footer-links a:hover {
-  background: rgba(255, 255, 255, 0.4);
-  transform: translateY(-4px);
 }
 
 /* Hero */
@@ -449,9 +434,6 @@ body.dark .hero h1 {
   transition: transform 0.5s ease;
 }
 
-.about-photo:hover {
-  transform: scale(1.02);
-}
 
 .about-text {
   flex: 1;
@@ -654,11 +636,6 @@ body.dark .hero h1 {
   border: 1px solid var(--border-color);
 }
 
-.offer-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 30px 50px -15px var(--shadow);
-  border-color: var(--accent);
-}
 
 .offer-icon {
   font-size: 3.5rem;
@@ -668,9 +645,6 @@ body.dark .hero h1 {
   display: inline-block;
 }
 
-.offer-card:hover .offer-icon {
-  transform: scale(1.1) rotate(5deg);
-}
 
 .offer-card h3 {
   margin-bottom: 15px;
@@ -737,11 +711,6 @@ body.dark .hero h1 {
   box-shadow: 0 8px 15px -5px var(--shadow);
 }
 
-.cta-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 25px -5px var(--shadow);
-}
-
 /* ==================== CHAT STYLES - WIDER WITH VISIBLE BUTTONS ==================== */
 .chat-floating-button {
   position: fixed;
@@ -762,11 +731,6 @@ body.dark .hero h1 {
   justify-content: center;
 }
 
-.chat-floating-button:hover {
-  transform: scale(1.1);
-  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-}
-
 .chat-floating-button svg {
   width: 28px;
   height: 28px;
@@ -778,9 +742,6 @@ body.dark .chat-floating-button {
   box-shadow: 0 4px 15px rgba(0,0,0,0.4);
 }
 
-body.dark .chat-floating-button:hover {
-  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-}
 
 .chat-badge {
   position: absolute;
@@ -876,11 +837,6 @@ body.dark .chat-floating-button:hover {
   transition: all 0.3s ease;
 }
 
-.chat-modal-close:hover {
-  background: rgba(255,255,255,0.3);
-  transform: rotate(90deg);
-}
-
 .chat-messages {
   flex: 1;
   overflow-y: auto;
@@ -924,12 +880,6 @@ body.dark .chat-floating-button:hover {
   cursor: pointer;
   color: var(--text-primary);
   transition: all 0.3s ease;
-}
-
-.suggested-btn:hover {
-  background: var(--accent);
-  color: white;
-  transform: translateY(-2px);
 }
 
 .message-user {
@@ -1003,11 +953,6 @@ body.dark .chat-floating-button:hover {
   white-space: nowrap;
 }
 
-.chat-send-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-}
-
 /* CLEAR BUTTON - GREEN LIKE SEND BUTTON */
 .chat-clear-btn {
   padding: 14px 24px;
@@ -1020,14 +965,6 @@ body.dark .chat-floating-button:hover {
   font-size: 0.95rem;
   transition: all 0.3s ease;
   white-space: nowrap;
-}
-
-.chat-clear-btn:hover {
-  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-  border-color: transparent;
 }
 
 /* ==================== RESPONSIVE ==================== */
@@ -1347,5 +1284,64 @@ body.dark .dropdownLink:hover {
   .hero, .about, .summary, .skills, .offer, .contact {
     padding-left: 12px;
     padding-right: 12px;
+  }
+}
+
+/* ==================== SHARED HOVER FOR CLICKABLE ITEMS ==================== */
+/* The only hover effect on the site: a shadow in light mode, a light glow with a
+   thin light border in dark mode. Non-clickable items get no hover effect. */
+:root {
+  --hover-shadow-light: 0 4px 14px rgba(0, 0, 0, 0.25);
+  --hover-glow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 4px 16px rgba(255, 255, 255, 0.18);
+  --hover-shadow: var(--hover-shadow-light);
+}
+
+body.dark {
+  --hover-shadow: var(--hover-glow);
+}
+
+/* Areas that are dark in both themes, where a dark shadow can't be seen */
+header,
+.footer,
+.chat-modal-header,
+.mccp-container {
+  --hover-shadow: var(--hover-glow);
+}
+
+/* !important so the hover shadow wins over each item's own resting shadow,
+   such as body.dark .chat-floating-button */
+.project-card:hover,
+.cta-button:hover,
+.project-btn-primary:hover,
+.project-btn-secondary:hover,
+.project-btn-outline:hover,
+.project-btn-dark:hover,
+.website-card:hover,
+.grid-item:hover,
+.contact-links a:hover,
+.contact-form button:hover:not(:disabled),
+.footer-links a:hover,
+header button:hover,
+.theme-toggle:hover,
+.chat-floating-button:hover,
+.chat-modal-close:hover,
+.suggested-btn:hover,
+.chat-send-btn:hover,
+.chat-clear-btn:hover,
+.media-image:hover,
+.media-video:hover,
+.popup-close:hover,
+.btn-primary:hover:not(:disabled),
+.btn-secondary:hover {
+  box-shadow: var(--hover-shadow) !important;
+  cursor: pointer;
+}
+
+/* Turn off transitions for people who ask their system for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }

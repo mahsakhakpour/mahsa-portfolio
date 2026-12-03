@@ -174,13 +174,6 @@ img, video {
   border: 1px solid var(--border-color);
 }
 
-.contact-links a:hover {
-  background: var(--accent);
-  color: white;
-  transform: translateY(-3px);
-  border-color: var(--accent);
-}
-
 /* Contact Form */
 .contact-form {
   background: var(--offer-card-bg);
@@ -245,16 +238,6 @@ img, video {
   background: rgba(255,255,255,0.2);
   transform: translate(-50%, -50%);
   transition: width 0.6s, height 0.6s;
-}
-
-.contact-form button:hover:not(:disabled)::before {
-  width: 300px;
-  height: 300px;
-}
-
-.contact-form button:hover:not(:disabled) {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 25px -5px var(--shadow);
 }
 
 .contact-form button:disabled {

@@ -157,9 +157,6 @@ body.dark .page-title {
   transition: transform 0.6s ease;
 }
 
-.website-card:hover::before {
-  transform: translateX(100%);
-}
 
 .website-card::after {
   content: '';
@@ -174,17 +171,6 @@ body.dark .page-title {
   pointer-events: none;
 }
 
-.website-card:hover::after {
-  opacity: 0.1;
-}
-
-.website-card:hover {
-  transform: translateY(-8px) scale(1.05);
-  box-shadow: 0 25px 40px -15px var(--shadow);
-  border-color: var(--accent);
-  background: var(--card-hover-bg);
-  color: var(--accent);
-}
 
 @media (max-width: 768px) {
   .websites-page {

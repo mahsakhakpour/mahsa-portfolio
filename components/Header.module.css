@@ -27,7 +27,6 @@
   transition: transform 0.3s ease;
 }
 
-.logo:hover { transform: scale(1.05); }
 
 .siteName {
   font-weight: 700;
@@ -121,7 +120,6 @@ body.dark .siteName {
 .dropdownLink:hover {
   background: var(--dropdown-hover-bg) !important;
   color: var(--dropdown-hover-text) !important;
-  padding-left: 26px;
 }
 
 .themeToggle {
@@ -139,7 +137,6 @@ body.dark .siteName {
   margin-left: 16px;
 }
 
-.themeToggle:hover { transform: rotate(15deg); }
 
 .mobileToggle {
   display: none;

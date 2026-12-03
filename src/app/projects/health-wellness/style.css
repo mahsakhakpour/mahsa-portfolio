@@ -17,6 +17,7 @@
 
 /* Hero Section */
 .project-hero {
+  --hover-shadow: inherit;
   background: #f3f4f6;
   color: #1f2937;
   padding: 4rem 0;
@@ -151,10 +152,6 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.project-feature-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
-}
 
 .project-page.dark .project-feature-card {
   background: #1f2937;
@@ -210,18 +207,12 @@
   transition: all 0.2s ease;
 }
 
-.project-tech-item:hover {
-  background: #e5e7eb;
-}
 
 .project-page.dark .project-tech-item {
   background: #374151;
   color: #e5e7eb;
 }
 
-.project-page.dark .project-tech-item:hover {
-  background: #4b5563;
-}
 
 /* Links Section */
 .project-links {
@@ -281,29 +272,16 @@
   border: none;
 }
 
-.project-btn-primary:hover {
-  background: #0f766e;
-  transform: translateY(-2px);
-}
-
 .project-btn-dark {
   background: #1f2937;
   color: white;
   border: none;
 }
 
-.project-btn-dark:hover {
-  background: #374151;
-  transform: translateY(-2px);
-}
-
 .project-page.dark .project-btn-dark {
   background: #374151;
 }
 
-.project-page.dark .project-btn-dark:hover {
-  background: #4b5563;
-}
 
 /* Responsive */
 @media (max-width: 768px) {

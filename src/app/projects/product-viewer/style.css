@@ -39,6 +39,7 @@ body.dark .project-page {
 }
 
 .project-hero {
+  --hover-shadow: var(--hover-glow);
   background: linear-gradient(135deg, #0f172a 0%, #10b981 100%);
   color: white;
   padding: 4rem 0;
@@ -94,20 +95,10 @@ body.dark .project-page {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.project-btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-}
-
 .project-btn-secondary {
   background: rgba(255, 255, 255, 0.2);
   color: white;
   backdrop-filter: blur(8px);
-}
-
-.project-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
 }
 
 .project-section-title {
@@ -153,11 +144,6 @@ body.dark .project-page {
   transition: all 0.3s ease;
 }
 
-.project-feature-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 32px var(--project-shadow);
-  border-color: #10b981;
-}
 
 .project-feature-card h3 {
   font-size: 2.5rem;
@@ -242,11 +228,6 @@ body.dark .project-iframe-wrapper {
   transition: all 0.3s ease;
 }
 
-.project-tech-item:hover {
-  border-color: #10b981;
-  color: #10b981;
-  transform: translateY(-2px);
-}
 
 /* Responsive */
 @media (max-width: 768px) {

@@ -97,10 +97,6 @@ body {
   font-weight: 600;
 }
 
-.hero-link:hover {
-  opacity: 0.8;
-}
-
 .hero-tags {
   display: flex;
   flex-wrap: wrap;
@@ -120,10 +116,6 @@ body {
   transition: all 0.2s ease;
 }
 
-.hero-tags span:hover {
-  opacity: 0.8;
-  transform: scale(1.02);
-}
 
 /* Media Gallery */
 .media-gallery {
@@ -142,10 +134,6 @@ body {
   backdrop-filter: blur(10px);
 }
 
-.media-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent-primary);
-}
 
 .media-title {
   padding: 12px 16px;
@@ -166,10 +154,6 @@ body {
   height: auto;
   border-radius: 10px;
   transition: opacity 0.3s ease;
-}
-
-.media-image:hover {
-  opacity: 0.9;
 }
 
 .media-video {
@@ -242,12 +226,6 @@ body {
   justify-content: center;
   border-radius: 50%;
   transition: all 0.2s ease;
-}
-
-.popup-close:hover {
-  background: rgba(255, 255, 255, 0.25);
-  border-color: rgba(255, 255, 255, 0.6);
-  transform: scale(1.1);
 }
 
 @keyframes popupFadeIn {
@@ -386,21 +364,10 @@ input[type="number"]::-webkit-outer-spin-button {
   flex: 1;
 }
 
-.btn-primary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: var(--glow-accent);
-}
-
 .btn-secondary {
   background: transparent;
   color: var(--accent-primary);
   border: 2px solid var(--accent-primary);
-}
-
-.btn-secondary:hover {
-  background: var(--accent-primary);
-  color: #0a0e27;
-  transform: translateY(-2px);
 }
 
 .btn-primary:disabled {
@@ -515,10 +482,6 @@ body.dark .info-box {
   transition: transform 0.3s ease;
 }
 
-.simple-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent-primary);
-}
 
 .step-num {
   width: 40px;

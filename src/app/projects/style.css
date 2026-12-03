@@ -125,8 +125,6 @@ img, video {
 
 /* No hover effects at all */
 .project-card:hover {
-  box-shadow: 0 8px 24px var(--shadow);
-  border-color: var(--border-color);
   transform: none !important;
 }
 
@@ -189,10 +187,6 @@ img, video {
 }
 
 /* No hover animation on title */
-.project-card:hover .project-title::after {
-  width: 50%;
-  left: 25%;
-}
 
 /* ========== THEME VARIABLES ========== */
 :root {
