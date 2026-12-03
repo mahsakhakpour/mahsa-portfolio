@@ -95,6 +95,18 @@ function getResponse(message: string): string {
       "View gallery: [https://www.mahsa.website/my-designs](https://www.mahsa.website/my-designs)";
   }
 
+  // HIRING / AVAILABILITY (checked before the work experience and design answers)
+  const aboutHer = /\b(she|her|mahsa)\b/.test(m);
+  if (
+    /\b(hire|hiring|recruit|recruiting|opportunity|opportunities|availability)\b/.test(m) ||
+    (hasWord('available') && aboutHer) ||
+    /\bopen (to|for)\b/.test(m) ||
+    /\bopen (role|roles|position|positions)\b/.test(m) ||
+    /\blooking for (a |an |new )?(job|jobs|role|roles|position|positions|work)\b/.test(m)
+  ) {
+    return "Yes! Mahsa is open to Design Engineer and UX/UI design roles where she can design and build user-centred products. The best way to reach her is by email at mahsa54@gmail.com or on LinkedIn: [https://linkedin.com/in/mahsakhakpour](https://linkedin.com/in/mahsakhakpour)";
+  }
+
   // WORK EXPERIENCE for job titles (checked before the design answer)
   if (m.includes('web designer') || m.includes('multimedia')) {
     return workExperience;
