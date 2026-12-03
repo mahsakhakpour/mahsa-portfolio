@@ -22,74 +22,143 @@ export async function POST(req: Request) {
 
 function getResponse(message: string): string {
   const m = message.toLowerCase();
-  
-  // COURSE ANALYTICS project (specific)
-  if (m.includes('course analytics') || m.includes('survey platform')) {
-    return "Course Platform Analytics is a full-stack survey platform for collecting and visualizing student preferences for course platforms. Built with Next.js, TypeScript, Tailwind CSS, React Query, Recharts, and LocalStorage API.\n\nView project: [https://www.mahsa.website/projects/course-analytics](https://www.mahsa.website/projects/course-analytics)";
-  }
-  
+
+  // Matches a whole word only, so "age" doesn't match "page" or "image"
+  const hasWord = (word: string) => new RegExp(`\\b${word}\\b`).test(m);
+
+  const workExperience = "Mahsa's work experience includes:\n\n" +
+    "Design Engineer at UGTS\n   Designs and builds web experiences end to end, from UX research and UI design to front-end development, and leads the NurKin project.\n\n" +
+    "Web Designer at Unibuild\n   Designed and managed the company website, improved its layout and user experience, maintained content through the CMS, and supported marketing campaigns.\n\n" +
+    "Multimedia Developer at Campus Support\n   Created visual designs for an educational platform used by universities and colleges.\n\n" +
+    "Web Designer at UGTS\n   Designed and managed the organization's websites and supported its marketing.\n\n" +
+    "Web Designer at CI Employment\n   Designed and managed the company website and supported its marketing.";
+
   // INTERIYOUR project (specific)
   if (m.includes('interiyour') || m.includes('interior design')) {
-    return "InteriYOUR Design is a UX case study for an interior design mobile app. It includes user interviews, surveys, personas, user flows, journey maps, five rounds of wireframe iteration, and an interactive Figma prototype.\n\nView project: [https://www.mahsa.website/projects/interiyour](https://www.mahsa.website/projects/interiyour)\n\nView PDF: [https://www.mahsa.website/interiYour/InteriYOUR-Design_UX-Case-Study.pdf](https://www.mahsa.website/interiYour/InteriYOUR-Design_UX-Case-Study.pdf)";
+    return "InteriYOUR Design is a UX/UI case study for a mobile app that lets people become their own interior designers using augmented reality.\n\n" +
+      "Mahsa worked on a two-person team with a graphic designer. Her role was UX research, personas, user journeys, sketches and wireframes, and she later designed and built the full interactive prototype in Figma on her own.\n\n" +
+      "The process included interviews with 5 users and a survey, 4 personas, journey maps and user flows, and 5 rounds of wireframe testing and iteration on the photo capture, space recognition and saving flows, ending in a high-fidelity Figma prototype.\n\n" +
+      "View project: [https://www.mahsa.website/projects/interiyour](https://www.mahsa.website/projects/interiyour)\n\n" +
+      "View PDF: [https://www.mahsa.website/interiYour/InteriYOUR-Design_UX-Case-Study.pdf](https://www.mahsa.website/interiYour/InteriYOUR-Design_UX-Case-Study.pdf)";
   }
-  
+
+  // NURKIN project (specific)
+  if (m.includes('nurkin') || m.includes('health') || m.includes('wellness')) {
+    return "NurKin is a family health record platform for children with special needs. Parents and caregivers keep medications, appointments, therapy goals, care team members and the child's profile in one place.\n\n" +
+      "The design centres on a dashboard that shows the most important information at a glance, quick modal forms that update instantly, and interactive sliders and progress bars that make therapy progress easy to see. Mahsa leads the project.\n\n" +
+      "Built with Next.js, TypeScript, Tailwind CSS and shadcn/ui, with sign-in through NextAuth.js and data stored with Prisma and SQLite.\n\n" +
+      "View project: [https://www.mahsa.website/projects/health-wellness](https://www.mahsa.website/projects/health-wellness)";
+  }
+
+  // PRODUCT VIEWER project (specific)
+  if (m.includes('product viewer') || m.includes('3d') || m.includes('360')) {
+    return "Product Viewer is an interactive 360° product viewer and product page. It explores how people could inspect a product online the way they would in a store, by dragging the product itself instead of clicking through photos.\n\n" +
+      "Mahsa designed the interaction and interface, then built it in vanilla JavaScript, CSS and HTML with no external libraries. Design decisions include drag-to-rotate with momentum so the product feels like it has weight, zoom with a visible zoom level, and a reveal animation that signals the product is interactive.\n\n" +
+      "View project: [https://www.mahsa.website/projects/product-viewer](https://www.mahsa.website/projects/product-viewer)";
+  }
+
+  // CONSTRUCTION ANALYTICS project (specific)
+  if (m.includes('construction')) {
+    return "Construction Analytics is a feedback tool and dashboard for collecting and exploring client preferences and locations for construction project types.\n\n" +
+      "It includes a simple feedback form with real-time validation, a dashboard of cards, progress bars and a pie chart that make trends easy to spot, a colour-coded interactive map of project locations, and CSV export.\n\n" +
+      "Built with Next.js, TypeScript, Tailwind CSS, Recharts and Leaflet with OpenStreetMap.\n\n" +
+      "View project: [https://www.mahsa.website/projects/construction-analytics](https://www.mahsa.website/projects/construction-analytics)";
+  }
+
+  // COURSE ANALYTICS project (specific)
+  if (m.includes('course analytics') || m.includes('survey platform')) {
+    return "Course Platform Analytics is a survey and dashboard for collecting and visualizing student preferences for course platforms.\n\n" +
+      "The survey form uses clear labels, simple radio buttons, instant validation feedback and a success message, and the results appear right away in dashboard cards, progress bars and a colour-coded pie chart. The layout is fully responsive.\n\n" +
+      "Built with Next.js, TypeScript, Tailwind CSS, Recharts and Framer Motion.\n\n" +
+      "View project: [https://www.mahsa.website/projects/course-analytics](https://www.mahsa.website/projects/course-analytics)";
+  }
+
   // KANBA project
   if (m.includes('kanba')) {
-    return "Kanba is Mahsa's full-stack Learning Management System (LMS) built with React, TypeScript, Redux, Bootstrap, Node.js, Express.js, and MongoDB. Features include course management, assignment distribution, timed quizzes with server-side validation, automated grading, comprehensive gradebook with weighted calculations, role-based access, and performance optimization.\n\nView project: [https://www.mahsa.website/projects/kanba](https://www.mahsa.website/projects/kanba)";
+    return "Kanba is a learning management system (LMS) for students, faculty and administrators.\n\n" +
+      "Its interface includes a personalized dashboard with course cards and a recent activity feed, course modules with drag-and-drop reordering and publish controls, assignments with due dates and submission tracking, and a grade book that shows progress in real time.\n\n" +
+      "The front end is built with React, Redux and Bootstrap, backed by a Node.js, Express and MongoDB API.\n\n" +
+      "View project: [https://www.mahsa.website/projects/kanba](https://www.mahsa.website/projects/kanba)";
   }
-  
+
   // MCCP project
   if (m.includes('mccp')) {
-    return "MCCP (Maximum Circular Coverage Problem) is Mahsa's capstone project featuring a novel Sliding Circle algorithm integrated with DBSCAN. It achieves 94% accuracy and 99% faster execution speed. Applications include optimizing 5G tower installations, locating traffic lights, positioning mobile ambulance hubs, and selecting optimal spots for food truck parking.\n\nView project: [https://www.mahsa.website/projects/mccp](https://www.mahsa.website/projects/mccp)";
+    return "MCCP (Maximum Circular Coverage Problem) is Mahsa's capstone project. It uses DBSCAN clustering and a Sliding Circle algorithm to find where a circle covers the most points.\n\n" +
+      "It achieves 94% accuracy and 99% faster execution than brute force. Applications include optimizing 5G tower installations, locating traffic lights, positioning mobile ambulance hubs, and selecting spots for food truck parking.\n\n" +
+      "Mahsa built an interactive visualization in Next.js and TypeScript that shows how the algorithm works and compares its accuracy and speed against a brute-force search. The algorithm itself runs in Python with FastAPI.\n\n" +
+      "View project: [https://www.mahsa.website/projects/mccp](https://www.mahsa.website/projects/mccp)";
   }
-  
-  // Robot Patrol project
-  if (m.includes('robot')) {
-    return "Interactive Robot Patrol is a JavaScript animation project featuring dynamic robot behavior with smooth motion control using requestAnimationFrame, boundary detection, and event-driven interaction. It demonstrates advanced DOM manipulation and modular robot components with synchronized CSS keyframe animations.";
+
+  // MY DESIGNS gallery (specific)
+  if (m.includes('my designs') || m.includes('design samples') || m.includes('media samples')) {
+    return "Mahsa's Design & Media Samples page is a gallery of her visual design and motion work, including images and short videos.\n\n" +
+      "View gallery: [https://www.mahsa.website/my-designs](https://www.mahsa.website/my-designs)";
   }
-  
+
+  // WORK EXPERIENCE for job titles (checked before the design answer)
+  if (m.includes('web designer') || m.includes('multimedia')) {
+    return workExperience;
+  }
+
+  // DESIGN / UX / UI / FIGMA
+  if (/\bdesign/.test(m) || hasWord('ux') || hasWord('ui') || m.includes('figma') || m.includes('prototyp') || m.includes('wirefram') || m.includes('user research') || m.includes('usability')) {
+    return "Mahsa is a Design Engineer: a designer who codes. Her process:\n\n" +
+      "1. Understand the problem. Research, user interviews, personas and journey maps define who the product is for and what they need.\n\n" +
+      "2. Structure before pixels. Information architecture, user flows and wireframes give a product clarity before it gets visual polish.\n\n" +
+      "3. Prototype and refine. Figma prototypes and working builds make ideas real early, so they can be tried, questioned and improved.\n\n" +
+      "4. Build with purpose. She builds the final interface herself in React, Next.js and TypeScript, so what's designed is what ships.\n\n" +
+      "Good examples are InteriYOUR Design, a full UX case study with a Figma prototype, and Product Viewer, where she designed and built the interaction.\n\n" +
+      "InteriYOUR Design: [https://www.mahsa.website/projects/interiyour](https://www.mahsa.website/projects/interiyour)\n\n" +
+      "Product Viewer: [https://www.mahsa.website/projects/product-viewer](https://www.mahsa.website/projects/product-viewer)\n\n" +
+      "Design & Media Samples: [https://www.mahsa.website/my-designs](https://www.mahsa.website/my-designs)";
+  }
+
   // GENERAL PROJECT QUESTION
   if (m.includes('project') || m.includes('portfolio')) {
-    return "Mahsa's featured projects:\n\n" +
-      "Kanba (Interactive University Learning Platform) - Full-stack LMS with React, TypeScript, Redux, Node.js, Express, MongoDB\n" +
-      "[https://www.mahsa.website/projects/kanba](https://www.mahsa.website/projects/kanba)\n\n" +
-      "Course Platform Analytics - Survey platform for visualizing student course preferences\n" +
-      "[https://www.mahsa.website/projects/course-analytics](https://www.mahsa.website/projects/course-analytics)\n\n" +
-      "InteriYOUR Design - UX case study for an interior design mobile app\n" +
+    return "Mahsa's projects:\n\n" +
+      "InteriYOUR Design - UX/UI case study and Figma prototype for an AR interior design app\n" +
       "[https://www.mahsa.website/projects/interiyour](https://www.mahsa.website/projects/interiyour)\n\n" +
-      "Interactive Robot Patrol - JavaScript animation with dynamic robot behavior\n\n" +
-      "MCCP (Maximum Circular Coverage Problem) - Sliding Circle algorithm achieving 94% accuracy, 99% faster\n" +
+      "NurKin - Family health record platform for children with special needs, designed around an at-a-glance dashboard\n" +
+      "[https://www.mahsa.website/projects/health-wellness](https://www.mahsa.website/projects/health-wellness)\n\n" +
+      "Product Viewer - Interactive 360° product viewer, designed and built in vanilla JavaScript\n" +
+      "[https://www.mahsa.website/projects/product-viewer](https://www.mahsa.website/projects/product-viewer)\n\n" +
+      "Construction Analytics - Feedback form, dashboard and interactive map for client preferences\n" +
+      "[https://www.mahsa.website/projects/construction-analytics](https://www.mahsa.website/projects/construction-analytics)\n\n" +
+      "Course Platform Analytics - Survey and dashboard visualizing student course preferences\n" +
+      "[https://www.mahsa.website/projects/course-analytics](https://www.mahsa.website/projects/course-analytics)\n\n" +
+      "Kanba - Learning management system with dashboards for students, faculty and administrators\n" +
+      "[https://www.mahsa.website/projects/kanba](https://www.mahsa.website/projects/kanba)\n\n" +
+      "MCCP - Capstone project with an interactive visualization of a coverage algorithm\n" +
       "[https://www.mahsa.website/projects/mccp](https://www.mahsa.website/projects/mccp)\n\n" +
+      "Design & Media Samples - Gallery of visual design and motion work\n" +
+      "[https://www.mahsa.website/my-designs](https://www.mahsa.website/my-designs)\n\n" +
       "All projects: [https://www.mahsa.website/projects](https://www.mahsa.website/projects)";
   }
-  
+
   // WORK EXPERIENCE
-  if (m.includes('experience') || m.includes('work') || m.includes('job') || m.includes('career') || m.includes('employment')) {
-    return "Mahsa's work experience includes:\n\n" +
-      "Design Engineer at UGTS\n   Designs and builds web experiences end to end, from UX research and UI design to front-end development, and leads the NurKin project.\n\n" +
-      "Web Designer at Unibuild\n   Designed and managed the company website, improved its layout and user experience, maintained content through the CMS, and supported marketing campaigns.\n\n" +
-      "Multimedia Developer at Campus Support\n   Created visual designs for an educational platform used by universities and colleges.\n\n" +
-      "Web Designer at UGTS\n   Designed and managed the organization's websites and supported its marketing.\n\n" +
-      "Web Designer at CI Employment\n   Designed and managed the company website and supported its marketing.";
+  if (m.includes('experience') || hasWord('work') || m.includes('job') || m.includes('career') || m.includes('employment')) {
+    return workExperience;
   }
-  
+
   // TECHNICAL SKILLS
   if (m.includes('skill') || m.includes('technolog') || m.includes('tech stack')) {
-    return "Mahsa's technical skills include:\n\n" +
-      "Frontend: JavaScript, React.js, TypeScript, Angular, HTML5, CSS3\n\n" +
-      "Backend: Node.js, Express.js, Python, REST APIs, PHP, Java\n\n" +
-      "Databases: MongoDB, MySQL, MS SQL Server, SQLite\n\n" +
-      "Tools: Git, Postman, WordPress, Agile/Scrum, SDLC, Performance Optimization";
+    return "Mahsa's skills include:\n\n" +
+      "Design: UX research, user interviews, personas, journey mapping, wireframing, prototyping, usability testing, visual design, interaction and motion design\n\n" +
+      "Design tools: Figma, Canva, Photoshop\n\n" +
+      "Front-end: JavaScript, TypeScript, React, Next.js, Angular, HTML5, CSS3, Tailwind CSS\n\n" +
+      "Workflow: Git, GitHub\n\n" +
+      "Also familiar with: Node.js, Express, REST APIs, MongoDB, Python";
   }
-  
+
   // REACT
   if (m.includes('react')) {
-    return "Mahsa is highly proficient in React.js with hooks, Redux, TypeScript, and React Router. She built Kanba LMS using React and has extensive experience building custom React components and reusable UI libraries.";
+    return "Mahsa uses React to turn her designs into polished, interactive interfaces built from reusable components. Kanba's dashboards, course modules and grade book are built in React with Redux, and NurKin, Construction Analytics and Course Platform Analytics are built with React through Next.js.\n\n" +
+      "View Kanba: [https://www.mahsa.website/projects/kanba](https://www.mahsa.website/projects/kanba)";
   }
-  
+
   // NEXT.JS
-  if (m.includes('next.js') || m.includes('nextjs') || m.includes('next')) {
-    return "Mahsa specializes in Next.js for SSR, static site generation, and API routes. Her portfolio is built with Next.js 15 and TypeScript!";
+  if (m.includes('next.js') || m.includes('nextjs') || hasWord('next')) {
+    return "Mahsa builds interactive front-ends with Next.js and TypeScript, including NurKin, Construction Analytics, Course Platform Analytics and the visualization for MCCP. This portfolio, including this chat, is built with Next.js too.";
   }
   
   // EDUCATION
@@ -106,12 +175,12 @@ function getResponse(message: string): string {
   }
   
   // PHONE - redirect to email/LinkedIn
-  if (m.includes('phone') || m.includes('number') || m.includes('call')) {
+  if (m.includes('phone') || m.includes('number') || hasWord('call')) {
     return "I don't have a phone number to share. You can reach Mahsa via email at mahsa54@gmail.com or connect on LinkedIn: [https://linkedin.com/in/mahsakhakpour](https://linkedin.com/in/mahsakhakpour)";
   }
   
   // LOCATION
-  if (m.includes('location') || m.includes('vancouver') || m.includes('where') || m.includes('live') || m.includes('address')) {
+  if (m.includes('location') || m.includes('vancouver') || m.includes('where') || /\blive\b(?! demo)/.test(m) || m.includes('address')) {
     return "I don't share specific location details. You can reach Mahsa via email at mahsa54@gmail.com or connect on LinkedIn: [https://linkedin.com/in/mahsakhakpour](https://linkedin.com/in/mahsakhakpour)";
   }
   
@@ -121,7 +190,7 @@ function getResponse(message: string): string {
   }
   
   // AGE
-  if (m.includes('age') || m.includes('old')) {
+  if (hasWord('age') || hasWord('old')) {
     return "I don't have that information. I can tell you about Mahsa's professional experience, skills, education, projects, or how to contact her instead!";
   }
   
@@ -131,10 +200,10 @@ function getResponse(message: string): string {
   }
   
   // GREETINGS
-  if (m.match(/^(hi|hello|hey|greetings)/)) {
-    return "👋 Hello! I'm Mahsa's AI assistant. I can tell you about her work experience, technical skills (React, Node.js, Python), education (Northeastern, BCIT), projects (Kanba, Course Analytics, MCCP, InteriYOUR Design), or how to contact her via email or LinkedIn. What would you like to know?";
+  if (m.match(/^(hi|hello|hey|greetings)\b/)) {
+    return "👋 Hello! I'm Mahsa's assistant. I can tell you about her design process, skills (UX research, Figma, React, Next.js), projects (InteriYOUR Design, NurKin, Product Viewer and more), work experience, education (Northeastern, BCIT), or how to contact her via email or LinkedIn. What would you like to know?";
   }
-  
+
   // DEFAULT
-  return "I don't have that information. I can answer questions about Mahsa's work experience, technical skills, education, projects (Kanba, Course Analytics, MCCP, InteriYOUR Design, Robot Patrol), or you can contact her via email at mahsa54@gmail.com or LinkedIn: [https://linkedin.com/in/mahsakhakpour](https://linkedin.com/in/mahsakhakpour). What would you like to know?";
+  return "I don't have that information. I can answer questions about Mahsa's design process, skills, work experience, education, projects (InteriYOUR Design, NurKin, Product Viewer, Construction Analytics, Course Platform Analytics, Kanba, MCCP), or you can contact her via email at mahsa54@gmail.com or LinkedIn: [https://linkedin.com/in/mahsakhakpour](https://linkedin.com/in/mahsakhakpour). What would you like to know?";
 }
