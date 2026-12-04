@@ -60,7 +60,6 @@ export default function ContactPage() {
             <div className="contact-links">
               <a href="https://www.linkedin.com/in/mahsa-khakpour/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a href="https://github.com/mahsakhakpour" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href="/Mahsa_Khakpour_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
             </div>
           </div>
 
