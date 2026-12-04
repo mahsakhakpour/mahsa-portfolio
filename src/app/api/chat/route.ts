@@ -50,13 +50,6 @@ function getResponse(message: string): string {
       "View project: [https://www.mahsa.website/projects/health-wellness](https://www.mahsa.website/projects/health-wellness)";
   }
 
-  // PRODUCT VIEWER project (specific)
-  if (m.includes('product viewer') || m.includes('3d') || m.includes('360')) {
-    return "Product Viewer is an interactive 360° product viewer and product page. It explores how people could inspect a product online the way they would in a store, by dragging the product itself instead of clicking through photos.\n\n" +
-      "Mahsa designed the interaction and interface, then built it in vanilla JavaScript, CSS and HTML with no external libraries. Design decisions include drag-to-rotate with momentum so the product feels like it has weight, zoom with a visible zoom level, and a reveal animation that signals the product is interactive.\n\n" +
-      "View project: [https://www.mahsa.website/projects/product-viewer](https://www.mahsa.website/projects/product-viewer)";
-  }
-
   // CONSTRUCTION ANALYTICS project (specific)
   if (m.includes('construction')) {
     return "Construction Analytics is a feedback tool and dashboard for collecting and exploring client preferences and locations for construction project types.\n\n" +
@@ -119,9 +112,9 @@ function getResponse(message: string): string {
       "2. Structure before pixels. Information architecture, user flows and wireframes give a product clarity before it gets visual polish.\n\n" +
       "3. Prototype and refine. Figma prototypes and working builds make ideas real early, so they can be tried, questioned and improved.\n\n" +
       "4. Build with purpose. She builds the final interface herself in React, Next.js and TypeScript, so what's designed is what ships.\n\n" +
-      "Good examples are InteriYOUR Design, a full UX case study with a Figma prototype, and Product Viewer, where she designed and built the interaction.\n\n" +
+      "Good examples are InteriYOUR Design, a full UX case study with a Figma prototype, and NurKin, a real family health record product she designed and built around an at-a-glance dashboard.\n\n" +
       "InteriYOUR Design: [https://www.mahsa.website/projects/interiyour](https://www.mahsa.website/projects/interiyour)\n\n" +
-      "Product Viewer: [https://www.mahsa.website/projects/product-viewer](https://www.mahsa.website/projects/product-viewer)\n\n" +
+      "NurKin: [https://www.mahsa.website/projects/health-wellness](https://www.mahsa.website/projects/health-wellness)\n\n" +
       "Design & Media Samples: [https://www.mahsa.website/my-designs](https://www.mahsa.website/my-designs)";
   }
 
@@ -132,8 +125,6 @@ function getResponse(message: string): string {
       "[https://www.mahsa.website/projects/interiyour](https://www.mahsa.website/projects/interiyour)\n\n" +
       "NurKin - Family health record platform for children with special needs, designed around an at-a-glance dashboard\n" +
       "[https://www.mahsa.website/projects/health-wellness](https://www.mahsa.website/projects/health-wellness)\n\n" +
-      "Product Viewer - Interactive 360° product viewer, designed and built in vanilla JavaScript\n" +
-      "[https://www.mahsa.website/projects/product-viewer](https://www.mahsa.website/projects/product-viewer)\n\n" +
       "Construction Analytics - Feedback form, dashboard and interactive map for client preferences\n" +
       "[https://www.mahsa.website/projects/construction-analytics](https://www.mahsa.website/projects/construction-analytics)\n\n" +
       "Course Platform Analytics - Survey and dashboard visualizing student course preferences\n" +
@@ -213,9 +204,9 @@ function getResponse(message: string): string {
   
   // GREETINGS
   if (m.match(/^(hi|hello|hey|greetings)\b/)) {
-    return "👋 Hello! I'm Mahsa's assistant. I can tell you about her design process, skills (UX research, Figma, React, Next.js), projects (InteriYOUR Design, NurKin, Product Viewer and more), work experience, education (Northeastern, BCIT), or how to contact her via email or LinkedIn. What would you like to know?";
+    return "👋 Hello! I'm Mahsa's assistant. I can tell you about her design process, skills (UX research, Figma, React, Next.js), projects (InteriYOUR Design, NurKin, MCCP and more), work experience, education (Northeastern, BCIT), or how to contact her via email or LinkedIn. What would you like to know?";
   }
 
   // DEFAULT
-  return "I don't have that information. I can answer questions about Mahsa's design process, skills, work experience, education, projects (InteriYOUR Design, NurKin, Product Viewer, Construction Analytics, Course Platform Analytics, Kanba, MCCP), or you can contact her via email at mahsa54@gmail.com or LinkedIn: [https://www.linkedin.com/in/mahsa-khakpour/](https://www.linkedin.com/in/mahsa-khakpour/). What would you like to know?";
+  return "I don't have that information. I can answer questions about Mahsa's design process, skills, work experience, education, projects (InteriYOUR Design, NurKin, Construction Analytics, Course Platform Analytics, Kanba, MCCP), or you can contact her via email at mahsa54@gmail.com or LinkedIn: [https://www.linkedin.com/in/mahsa-khakpour/](https://www.linkedin.com/in/mahsa-khakpour/). What would you like to know?";
 }

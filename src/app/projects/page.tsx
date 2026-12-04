@@ -21,7 +21,7 @@ export default function ProjectsPage() {
       image: "/mccp/mccp-poster.png",
       link: "/projects/mccp",
     },
-    // BOTTOM ROW (3 items)
+    // BOTTOM ROW (2 items)
 
     {
       title: "Construction Analytics",
@@ -32,12 +32,6 @@ export default function ProjectsPage() {
       title: "Kanba",
       image: "/kanba-images/kanba.png",
       link: "/projects/kanba",
-    },
-
-        {
-      title: "Product Viewer",
-      image: "/product-viewer/Chanel.png",
-      link: "/projects/product-viewer",
     },
   ];
 
