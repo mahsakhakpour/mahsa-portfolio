@@ -285,9 +285,6 @@ body.dark .project-iframe-wrapper {
 .case-study-thumb {
   display: block;
   width: 100%;
-  /* Case study pages are tall portrait images: cap the width so each row
-     stays a sensible height next to its text */
-  max-width: 420px;
   padding: 0;
   border: 1px solid var(--project-border);
   border-radius: 1rem;

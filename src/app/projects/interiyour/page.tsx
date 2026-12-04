@@ -6,66 +6,82 @@ import './style.css';
 
 type CaseStudyImage = {
   src: string;
+  width: number;
+  height: number;
   alt: string;
   title: string;
   text: string;
 };
 
-// All case study pages are exported from the PDF at the same size
-const CASE_STUDY_IMAGE_WIDTH = 1275;
-const CASE_STUDY_IMAGE_HEIGHT = 1650;
-
 const caseStudyImages: CaseStudyImage[] = [
   {
     src: '/interiYour/interiyour-persona-harold.jpg',
+    width: 1545,
+    height: 1375,
     alt: 'Persona page for Harold Hammington, a 45-year-old office manager and homeowner, listing his characteristics, pain points such as needing storage without clutter, and needs such as easy-to-use technology.',
     title: 'Persona',
     text: 'One of four personas built from user interviews and surveys. Harold, an office manager and homeowner, wants a polished, high-end space with plenty of storage, and many options without clutter. This shaped a core goal: offer lots of choice while keeping the app easy to use.',
   },
   {
     src: '/interiYour/interiyour-user-flows.jpg',
+    width: 1527,
+    height: 1470,
     alt: 'User flow diagram covering login, taking a panoramic photo, recognising or naming the space, confirming the photo name, viewing furniture details and price, and checkout.',
     title: 'User Flows',
     text: "Mapped the main flows: signing in, capturing a panoramic photo, confirming the room type, exploring furniture details, and checking out. Including the path for when the app can't recognise a space.",
   },
   {
     src: '/interiYour/interiyour-mind-map.jpg',
+    width: 1464,
+    height: 1549,
     alt: 'Mind map linking the Login, Photo, Space Recognition and Offered Design hubs to features such as room types, save, wish list, shopping cart, purchase and delivery.',
     title: 'Mind Map',
     text: "Organised the app's features around three hubs, Photo, Space Recognition and Offered Design, and connected them to the profile, saving, purchase and delivery.",
   },
   {
     src: '/interiYour/interiyour-journey-map.jpg',
+    width: 1518,
+    height: 1285,
     alt: 'Journey map table across six stages, Style, Photo, Space, Design, Purchase and Delivery, with rows for service, thinking, doing and experience; the Photo stage has a neutral face.',
     title: 'Journey Map',
     text: 'Followed users across six stages, style, photo, space, design, purchase and delivery, noting what they think, do and feel at each step. Taking the photo was the least positive moment, so later iterations focused on making the capture flow simpler.',
   },
   {
     src: '/interiYour/interiyour-wireframe-sketches.jpg',
+    width: 1500,
+    height: 1250,
     alt: 'Hand-drawn wireframe sketches of the home screen, the profile menu and landscape room views with shopping cart, wish list and camera controls.',
     title: 'Wireframe Sketches',
     text: 'Early hand sketches explored the home screen, the profile menu and the landscape room view, with the shopping cart and wish list always within reach.',
   },
   {
     src: '/interiYour/interiyour-wireframes-iteration-5.jpg',
+    width: 1500,
+    height: 1134,
     alt: 'Wireframe iteration 5 showing the panoramic photo prompt, an "Is this space a kitchen?" yes or no question, the labelled kitchen view, and a screen for choosing the right room when the guess is wrong.',
     title: 'Testing and Iteration',
     text: 'Five rounds of usability testing simplified the capture flow. The app now suggests the room type, and if it guesses wrong, users simply choose the right space before saving.',
   },
   {
     src: '/interiYour/interiyour-final-prototype-1.jpg',
+    width: 1313,
+    height: 1224,
     alt: 'Final prototype splash screen with the InteriYOUR Design logo, next to a profile screen with an avatar and Styles, Spaces, Account and Logout buttons.',
     title: 'Final Prototype: Profile',
     text: 'The splash screen and the user profile, with quick access to styles, saved spaces and account settings.',
   },
   {
     src: '/interiYour/interiyour-final-prototype-2.jpg',
+    width: 1600,
+    height: 826,
     alt: 'Final prototype living room view with question-mark markers on the furniture, an armchair detail showing price, delivery, wish list and cart options, and the open side menu.',
     title: 'Final Prototype: Shopping in the Room',
     text: 'Tapping a marker on any item shows its price, delivery and wish list options, without leaving the room view.',
   },
   {
     src: '/interiYour/interiyour-final-prototype-3.jpg',
+    width: 1600,
+    height: 839,
     alt: 'Final prototype kitchen screens for saving a space by name, scrolling around the panoramic view, and switching between saved rooms such as My Kitchen, Foyer and Living Room.',
     title: 'Final Prototype: Saved Spaces',
     text: 'Users can name each space they capture and switch between saved rooms instantly, so they can redesign several rooms in one place.',
@@ -222,10 +238,10 @@ export default function InteriYOURProject() {
                   <Image
                     src={image.src}
                     alt={image.alt}
-                    width={CASE_STUDY_IMAGE_WIDTH}
-                    height={CASE_STUDY_IMAGE_HEIGHT}
+                    width={image.width}
+                    height={image.height}
                     loading="lazy"
-                    sizes="(max-width: 768px) 100vw, 420px"
+                    sizes="(max-width: 768px) 100vw, 580px"
                   />
                 </button>
               </div>
@@ -261,9 +277,9 @@ export default function InteriYOURProject() {
                 <Image
                   src={selectedImage.src}
                   alt={selectedImage.alt}
-                  width={CASE_STUDY_IMAGE_WIDTH}
-                  height={CASE_STUDY_IMAGE_HEIGHT}
-                  sizes="(max-width: 900px) 100vw, 900px"
+                  width={selectedImage.width}
+                  height={selectedImage.height}
+                  sizes="(max-width: 1200px) 100vw, 1200px"
                 />
               </div>
             )}
