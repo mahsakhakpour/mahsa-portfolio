@@ -59,7 +59,7 @@ export default function ConstructionAnalyticsProject() {
       <section className="project-hero">
         <div className="project-container">
           <h1>Construction Analytics</h1>
-          <p>A full-stack feedback platform for collecting and visualizing client preferences and locations for construction project types. Built with Next.js, TypeScript, and Tailwind CSS, it features real-time data visualization, an interactive map, and CSV export.</p>
+          <p>A feedback platform and dashboard designed to make client preferences and project locations easy to explore across construction project types. Built with Next.js, TypeScript, and Tailwind CSS, it features real-time data visualization, an interactive map, and CSV export.</p>
           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
             <a 
               href="https://construction-feedback-app.vercel.app" 

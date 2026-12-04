@@ -361,7 +361,7 @@ export default function MCCPPage() {
             </a>
             , and is orders of magnitude faster than a brute force search while still yielding near-optimal results.
             <br /><br />
-            Built as a full-stack application with Next.js, TypeScript, Python, and FastAPI.
+            An interactive visualization built with Next.js and TypeScript, powered by a Python and FastAPI back end.
           </p>
           <div className="hero-tags">
             <span>DBSCAN</span>
@@ -560,7 +560,7 @@ export default function MCCPPage() {
       </div>
 
       <footer>
-        <p><strong>© 2025 Mahsa Khakpour | Sliding Circle Algorithm | Full-Stack Implementation</strong></p>
+        <p><strong>© 2025 Mahsa Khakpour | Sliding Circle Algorithm | Interactive Visualization</strong></p>
         <p className="footer-note"><strong>Work done as a Capstone Project at Northeastern University, Vancouver Campus, under Prof. Mario Nascimento's supervision.</strong></p>
       </footer>
     </div>
