@@ -241,7 +241,7 @@ export default function InteriYOURProject() {
                     width={image.width}
                     height={image.height}
                     loading="lazy"
-                    sizes="(max-width: 768px) 100vw, 580px"
+                    sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1200px) calc(50vw - 3rem), 552px"
                   />
                 </button>
               </div>

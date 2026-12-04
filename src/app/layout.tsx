@@ -16,9 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mahsa Khakpour | Developer Portfolio",
+  title: "Mahsa Khakpour | Design Engineer",
   description:
-    "Personal portfolio website showcasing front-end development projects, UI/UX designs, and full-stack applications.",
+    "Portfolio of Mahsa Khakpour, a Design Engineer who designs and builds user-centred products, from UX research and UI design to front-end development with React and Next.js.",
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",

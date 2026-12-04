@@ -104,7 +104,7 @@ function getResponse(message: string): string {
     /\bopen (role|roles|position|positions)\b/.test(m) ||
     /\blooking for (a |an |new )?(job|jobs|role|roles|position|positions|work)\b/.test(m)
   ) {
-    return "Yes! Mahsa is open to Design Engineer and UX/UI design roles where she can design and build user-centred products. The best way to reach her is by email at mahsa54@gmail.com or on LinkedIn: [https://linkedin.com/in/mahsakhakpour](https://linkedin.com/in/mahsakhakpour)";
+    return "Yes! Mahsa is open to Design Engineer and UX/UI design roles where she can design and build user-centred products. The best way to reach her is by email at mahsa54@gmail.com or on LinkedIn: [https://www.linkedin.com/in/mahsa-khakpour/](https://www.linkedin.com/in/mahsa-khakpour/)";
   }
 
   // WORK EXPERIENCE for job titles (checked before the design answer)
@@ -183,17 +183,17 @@ function getResponse(message: string): string {
   
   // CONTACT - Email and LinkedIn (clickable)
   if (m.includes('contact') || m.includes('email') || m.includes('linkedin')) {
-    return "Email: mahsa54@gmail.com\n\nLinkedIn: [https://linkedin.com/in/mahsakhakpour](https://linkedin.com/in/mahsakhakpour)";
+    return "Email: mahsa54@gmail.com\n\nLinkedIn: [https://www.linkedin.com/in/mahsa-khakpour/](https://www.linkedin.com/in/mahsa-khakpour/)";
   }
   
   // PHONE - redirect to email/LinkedIn
   if (m.includes('phone') || m.includes('number') || hasWord('call')) {
-    return "I don't have a phone number to share. You can reach Mahsa via email at mahsa54@gmail.com or connect on LinkedIn: [https://linkedin.com/in/mahsakhakpour](https://linkedin.com/in/mahsakhakpour)";
+    return "I don't have a phone number to share. You can reach Mahsa via email at mahsa54@gmail.com or connect on LinkedIn: [https://www.linkedin.com/in/mahsa-khakpour/](https://www.linkedin.com/in/mahsa-khakpour/)";
   }
   
   // LOCATION
   if (m.includes('location') || m.includes('vancouver') || m.includes('where') || /\blive\b(?! demo)/.test(m) || m.includes('address')) {
-    return "I don't share specific location details. You can reach Mahsa via email at mahsa54@gmail.com or connect on LinkedIn: [https://linkedin.com/in/mahsakhakpour](https://linkedin.com/in/mahsakhakpour)";
+    return "I don't share specific location details. You can reach Mahsa via email at mahsa54@gmail.com or connect on LinkedIn: [https://www.linkedin.com/in/mahsa-khakpour/](https://www.linkedin.com/in/mahsa-khakpour/)";
   }
   
   // GITHUB (separate from contact)
@@ -217,5 +217,5 @@ function getResponse(message: string): string {
   }
 
   // DEFAULT
-  return "I don't have that information. I can answer questions about Mahsa's design process, skills, work experience, education, projects (InteriYOUR Design, NurKin, Product Viewer, Construction Analytics, Course Platform Analytics, Kanba, MCCP), or you can contact her via email at mahsa54@gmail.com or LinkedIn: [https://linkedin.com/in/mahsakhakpour](https://linkedin.com/in/mahsakhakpour). What would you like to know?";
+  return "I don't have that information. I can answer questions about Mahsa's design process, skills, work experience, education, projects (InteriYOUR Design, NurKin, Product Viewer, Construction Analytics, Course Platform Analytics, Kanba, MCCP), or you can contact her via email at mahsa54@gmail.com or LinkedIn: [https://www.linkedin.com/in/mahsa-khakpour/](https://www.linkedin.com/in/mahsa-khakpour/). What would you like to know?";
 }

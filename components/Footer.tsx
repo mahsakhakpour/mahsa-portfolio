@@ -21,7 +21,7 @@ export default function Footer() {
             <FaGithub size={28} style={{ color: "white", fill: "white" }} />
           </a>
           <a 
-            href="https://linkedin.com/in/mahsa-khakpour" 
+            href="https://www.linkedin.com/in/mahsa-khakpour/" 
             target="_blank" 
             rel="noopener noreferrer"
             aria-label="LinkedIn"
