@@ -89,9 +89,6 @@ export default function Header() {
               <Link href="/my-designs" className={styles.dropdownLink} onClick={closeMobileMenu}>
                 Designs
               </Link>
-              <Link href="/websites" className={styles.dropdownLink} onClick={closeMobileMenu}>
-                Websites
-              </Link>
             </div>
           )}
         </div>

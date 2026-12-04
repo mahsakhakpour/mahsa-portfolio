@@ -12,6 +12,12 @@ const nextConfig = {
         destination: '/projects/kanbas',
         permanent: true,
       },
+      // The Websites page was removed; send old links to the projects list.
+      {
+        source: '/websites',
+        destination: '/projects',
+        permanent: true,
+      },
     ]
   },
 }
