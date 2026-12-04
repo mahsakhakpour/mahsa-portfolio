@@ -29,9 +29,9 @@ export default function ProjectsPage() {
       link: "/projects/construction-analytics",
     },
     {
-      title: "Kanba",
-      image: "/kanba-images/kanba.png",
-      link: "/projects/kanba",
+      title: "Kanbas",
+      image: "/kanbas-images/kanbas.png",
+      link: "/projects/kanbas",
     },
   ];
 

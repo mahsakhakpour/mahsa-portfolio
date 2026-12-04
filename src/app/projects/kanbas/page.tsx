@@ -1,25 +1,25 @@
 import "./style.css";
 
-export default function KanbaPage() {
+export default function KanbasPage() {
   return (
     <div className="kanba-container">
 
       {/* Hero Section */}
       <section className="hero-section">
         <img
-          src="/kanba-images/kanba.png"
-          alt="Kanba"
+          src="/kanbas-images/kanbas.png"
+          alt="Kanbas"
           className="hero-img"
         />
 
         <div className="hero-text">
           <h1 className="title">
-            Kanba
+            Kanbas
             <span>Comprehensive LMS Web Application</span>
           </h1>
 
           <p>
-            Kanba is a learning management web app designed around the people who use it every day. A personalized dashboard brings course cards and recent activity together, course modules keep lessons and assignments organized with drag-and-drop ordering, and an integrated grade book shows progress in real time. Students, faculty, and administrators each get the tools their role needs. Behind the interface, a Node.js and Express REST API with a MongoDB database handles course content, submissions, and automated grading.
+            Kanbas is a learning management web app designed around the people who use it every day. A personalized dashboard brings course cards and recent activity together, course modules keep lessons and assignments organized with drag-and-drop ordering, and an integrated grade book shows progress in real time. Students, faculty, and administrators each get the tools their role needs. Behind the interface, a Node.js and Express REST API with a MongoDB database handles course content, submissions, and automated grading.
           </p>
         </div>
       </section>
@@ -64,11 +64,11 @@ export default function KanbaPage() {
               Customized course overview with quick navigation, recent activity feed, and course cards for easy access to enrolled courses.
             </p>
           </div>
-          <img src="/kanba-images/dashboard.png" alt="Dashboard" />
+          <img src="/kanbas-images/dashboard.png" alt="Dashboard" />
         </div>
 
         <div className="feature">
-          <img src="/kanba-images/module.png" alt="Modules" />
+          <img src="/kanbas-images/module.png" alt="Modules" />
           <div>
             <h4>Modules & Content</h4>
             <p>
@@ -84,11 +84,11 @@ export default function KanbaPage() {
               Create and manage assignments with due dates, points, submission tracking, grading functionality, and late submission handling.
             </p>
           </div>
-          <img src="/kanba-images/assignments.png" alt="Assignments" />
+          <img src="/kanbas-images/assignments.png" alt="Assignments" />
         </div>
 
         <div className="feature">
-          <img src="/kanba-images/grades.png" alt="Grades" />
+          <img src="/kanbas-images/grades.png" alt="Grades" />
           <div>
             <h4>Grade Management</h4>
             <p>

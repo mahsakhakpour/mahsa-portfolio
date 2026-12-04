@@ -58,12 +58,12 @@ function getResponse(message: string): string {
       "View project: [https://www.mahsa.website/projects/construction-analytics](https://www.mahsa.website/projects/construction-analytics)";
   }
 
-  // KANBA project
-  if (m.includes('kanba')) {
-    return "Kanba is a learning management system (LMS) for students, faculty and administrators.\n\n" +
+  // KANBAS project (also matches the old 'kanba' spelling)
+  if (m.includes('kanbas') || m.includes('kanba')) {
+    return "Kanbas is a learning management system (LMS) for students, faculty and administrators.\n\n" +
       "Its interface includes a personalized dashboard with course cards and a recent activity feed, course modules with drag-and-drop reordering and publish controls, assignments with due dates and submission tracking, and a grade book that shows progress in real time.\n\n" +
       "The front end is built with React, Redux and Bootstrap, backed by a Node.js, Express and MongoDB API.\n\n" +
-      "View project: [https://www.mahsa.website/projects/kanba](https://www.mahsa.website/projects/kanba)";
+      "View project: [https://www.mahsa.website/projects/kanbas](https://www.mahsa.website/projects/kanbas)";
   }
 
   // MCCP project
@@ -119,8 +119,8 @@ function getResponse(message: string): string {
       "[https://www.mahsa.website/projects/health-wellness](https://www.mahsa.website/projects/health-wellness)\n\n" +
       "Construction Analytics - Feedback form, dashboard and interactive map for client preferences\n" +
       "[https://www.mahsa.website/projects/construction-analytics](https://www.mahsa.website/projects/construction-analytics)\n\n" +
-      "Kanba - Learning management system with dashboards for students, faculty and administrators\n" +
-      "[https://www.mahsa.website/projects/kanba](https://www.mahsa.website/projects/kanba)\n\n" +
+      "Kanbas - Learning management system with dashboards for students, faculty and administrators\n" +
+      "[https://www.mahsa.website/projects/kanbas](https://www.mahsa.website/projects/kanbas)\n\n" +
       "MCCP - Capstone project with an interactive visualization of a coverage algorithm\n" +
       "[https://www.mahsa.website/projects/mccp](https://www.mahsa.website/projects/mccp)\n\n" +
       "Design & Media Samples - Gallery of visual design and motion work\n" +
@@ -145,8 +145,8 @@ function getResponse(message: string): string {
 
   // REACT
   if (m.includes('react')) {
-    return "Mahsa uses React to turn her designs into polished, interactive interfaces built from reusable components. Kanba's dashboards, course modules and grade book are built in React with Redux, and NurKin and Construction Analytics are built with React through Next.js.\n\n" +
-      "View Kanba: [https://www.mahsa.website/projects/kanba](https://www.mahsa.website/projects/kanba)";
+    return "Mahsa uses React to turn her designs into polished, interactive interfaces built from reusable components. Kanbas's dashboards, course modules and grade book are built in React with Redux, and NurKin and Construction Analytics are built with React through Next.js.\n\n" +
+      "View Kanbas: [https://www.mahsa.website/projects/kanbas](https://www.mahsa.website/projects/kanbas)";
   }
 
   // NEXT.JS
@@ -179,7 +179,7 @@ function getResponse(message: string): string {
   
   // GITHUB (separate from contact)
   if (m.includes('github')) {
-    return "GitHub: [https://github.com/mahsakhakpour](https://github.com/mahsakhakpour) - Check out her repositories including Kanba, MCCP, and this portfolio!";
+    return "GitHub: [https://github.com/mahsakhakpour](https://github.com/mahsakhakpour) - Check out her repositories including Kanbas, MCCP, and this portfolio!";
   }
   
   // AGE
@@ -198,5 +198,5 @@ function getResponse(message: string): string {
   }
 
   // DEFAULT
-  return "I don't have that information. I can answer questions about Mahsa's design process, skills, work experience, education, projects (InteriYOUR Design, NurKin, Construction Analytics, Kanba, MCCP), or you can contact her via email at mahsa54@gmail.com or LinkedIn: [https://www.linkedin.com/in/mahsa-khakpour/](https://www.linkedin.com/in/mahsa-khakpour/). What would you like to know?";
+  return "I don't have that information. I can answer questions about Mahsa's design process, skills, work experience, education, projects (InteriYOUR Design, NurKin, Construction Analytics, Kanbas, MCCP), or you can contact her via email at mahsa54@gmail.com or LinkedIn: [https://www.linkedin.com/in/mahsa-khakpour/](https://www.linkedin.com/in/mahsa-khakpour/). What would you like to know?";
 }
