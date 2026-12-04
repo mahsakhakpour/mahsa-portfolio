@@ -1,10 +1,90 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import './style.css';
+
+type CaseStudyImage = {
+  src: string;
+  alt: string;
+  title: string;
+  text: string;
+};
+
+// All case study pages are exported from the PDF at the same size
+const CASE_STUDY_IMAGE_WIDTH = 1275;
+const CASE_STUDY_IMAGE_HEIGHT = 1650;
+
+const caseStudyImages: CaseStudyImage[] = [
+  {
+    src: '/interiYour/interiyour-persona-harold.jpg',
+    alt: 'Persona page for Harold Hammington, a 45-year-old office manager and homeowner, listing his characteristics, pain points such as needing storage without clutter, and needs such as easy-to-use technology.',
+    title: 'Persona',
+    text: 'One of four personas built from user interviews and surveys. Harold, an office manager and homeowner, wants a polished, high-end space with plenty of storage, and many options without clutter. This shaped a core goal: offer lots of choice while keeping the app easy to use.',
+  },
+  {
+    src: '/interiYour/interiyour-user-flows.jpg',
+    alt: 'User flow diagram covering login, taking a panoramic photo, recognising or naming the space, confirming the photo name, viewing furniture details and price, and checkout.',
+    title: 'User Flows',
+    text: "Mapped the main flows: signing in, capturing a panoramic photo, confirming the room type, exploring furniture details, and checking out. Including the path for when the app can't recognise a space.",
+  },
+  {
+    src: '/interiYour/interiyour-mind-map.jpg',
+    alt: 'Mind map linking the Login, Photo, Space Recognition and Offered Design hubs to features such as room types, save, wish list, shopping cart, purchase and delivery.',
+    title: 'Mind Map',
+    text: "Organised the app's features around three hubs, Photo, Space Recognition and Offered Design, and connected them to the profile, saving, purchase and delivery.",
+  },
+  {
+    src: '/interiYour/interiyour-journey-map.jpg',
+    alt: 'Journey map table across six stages, Style, Photo, Space, Design, Purchase and Delivery, with rows for service, thinking, doing and experience; the Photo stage has a neutral face.',
+    title: 'Journey Map',
+    text: 'Followed users across six stages, style, photo, space, design, purchase and delivery, noting what they think, do and feel at each step. Taking the photo was the least positive moment, so later iterations focused on making the capture flow simpler.',
+  },
+  {
+    src: '/interiYour/interiyour-wireframe-sketches.jpg',
+    alt: 'Hand-drawn wireframe sketches of the home screen, the profile menu and landscape room views with shopping cart, wish list and camera controls.',
+    title: 'Wireframe Sketches',
+    text: 'Early hand sketches explored the home screen, the profile menu and the landscape room view, with the shopping cart and wish list always within reach.',
+  },
+  {
+    src: '/interiYour/interiyour-wireframes-iteration-5.jpg',
+    alt: 'Wireframe iteration 5 showing the panoramic photo prompt, an "Is this space a kitchen?" yes or no question, the labelled kitchen view, and a screen for choosing the right room when the guess is wrong.',
+    title: 'Testing and Iteration',
+    text: 'Five rounds of usability testing simplified the capture flow. The app now suggests the room type, and if it guesses wrong, users simply choose the right space before saving.',
+  },
+  {
+    src: '/interiYour/interiyour-final-prototype-1.jpg',
+    alt: 'Final prototype splash screen with the InteriYOUR Design logo, next to a profile screen with an avatar and Styles, Spaces, Account and Logout buttons.',
+    title: 'Final Prototype: Profile',
+    text: 'The splash screen and the user profile, with quick access to styles, saved spaces and account settings.',
+  },
+  {
+    src: '/interiYour/interiyour-final-prototype-2.jpg',
+    alt: 'Final prototype living room view with question-mark markers on the furniture, an armchair detail showing price, delivery, wish list and cart options, and the open side menu.',
+    title: 'Final Prototype: Shopping in the Room',
+    text: 'Tapping a marker on any item shows its price, delivery and wish list options, without leaving the room view.',
+  },
+  {
+    src: '/interiYour/interiyour-final-prototype-3.jpg',
+    alt: 'Final prototype kitchen screens for saving a space by name, scrolling around the panoramic view, and switching between saved rooms such as My Kitchen, Foyer and Living Room.',
+    title: 'Final Prototype: Saved Spaces',
+    text: 'Users can name each space they capture and switch between saved rooms instantly, so they can redesign several rooms in one place.',
+  },
+];
 
 export default function InteriYOURProject() {
   const [isDark, setIsDark] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<CaseStudyImage | null>(null);
+  const lightboxRef = useRef<HTMLDialogElement>(null);
+
+  // Open and close the native dialog to match state. showModal() gives Escape
+  // to close, keeps focus inside, and returns focus to the clicked thumbnail.
+  useEffect(() => {
+    const dialog = lightboxRef.current;
+    if (!dialog) return;
+    if (selectedImage && !dialog.open) dialog.showModal();
+    if (!selectedImage && dialog.open) dialog.close();
+  }, [selectedImage]);
 
   useEffect(() => {
     const checkDarkMode = () => {
@@ -121,6 +201,73 @@ export default function InteriYOURProject() {
               <p>Delivered a high-fidelity interactive prototype in Figma with intuitive navigation, clear user flows, and a polished visual design ready for development.</p>
             </div>
           </div>
+        </section>
+
+        {/* Case Study Highlights - key pages from the case study, enlarge on click */}
+        <section>
+          <h2 className="project-section-title">Case Study <span>Highlights</span></h2>
+          {/* Image and text rows, alternating sides like the other project pages */}
+          {caseStudyImages.map((image, index) => (
+            <div
+              key={image.src}
+              className={`project-screenshot-item ${index % 2 === 1 ? 'reverse' : ''}`}
+            >
+              <div className="project-screenshot-image">
+                <button
+                  type="button"
+                  className="case-study-thumb"
+                  onClick={() => setSelectedImage(image)}
+                  aria-label={`View larger: ${image.alt}`}
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={CASE_STUDY_IMAGE_WIDTH}
+                    height={CASE_STUDY_IMAGE_HEIGHT}
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, 420px"
+                  />
+                </button>
+              </div>
+              <div className="project-screenshot-content">
+                <h3>{image.title}</h3>
+                <p>{image.text}</p>
+              </div>
+            </div>
+          ))}
+
+          <dialog
+            ref={lightboxRef}
+            className="case-study-lightbox"
+            aria-label={selectedImage ? selectedImage.title : 'Case study image'}
+            onClose={() => setSelectedImage(null)}
+            onClick={(event) => {
+              // Close when the click lands outside the image and close button
+              if (!(event.target as HTMLElement).closest('.case-study-lightbox-content')) {
+                setSelectedImage(null);
+              }
+            }}
+          >
+            {selectedImage && (
+              <div className="case-study-lightbox-content">
+                <button
+                  type="button"
+                  className="case-study-lightbox-close"
+                  onClick={() => setSelectedImage(null)}
+                  aria-label="Close larger image"
+                >
+                  &times;
+                </button>
+                <Image
+                  src={selectedImage.src}
+                  alt={selectedImage.alt}
+                  width={CASE_STUDY_IMAGE_WIDTH}
+                  height={CASE_STUDY_IMAGE_HEIGHT}
+                  sizes="(max-width: 900px) 100vw, 900px"
+                />
+              </div>
+            )}
+          </dialog>
         </section>
 
         {/* PDF Download Section - Only View PDF */}

@@ -245,6 +245,135 @@ body.dark .project-iframe-wrapper {
   display: inline-flex;
 }
 
+/* Case Study Highlights: image and text rows, same layout as the
+   project-screenshot-item rows on the other project pages */
+.project-screenshot-item {
+  display: flex;
+  gap: 3rem;
+  margin-bottom: 4rem;
+  align-items: center;
+}
+
+.project-screenshot-item.reverse {
+  flex-direction: row-reverse;
+}
+
+.project-screenshot-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.project-screenshot-content {
+  flex: 1;
+}
+
+.project-screenshot-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--project-text-primary);
+}
+
+.project-screenshot-content p {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: var(--project-text-secondary);
+}
+
+/* A button so the thumbnails work with the keyboard too. Hover uses the
+   site's shared clickable shadow (src/app/style.css), with no movement. */
+.case-study-thumb {
+  display: block;
+  width: 100%;
+  /* Case study pages are tall portrait images: cap the width so each row
+     stays a sensible height next to its text */
+  max-width: 420px;
+  padding: 0;
+  border: 1px solid var(--project-border);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--project-card-bg);
+  box-shadow: 0 8px 24px var(--project-shadow);
+  transition: box-shadow 0.3s ease;
+}
+
+.case-study-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-study-thumb:focus-visible,
+.case-study-lightbox-close:focus-visible {
+  outline: 3px solid var(--project-accent);
+  outline-offset: 3px;
+}
+
+/* Larger view: a native modal dialog */
+.case-study-lightbox {
+  /* The backdrop is dark in both themes, so use the light glow on hover */
+  --hover-shadow: var(--hover-glow);
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1.5rem;
+  border: none;
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+}
+
+.case-study-lightbox[open] {
+  display: flex;
+}
+
+.case-study-lightbox::backdrop {
+  background: rgba(15, 23, 42, 0.85);
+}
+
+/* Stop the page scrolling behind the open dialog */
+html:has(.case-study-lightbox[open]) {
+  overflow: hidden;
+}
+
+.case-study-lightbox-content {
+  position: relative;
+  line-height: 0;
+}
+
+.case-study-lightbox-content img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 3rem);
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+}
+
+.case-study-lightbox-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: none;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+body.dark .case-study-lightbox-close {
+  background: #0f172a;
+}
+
 /* Tech Stack - CENTERED (keeps it clean) */
 .project-tech-stack {
   display: flex;
@@ -310,6 +439,17 @@ body.dark .project-iframe-wrapper {
   .project-overview {
     padding: 0.5rem 0 1rem;
   }
+
+  .project-screenshot-item,
+  .project-screenshot-item.reverse {
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .project-screenshot-content h3 {
+    font-size: 1.25rem;
+  }
 }
 
 @media (max-width: 480px) {
@@ -343,5 +483,13 @@ body.dark .project-iframe-wrapper {
     font-size: 1.3rem;
     margin-top: 1rem;
     margin-bottom: 1rem;
+  }
+
+  .case-study-lightbox {
+    padding: 0.75rem;
+  }
+
+  .case-study-lightbox-content img {
+    max-height: calc(100dvh - 1.5rem);
   }
 }

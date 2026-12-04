@@ -1330,6 +1330,8 @@ header button:hover,
 .chat-clear-btn:hover,
 .media-image:hover,
 .media-video:hover,
+.case-study-thumb:hover,
+.case-study-lightbox-close:hover,
 .popup-close:hover,
 .btn-primary:hover:not(:disabled),
 .btn-secondary:hover {
