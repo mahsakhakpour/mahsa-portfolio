@@ -69,7 +69,7 @@ export default function HomePage() {
                 The best digital experiences aren't just functional, they're felt. They guide users intuitively, surprise them with delight, and make complex tasks feel simple. Beyond screens, the work is about journeys, emotions, and the connections between people and technology.
               </p>
               <p>
-                A developer who designs and a designer who codes. Designing in Figma and building with Angular, React, Next.js, and TypeScript means what's imagined is what actually ships, with fewer handoff gaps. <strong>Full-stack web applications</strong>, taken from product design all the way to production code, are part of that track record.
+                A developer who designs and a designer who codes. Designing in Figma and building with Angular, React, Next.js, and TypeScript means what's imagined is what actually ships, with fewer handoff gaps. That track record includes <strong>web applications taken from product design all the way to production code</strong>.
               </p>
               <p>
                 Education includes a <strong>Master of Science in Computer Science</strong> from Northeastern University, an <strong>Associate Certificate in Applied Web Development</strong> from BCIT, and a <strong>Bachelor's degree in Computer-Software Engineering</strong>.

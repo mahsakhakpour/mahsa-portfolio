@@ -19,7 +19,7 @@ export default function KanbaPage() {
           </h1>
 
           <p>
-            Kanba is a sophisticated web platform designed to streamline course management and enhance user engagement. It integrates front-end interactivity with robust back-end services, enabling seamless navigation, real-time updates, and structured workflows. This project demonstrates advanced full-stack capabilities, including modular content management, assignment tracking, automated grading, and multi-role support, delivering a polished, user-centered digital experience suitable for professional environments.
+            Kanba is a learning management web app designed around the people who use it every day. A personalized dashboard brings course cards and recent activity together, course modules keep lessons and assignments organized with drag-and-drop ordering, and an integrated grade book shows progress in real time. Students, faculty, and administrators each get the tools their role needs. Behind the interface, a Node.js and Express REST API with a MongoDB database handles course content, submissions, and automated grading.
           </p>
         </div>
       </section>
