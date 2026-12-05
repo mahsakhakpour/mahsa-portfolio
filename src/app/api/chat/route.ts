@@ -44,9 +44,9 @@ function getResponse(message: string): string {
 
   // NURKIN project (specific)
   if (m.includes('nurkin') || m.includes('health') || m.includes('wellness')) {
-    return "NurKin is a family health record platform for children with special needs. Parents and caregivers keep medications, appointments, therapy goals, care team members and the child's profile in one place.\n\n" +
-      "The design centres on a dashboard that shows the most important information at a glance, quick modal forms that update instantly, and interactive sliders and progress bars that make therapy progress easy to see. Mahsa leads the project.\n\n" +
-      "Built with Next.js, TypeScript, Tailwind CSS and shadcn/ui, with sign-in through NextAuth.js and data stored with Prisma and SQLite.\n\n" +
+    return "NurKin is an interactive prototype of a family health record app for children with special needs, designed for UGTS. It brings medications, appointments, therapy goals, care team members and the child's profile together in one place.\n\n" +
+      "The design centres on a dashboard that shows the most important information at a glance, quick modal forms that update the screen instantly, and interactive sliders and progress bars that make therapy progress easy to see. Mahsa leads the project.\n\n" +
+      "Built with Next.js, TypeScript, Tailwind CSS and shadcn/ui. Sign-in uses email and password through NextAuth.js, with passwords stored as bcrypt hashes, and visitors can try it with a demo account. The demo uses sample data, and changes reset when the page is refreshed.\n\n" +
       "View project: [https://www.mahsa.website/projects/health-wellness](https://www.mahsa.website/projects/health-wellness)";
   }
 
@@ -104,7 +104,7 @@ function getResponse(message: string): string {
       "2. Structure before pixels. Information architecture, user flows and wireframes give a product clarity before it gets visual polish.\n\n" +
       "3. Prototype and refine. Figma prototypes and working builds make ideas real early, so they can be tried, questioned and improved.\n\n" +
       "4. Build with purpose. She builds the final interface herself in React, Next.js and TypeScript, so what's designed is what ships.\n\n" +
-      "Good examples are InteriYOUR Design, a full UX case study with a Figma prototype, and NurKin, a real family health record product she designed and built around an at-a-glance dashboard.\n\n" +
+      "Good examples are InteriYOUR Design, a full UX case study with a Figma prototype, and NurKin, an interactive prototype of a family health record app she designed and built around an at-a-glance dashboard.\n\n" +
       "InteriYOUR Design: [https://www.mahsa.website/projects/interiyour](https://www.mahsa.website/projects/interiyour)\n\n" +
       "NurKin: [https://www.mahsa.website/projects/health-wellness](https://www.mahsa.website/projects/health-wellness)\n\n" +
       "Design & Media Samples: [https://www.mahsa.website/my-designs](https://www.mahsa.website/my-designs)";
@@ -115,7 +115,7 @@ function getResponse(message: string): string {
     return "Mahsa's projects:\n\n" +
       "InteriYOUR Design - UX/UI case study and Figma prototype for an AR interior design app\n" +
       "[https://www.mahsa.website/projects/interiyour](https://www.mahsa.website/projects/interiyour)\n\n" +
-      "NurKin - Family health record platform for children with special needs, designed around an at-a-glance dashboard\n" +
+      "NurKin - Interactive prototype of a family health record app for children with special needs, designed for UGTS\n" +
       "[https://www.mahsa.website/projects/health-wellness](https://www.mahsa.website/projects/health-wellness)\n\n" +
       "Construction Analytics - Feedback form, dashboard and interactive map for client preferences\n" +
       "[https://www.mahsa.website/projects/construction-analytics](https://www.mahsa.website/projects/construction-analytics)\n\n" +
