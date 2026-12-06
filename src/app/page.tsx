@@ -13,23 +13,6 @@ import { MdEmail } from "react-icons/md";
 import Chat from "../../components/Chat";
 
 export default function HomePage() {
-  const skills = [
-    { name: "Figma", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" },
-    { name: "HTML", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" },
-    { name: "CSS", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" },
-    { name: "JavaScript", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
-    { name: "TypeScript", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
-    { name: "React", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
-    { name: "Next.js", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" },
-    { name: "Tailwind CSS", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
-    { name: "Node.js", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
-    { name: "SQL", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg" },
-    { name: "MongoDB", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" },
-    { name: "Python", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
-    { name: "PHP", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" },
-    { name: "WordPress", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-plain.svg" },
-  ];
-
   return (
     <>
       <div>
@@ -118,26 +101,6 @@ export default function HomePage() {
           <p>
             <strong>4. Build with purpose.</strong> Beautiful isn't enough. On the front end, that means accessible, responsive, performant interfaces in React, Next.js, and TypeScript. On the back end, it means clean APIs and well-planned data models, so the experience holds up beyond the screen.
           </p>
-        </section>
-
-        {/* Skills */}
-        <section className="skills" id="skills">
-          <h2>Skills <span>Overview</span></h2>
-
-          <div className="skills-marquee">
-            <div className="skills-track">
-              {skills.map((skill, idx) => (
-                <div key={idx} className="skill-item">
-                  <img
-                    src={skill.file}
-                    alt={skill.name}
-                    className="skill-icon"
-                  />
-                  <span>{skill.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
         </section>
 
         {/* What I Do */}

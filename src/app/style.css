@@ -62,8 +62,6 @@ body {
   --shadow: rgba(0, 0, 0, 0.1);
   --header-bg: linear-gradient(135deg, #0f172a 0%, #10b981 100%);
   --header-text: white;
-  --skill-bg: white;
-  --skill-text: #10b981;
   --offer-card-bg: white;
   --offer-card-text: #10b981;
   --cta-bg: linear-gradient(135deg, #10b981 0%, #34d399 100%);
@@ -99,8 +97,6 @@ body.dark {
   --shadow: rgba(0, 0, 0, 0.4);
   --header-bg: linear-gradient(135deg, #0f172a 0%, #10b981 100%);
   --header-text: white;
-  --skill-bg: #1e293b;
-  --skill-text: #10b981;
   --offer-card-bg: #1e293b;
   --offer-card-text: #10b981;
   --cta-bg: linear-gradient(135deg, #10b981 0%, #34d399 100%);
@@ -499,94 +495,6 @@ body.dark .hero h1 {
   line-height: 1.8;
   color: var(--text-secondary);
   padding: 0 15px;
-}
-
-/* Skills */
-.skills {
-  padding: 60px 20px;
-  text-align: center;
-  overflow: hidden;
-  background: var(--bg-secondary);
-}
-
-.skills h2 {
-  font-size: 2.4rem;
-  margin-bottom: 40px;
-  color: var(--text-primary);
-  font-weight: 700;
-  position: relative;
-  display: inline-block;
-}
-
-.skills h2::after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 4px;
-  background: var(--accent);
-  border-radius: 4px;
-}
-
-.skills-marquee {
-  width: 100%;
-  overflow: hidden;
-  padding: 20px 0;
-}
-
-.skills-track {
-  display: flex;
-  gap: 30px;
-  animation: scroll 30s linear infinite;
-  width: fit-content;
-}
-
-@keyframes scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(calc(-50% - 15px)); }
-}
-
-.skills-marquee:hover .skills-track {
-  animation-play-state: paused;
-}
-
-.skill-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  min-width: 120px;
-  padding: 20px 15px;
-  background: var(--skill-bg);
-  border-radius: 20px;
-  box-shadow: 0 15px 30px -10px var(--shadow);
-  transition: all 0.4s ease;
-  border: 1px solid var(--border-color);
-}
-
-.skill-item:hover {
-  transform: translateY(-8px) scale(1.05);
-  box-shadow: 0 25px 40px -15px var(--shadow);
-  border-color: var(--accent);
-}
-
-.skill-icon {
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
-  transition: transform 0.5s ease;
-}
-
-.skill-item:hover .skill-icon {
-  transform: scale(1.1) rotate(5deg);
-}
-
-.skill-item span {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--skill-text);
 }
 
 /* Offer */
@@ -1014,20 +922,9 @@ body.dark .chat-floating-button {
   }
   
   .summary h2,
-  .skills h2,
   .offer h2,
   .contact h2 {
     font-size: 2rem;
-  }
-  
-  .skill-item {
-    min-width: 100px;
-    padding: 15px 10px;
-  }
-  
-  .skill-icon {
-    width: 45px;
-    height: 45px;
   }
   
   .offer-grid {
@@ -1098,24 +995,9 @@ body.dark .chat-floating-button {
   }
   
   .summary h2,
-  .skills h2,
   .offer h2,
   .contact h2 {
     font-size: 1.8rem;
-  }
-  
-  .skill-item {
-    min-width: 85px;
-    padding: 12px 8px;
-  }
-  
-  .skill-icon {
-    width: 35px;
-    height: 35px;
-  }
-  
-  .skill-item span {
-    font-size: 0.8rem;
   }
   
   .cta-button {
@@ -1216,7 +1098,7 @@ body.dark .dropdownLink:hover {
 }
 
 /* Container fixes */
-.hero, .about, .summary, .skills, .offer, .contact {
+.hero, .about, .summary, .offer, .contact {
   max-width: 1200px;
   width: 100%;
   margin-left: auto;
@@ -1238,11 +1120,6 @@ body.dark .dropdownLink:hover {
 }
 
 .summary {
-  padding-top: 60px;
-  padding-bottom: 60px;
-}
-
-.skills {
   padding-top: 60px;
   padding-bottom: 60px;
 }
@@ -1275,14 +1152,14 @@ body.dark .dropdownLink:hover {
 }
 
 @media (max-width: 768px) {
-  .hero, .about, .summary, .skills, .offer, .contact {
+  .hero, .about, .summary, .offer, .contact {
     padding-left: 16px;
     padding-right: 16px;
   }
 }
 
 @media (max-width: 480px) {
-  .hero, .about, .summary, .skills, .offer, .contact {
+  .hero, .about, .summary, .offer, .contact {
     padding-left: 12px;
     padding-right: 12px;
   }
@@ -1376,7 +1253,6 @@ header button:hover,
 /* Green accent word in headings, as on the InteriYOUR page */
 .about-text h2 span,
 .summary h2 span,
-.skills h2 span,
 .offer h2 span,
 .contact h2 span,
 .contact-info h2 span {
