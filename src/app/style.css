@@ -53,8 +53,8 @@ body {
   --bg-gradient-start: #f9fafb;
   --bg-gradient-end: #f0fdf4;
   --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-light: #6b7280;
+  --text-secondary: #000000;
+  --text-light: #000000;
   --accent: #10b981;
   --accent-light: #34d399;
   --accent-dark: #059669;
@@ -88,8 +88,8 @@ body.dark {
   --bg-gradient-start: #0f172a;
   --bg-gradient-end: #1e293b;
   --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-light: #cbd5e1;
+  --text-secondary: #ffffff;
+  --text-light: #ffffff;
   --accent: #10b981;
   --accent-light: #34d399;
   --accent-dark: #059669;

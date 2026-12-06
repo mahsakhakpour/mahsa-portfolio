@@ -198,7 +198,7 @@ img, video {
   --bg-gradient-end: #f0fdf4;
   --accent: #10b981;
   --accent-light: #34d399;
-  --text-secondary: #4b5563;
+  --text-secondary: #000000;
   --offer-card-bg: #ffffff;
   --border-color: #e5e7eb;
   --shadow: rgba(0, 0, 0, 0.1);
@@ -209,7 +209,7 @@ body.dark {
   --bg-gradient-end: #1e293b;
   --accent: #10b981;
   --accent-light: #34d399;
-  --text-secondary: #94a3b8;
+  --text-secondary: #ffffff;
   --offer-card-bg: #1e293b;
   --border-color: #334155;
   --shadow: rgba(0, 0, 0, 0.4);

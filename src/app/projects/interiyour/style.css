@@ -3,7 +3,7 @@
   --project-bg-primary: #f9fafb;
   --project-bg-secondary: #ffffff;
   --project-text-primary: #111827;
-  --project-text-secondary: #4b5563;
+  --project-text-secondary: #000000;
   --project-accent: #10b981;
   --project-accent-dark: #059669;
   --project-accent-light: #34d399;
@@ -17,7 +17,7 @@ body.dark .project-page {
   --project-bg-primary: #0f172a;
   --project-bg-secondary: #1e293b;
   --project-text-primary: #f1f5f9;
-  --project-text-secondary: #94a3b8;
+  --project-text-secondary: #ffffff;
   --project-border: #334155;
   --project-shadow: rgba(0, 0, 0, 0.4);
   --project-card-bg: #1e293b;

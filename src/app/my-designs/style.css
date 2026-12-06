@@ -48,7 +48,7 @@ img, video {
   --bg-primary: #f9fafb;
   --bg-secondary: #ffffff;
   --text-primary: #111827;
-  --text-secondary: #4b5563;
+  --text-secondary: #000000;
   --accent: #10b981;
   --accent-light: #34d399;
   --border-color: #e5e7eb;
@@ -64,7 +64,7 @@ body.dark {
   --bg-primary: #0f172a;
   --bg-secondary: #1e293b;
   --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
+  --text-secondary: #ffffff;
   --accent: #10b981;
   --accent-light: #34d399;
   --border-color: #334155;
