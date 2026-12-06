@@ -5,6 +5,11 @@ import { runMCCP } from './algorithms';
 import { useModalFocus } from '../../../../components/useModalFocus';
 import './style.css';
 
+// Narration of the MCCP explainer video, shown as the "Show transcript" text.
+// Keep in sync with public/mccp/mccp-video.en.vtt
+const VIDEO_TRANSCRIPT =
+  "In a city full of people, how can we identify the most crowded spot? Imagine a food truck that wants to park in a location to serve the most customers, or a mobile clinic, a 5G tower or a traffic light, each aiming to serve the busiest area of a city. Now imagine placing a fixed-size circle somewhere on a map. Our goal is to cover the highest number of people within that area. Manually scanning every possible position is very time-consuming. But what if we could do it faster? My solution comes in here: moving from slow to fast approaches, significantly reducing computational resources and processing time. The idea is designed to quickly identify the most impactful location, where coverage matters most. That is exactly what my algorithm does. This technique uses a smart algorithm to find the optimal location. It is known as the Maximum Circular Coverage Problem.";
+
 interface Point {
   x: number;
   y: number;
@@ -38,6 +43,7 @@ export default function MCCPPage() {
   const [popupContent, setPopupContent] = useState<{ type: 'image' | 'video'; src: string } | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const popupVideoRef = useRef<HTMLVideoElement>(null);
+  const [showTranscript, setShowTranscript] = useState(false);
 
   const parsePoints = (pointsText: string): Point[] => {
     const lines = pointsText.trim().split('\n');
@@ -409,9 +415,24 @@ export default function MCCPPage() {
               style={{ cursor: 'pointer' }}
             >
               <source src="/mccp/mccp-video.mp4" type="video/mp4" />
+              <track kind="captions" src="/mccp/mccp-video.en.vtt" srcLang="en" label="English" default />
               Your browser does not support the video tag.
             </video>
             <div className="media-caption">Introduction to the MCCP and how the Sliding Circle Algorithm solves it.</div>
+            <button
+              type="button"
+              className="transcript-toggle"
+              aria-expanded={showTranscript}
+              aria-controls="mccp-video-transcript"
+              onClick={() => setShowTranscript(!showTranscript)}
+            >
+              {showTranscript ? 'Hide transcript' : 'Show transcript'}
+            </button>
+            {showTranscript && (
+              <p id="mccp-video-transcript" className="video-transcript">
+                {VIDEO_TRANSCRIPT}
+              </p>
+            )}
           </div>
         </div>
 
@@ -460,6 +481,7 @@ export default function MCCPPage() {
                 ref={popupVideoRef}
               >
                 <source src={popupContent.src} type="video/mp4" />
+                <track kind="captions" src="/mccp/mccp-video.en.vtt" srcLang="en" label="English" default />
                 Your browser does not support the video tag.
               </video>
             )}
