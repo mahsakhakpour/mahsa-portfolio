@@ -28,10 +28,10 @@ function getResponse(message: string): string {
 
   const workExperience = "Mahsa's work experience includes:\n\n" +
     "Design Engineer at UGTS\n   Designs and builds web experiences end to end, from UX research and UI design to front-end development, and leads the NurKin project.\n\n" +
-    "Web Designer at Unibuild\n   Designed and managed the company website, improved its layout and user experience, maintained content through the CMS, and supported marketing campaigns.\n\n" +
+    "Web Designer & Developer at Unibuild Construction Management\n   Designed and maintained the company website on WordPress, customising it with CSS and PHP. Managed the internal project database and stakeholder information, and coordinated with stakeholders and the City on construction permits.\n\n" +
     "Multimedia Developer at Campus Support\n   Created visual designs for an educational platform used by universities and colleges.\n\n" +
-    "Web Designer at UGTS\n   Designed and managed the organization's websites and supported its marketing.\n\n" +
-    "Web Designer at CI Employment\n   Designed and managed the company website and supported its marketing.";
+    "Web Designer & Developer at UGTS\n   Designed and managed the organization's websites on WordPress, customising them with CSS and PHP, and supported its marketing.\n\n" +
+    "Web Designer & Developer at CI Employment\n   Designed and managed the company website on WordPress, customising it with CSS and PHP, and supported its marketing.";
 
   // INTERIYOUR project (specific)
   if (m.includes('interiyour') || m.includes('interior design')) {
