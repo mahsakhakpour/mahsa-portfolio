@@ -7,7 +7,6 @@ export default function Footer() {
       <div className="footer-content">
         <div className="footer-copyright">
           <p>© {new Date().getFullYear()} Mahsa Khakpour. All rights reserved.</p>
-<p>Services provided through Ahora Solutions Ltd.</p>
         </div>
         
         <div className="footer-links">

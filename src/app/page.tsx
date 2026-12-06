@@ -5,7 +5,6 @@ import {
   FaPalette,
   FaChartLine,
   FaUniversalAccess,
-  FaCog,
   FaLayerGroup,
   FaLinkedin,
   FaGithub,
@@ -73,7 +72,7 @@ export default function HomePage() {
                 Education includes a <strong>Master of Science in Computer Science</strong> from Northeastern University, an <strong>Associate Certificate in Applied Web Development</strong> from BCIT, and a <strong>Bachelor's degree in Computer-Software Engineering</strong>.
               </p>
               <p>
-                I also run Ahora Solutions Ltd., a British Columbia–based company through which I provide design and development services to clients.
+                I also run Ahora Solutions Ltd., a British Columbia–based company through which I design and build user-centred products, from research to working code.
               </p>
               <p>
                 But what drives me isn't the technology itself.
@@ -141,9 +140,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* What I Offer */}
+        {/* What I Do */}
         <section className="offer">
-          <h2>What I Offer</h2>
+          <h2>What I Do</h2>
 
           <div className="offer-grid">
             <div className="offer-card">
@@ -190,16 +189,6 @@ export default function HomePage() {
               <p>
                 Creating reusable components and consistent patterns, built to
                 WCAG standards so interfaces work for everyone.
-              </p>
-            </div>
-
-            <div className="offer-card">
-              <FaCog className="offer-icon" />
-              <h3>Content Management Systems</h3>
-              <p>
-                Building and customizing user-friendly content management systems
-                that allow clients to easily manage their own websites without coding.
-                Expertise in various CMS platforms and headless solutions.
               </p>
             </div>
           </div>
