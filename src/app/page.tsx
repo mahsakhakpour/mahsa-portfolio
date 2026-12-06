@@ -4,7 +4,7 @@ import {
   FaLaptopCode,
   FaPalette,
   FaChartLine,
-  FaUniversalAccess,
+  FaMousePointer,
   FaLayerGroup,
   FaLinkedin,
   FaGithub,
@@ -184,11 +184,11 @@ export default function HomePage() {
             </div>
 
             <div className="offer-card">
-              <FaUniversalAccess className="offer-icon" />
-              <h3>Design Systems &amp; Accessibility</h3>
+              <FaMousePointer className="offer-icon" />
+              <h3>Prototyping</h3>
               <p>
-                Creating reusable components and consistent patterns, built to
-                WCAG standards so interfaces work for everyone.
+                Prototyping in both Figma and code, testing ideas early with
+                interactive prototypes before building the final product.
               </p>
             </div>
           </div>
