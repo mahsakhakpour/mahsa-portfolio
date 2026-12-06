@@ -27,10 +27,10 @@ function getResponse(message: string): string {
   const hasWord = (word: string) => new RegExp(`\\b${word}\\b`).test(m);
 
   const workExperience = "Mahsa's work experience includes:\n\n" +
-    "Design Engineer at UGTS\n   Designs and builds web experiences end to end, from UX research and UI design to front-end development, and leads the NurKin project.\n\n" +
+    "Design Engineer at UGTS\n   Designs and builds web experiences end to end, from UX research and UI design to front-end development, applies WCAG accessibility practices, and leads the NurKin project.\n\n" +
     "Web Designer & Developer at Unibuild Construction Management\n   Designed and maintained the company website on WordPress, customising it with CSS and PHP. Managed the internal project database and stakeholder information, and coordinated with stakeholders and the City on construction permits.\n\n" +
     "Multimedia Developer at Campus Support\n   Created visual designs for an educational platform used by universities and colleges.\n\n" +
-    "Web Designer & Developer at UGTS\n   Designed and managed the organization's websites on WordPress, customising them with CSS and PHP, and supported its marketing.\n\n" +
+    "Web Designer & Developer at UGTS\n   Designed and managed the organization's websites on WordPress, customising them with CSS and PHP, applied WCAG accessibility practices, and supported its marketing.\n\n" +
     "Web Designer & Developer at CI Employment\n   Designed and managed the company website on WordPress, customising it with CSS and PHP, and supported its marketing.";
 
   // INTERIYOUR project (specific)

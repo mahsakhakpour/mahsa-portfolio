@@ -169,7 +169,7 @@ export default function HomePage() {
               <FaLayerGroup className="offer-icon" />
               <h3>Front-End Development</h3>
               <p>
-                Building responsive, performant interfaces with React, Next.js,
+                Building responsive, accessible (WCAG) interfaces with React, Next.js,
                 TypeScript, and Tailwind CSS, so what's designed is what ships.
               </p>
             </div>
