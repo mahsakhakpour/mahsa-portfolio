@@ -72,7 +72,7 @@ export default function HomePage() {
                 Education includes a <strong>Master of Science in Computer Science</strong> from Northeastern University, an <strong>Associate Certificate in Applied Web Development</strong> from BCIT, and a <strong>Bachelor's degree in Computer-Software Engineering</strong>.
               </p>
               <p>
-                I also run Ahora Solutions Ltd., a British Columbia–based company through which I design and build user-centred products, from research to working code.
+                I design and build user-centred products, from research to working code.
               </p>
               <p>
                 But what drives me isn't the technology itself.
