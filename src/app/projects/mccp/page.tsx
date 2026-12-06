@@ -560,7 +560,7 @@ export default function MCCPPage() {
       </div>
 
       <footer>
-        <p><strong>© 2025 Mahsa Khakpour | Sliding Circle Algorithm | Interactive Visualization</strong></p>
+        <p><strong>© 2025–2026 Mahsa Khakpour | Sliding Circle Algorithm | Interactive Visualization</strong></p>
         <p className="footer-note"><strong>Work done as a Capstone Project at Northeastern University, Vancouver Campus, under Prof. Mario Nascimento's supervision.</strong></p>
       </footer>
     </div>
