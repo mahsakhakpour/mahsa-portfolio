@@ -4,9 +4,10 @@
   --project-bg-secondary: #ffffff;
   --project-text-primary: #111827;
   --project-text-secondary: #4b5563;
-  --project-accent: #10b981;
+  --project-accent: #047857;
   --project-accent-dark: #059669;
-  --project-accent-light: #34d399;
+  --project-accent-light: #0b835c;
+  --project-hero-end: #047857;
   --project-border: #e5e7eb;
   --project-shadow: rgba(0, 0, 0, 0.1);
   --project-card-bg: #ffffff;
@@ -21,6 +22,9 @@ body.dark .project-page {
   --project-border: #334155;
   --project-shadow: rgba(0, 0, 0, 0.4);
   --project-card-bg: #1e293b;
+  --project-accent: #10b981;
+  --project-accent-light: #34d399;
+  --project-hero-end: #10b981;
 }
 
 .project-page {
@@ -42,7 +46,7 @@ body.dark .project-page {
 /* Hero Section */
 .project-hero {
   --hover-shadow: var(--hover-glow);
-  background: linear-gradient(135deg, #0f172a 0%, #10b981 100%);
+  background: linear-gradient(135deg, #0f172a 0%, var(--project-hero-end) 100%);
   color: white;
   padding: 4rem 0;
   position: relative;
@@ -94,7 +98,7 @@ body.dark .project-page {
 
 .project-btn-primary {
   background: white;
-  color: #10b981;
+  color: var(--project-accent);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
@@ -120,7 +124,7 @@ body.dark .project-page {
 }
 
 .project-section-title span {
-  background: linear-gradient(135deg, #10b981, #34d399);
+  background: linear-gradient(135deg, var(--project-accent), var(--project-accent-light));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -163,7 +167,7 @@ body.dark .project-page {
   font-size: 2.5rem;
   font-weight: 800;
   margin-bottom: 0.5rem;
-  color: #10b981;
+  color: var(--project-accent);
 }
 
 .project-feature-card h4 {

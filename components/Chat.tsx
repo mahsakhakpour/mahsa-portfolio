@@ -46,7 +46,7 @@ export default function Chat() {
           rel="noopener noreferrer"
           className="chat-link"
           style={{
-            color: "#10b981",
+            color: "var(--accent)",
             textDecoration: "underline",
             wordBreak: "break-all",
             display: "inline-block"

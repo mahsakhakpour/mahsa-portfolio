@@ -55,30 +55,31 @@ body {
   --text-primary: #111827;
   --text-secondary: #4b5563;
   --text-light: #6b7280;
-  --accent: #10b981;
-  --accent-light: #34d399;
+  /* Light mode uses a deeper emerald so green text and white-on-green pass WCAG AA (4.5:1) */
+  --accent: #047857;
+  --accent-light: #0b835c;
   --accent-dark: #059669;
   --border-color: #e5e7eb;
   --shadow: rgba(0, 0, 0, 0.1);
-  --header-bg: linear-gradient(135deg, #0f172a 0%, #10b981 100%);
+  --header-bg: linear-gradient(135deg, #0f172a 0%, #047857 100%);
   --header-text: white;
   --skill-bg: white;
-  --skill-text: #10b981;
+  --skill-text: #047857;
   --offer-card-bg: white;
-  --offer-card-text: #10b981;
-  --cta-bg: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --offer-card-text: #047857;
+  --cta-bg: linear-gradient(135deg, #047857 0%, #0b835c 100%);
   --cta-text: white;
-  --footer-bg: linear-gradient(135deg, #0f172a 0%, #10b981 100%);
-  --footer-text: rgba(255,255,255,0.8);
+  --footer-bg: linear-gradient(135deg, #0f172a 0%, #047857 100%);
+  --footer-text: #ffffff;
   --chat-bg: #f9fafb;
   --chat-bot-bg: white;
-  --chat-user-bg: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --chat-user-bg: linear-gradient(135deg, #047857 0%, #0b835c 100%);
   --chat-input-bg: white;
   --chat-input-border: #e5e7eb;
-  --chat-send-btn: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --chat-send-btn: linear-gradient(135deg, #047857 0%, #0b835c 100%);
   --dropdown-bg: white;
   --dropdown-text: #1a4d4d;
-  --dropdown-hover-bg: #10b981;
+  --dropdown-hover-bg: #047857;
   --dropdown-hover-text: white;
 }
 
@@ -106,7 +107,7 @@ body.dark {
   --cta-bg: linear-gradient(135deg, #10b981 0%, #34d399 100%);
   --cta-text: white;
   --footer-bg: linear-gradient(135deg, #0f172a 0%, #10b981 100%);
-  --footer-text: rgba(255,255,255,0.8);
+  --footer-text: #ffffff;
   --chat-bg: #1e293b;
   --chat-bot-bg: #334155;
   --chat-user-bg: linear-gradient(135deg, #10b981 0%, #34d399 100%);
@@ -331,7 +332,6 @@ body {
 .footer-copyright {
   font-size: 0.9rem;
   font-weight: bold;
-  opacity: 0.9;
   letter-spacing: 0.5px;
 }
 
@@ -721,7 +721,7 @@ body.dark .hero h1 {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  background: var(--cta-bg);
   color: white;
   border: none;
   cursor: pointer;
@@ -958,8 +958,8 @@ body.dark .chat-floating-button {
 .chat-clear-btn {
   padding: 14px 24px;
   background: transparent;
-  color: #10b981;
-  border: 1.5px solid #10b981;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
   border-radius: 40px;
   cursor: pointer;
   font-weight: 600;
