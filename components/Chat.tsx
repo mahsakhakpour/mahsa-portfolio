@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { FaComments, FaTimes } from "react-icons/fa";
+import { useModalFocus } from "./useModalFocus";
 
 interface Message {
   user: string;
@@ -15,6 +16,10 @@ export default function Chat() {
   const [isLoading, setIsLoading] = useState(false);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+
+  // Escape closes the chat and Tab stays inside it while it is open
+  useModalFocus(modalRef, isOpen, () => setIsOpen(false));
 
   // Function to render markdown-style links as clickable HTML
   const renderMessageWithLinks = (text: string) => {
@@ -181,12 +186,19 @@ export default function Chat() {
       {/* Chat Modal */}
       {isOpen && (
         <div className="chat-modal-overlay" onClick={() => setIsOpen(false)}>
-          <div className="chat-modal" onClick={(e) => e.stopPropagation()}>
+          <div
+            ref={modalRef}
+            className="chat-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="chat-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* Modal Header */}
             <div className="chat-modal-header">
               <div className="chat-modal-title">
                 <FaComments size={20} />
-                <h3>Chat with Mahsa</h3>
+                <h2 id="chat-modal-title">Chat with Mahsa</h2>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
@@ -202,7 +214,7 @@ export default function Chat() {
               {messages.length === 0 && (
                 <div className="chat-welcome">
                   <div className="chat-welcome-icon">💬</div>
-                  <h3>Hi! I&apos;m Mahsa&apos;s assistant</h3>
+                  <h2>Hi! I&apos;m Mahsa&apos;s assistant</h2>
                   <p>Ask me anything about her skills, projects, or experience!</p>
                   <div className="suggested-questions">
                     {suggestedQuestions.map((q, i) => (
@@ -252,6 +264,7 @@ export default function Chat() {
                 onKeyDown={(e) => e.key === "Enter" && sendMessage()}
                 disabled={isLoading}
                 placeholder="Ask me about Mahsa..."
+                aria-label="Message"
                 className="chat-input"
               />
               <button 

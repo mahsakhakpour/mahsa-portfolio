@@ -77,12 +77,34 @@ export default function Header() {
           className={styles.dropdown}
           onMouseEnter={() => window.innerWidth > 768 && setDropdownOpen(true)}
           onMouseLeave={() => window.innerWidth > 768 && setDropdownOpen(false)}
-          onClick={() => window.innerWidth <= 768 && setDropdownOpen(!dropdownOpen)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape" && dropdownOpen) {
+              setDropdownOpen(false);
+              (e.currentTarget.querySelector("button") as HTMLButtonElement | null)?.focus();
+            }
+          }}
+          onBlur={(e) => {
+            // Close when keyboard focus moves outside the menu
+            const next = e.relatedTarget as Node | null;
+            if (next && !e.currentTarget.contains(next)) setDropdownOpen(false);
+          }}
         >
-          <span className={styles.navItem}>Portfolio ▾</span>
+          <button
+            type="button"
+            className={`${styles.navItem} ${styles.navButton}`}
+            aria-expanded={dropdownOpen}
+            aria-controls="portfolio-menu"
+            onClick={(e) => {
+              // Tap on mobile, or Enter/Space from the keyboard (detail is 0);
+              // on desktop the mouse opens it on hover as before
+              if (window.innerWidth <= 768 || e.detail === 0) setDropdownOpen(!dropdownOpen);
+            }}
+          >
+            Portfolio <span aria-hidden="true">▾</span>
+          </button>
 
           {dropdownOpen && (
-            <div className={styles.dropdownMenu}>
+            <div id="portfolio-menu" className={styles.dropdownMenu}>
               <Link href="/projects" className={styles.dropdownLink} onClick={closeMobileMenu}>
                 Projects
               </Link>
@@ -97,7 +119,11 @@ export default function Header() {
           Contact
         </Link>
 
-        <button onClick={toggleTheme} className={styles.themeToggle}>
+        <button
+          onClick={toggleTheme}
+          className={styles.themeToggle}
+          aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+        >
           {darkMode ? <FaSun size={20} /> : <FaMoon size={20} />}
         </button>
       </nav>

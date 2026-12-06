@@ -26,6 +26,7 @@ export default function KanbasPage() {
 
       {/* Tech Grid */}
       <section className="section tech-grid">
+        <h2 className="sr-only">Tech Stack</h2>
         <div className="tech-box">
           <h3>Front-End</h3>
           <ul>
@@ -59,7 +60,7 @@ export default function KanbasPage() {
 
         <div className="feature">
           <div>
-            <h4>Personalized Dashboard</h4>
+            <h3>Personalized Dashboard</h3>
             <p>
               Customized course overview with quick navigation, recent activity feed, and course cards for easy access to enrolled courses.
             </p>
@@ -70,7 +71,7 @@ export default function KanbasPage() {
         <div className="feature">
           <img src="/kanbas-images/module.png" alt="Modules" />
           <div>
-            <h4>Modules & Content</h4>
+            <h3>Modules & Content</h3>
             <p>
               Organize course materials into structured modules with lessons, assignments, and resources. Features drag-and-drop reordering, publish/unpublish controls, and sequential navigation.
             </p>
@@ -79,7 +80,7 @@ export default function KanbasPage() {
 
         <div className="feature">
           <div>
-            <h4>Assignments System</h4>
+            <h3>Assignments System</h3>
             <p>
               Create and manage assignments with due dates, points, submission tracking, grading functionality, and late submission handling.
             </p>
@@ -90,7 +91,7 @@ export default function KanbasPage() {
         <div className="feature">
           <img src="/kanbas-images/grades.png" alt="Grades" />
           <div>
-            <h4>Grade Management</h4>
+            <h3>Grade Management</h3>
             <p>
               The grading system automatically calculates scores and displays real-time progress. Instructors can create assessments while students track their performance through an integrated grade book.
             </p>

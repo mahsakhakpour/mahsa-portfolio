@@ -322,7 +322,7 @@ section:has(.tech-grid) {
   width: 50%;
 }
 
-.feature h4 {
+.feature h3 {
   font-size: 1.8rem;
   color: var(--offer-card-text);
   margin-bottom: 16px;
@@ -459,7 +459,7 @@ section:has(.tech-grid) {
     width: 100%;
   }
   
-  .feature h4 {
+  .feature h3 {
     font-size: 1.6rem;
   }
 }

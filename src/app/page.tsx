@@ -32,7 +32,7 @@ export default function HomePage() {
 
   return (
     <>
-      <main>
+      <div>
         {/* Hero */}
         <section className="hero">
           <h1>
@@ -230,7 +230,7 @@ export default function HomePage() {
             </a>
           </div>
         </section>
-      </main>
+      </div>
 
       <Chat />
     </>

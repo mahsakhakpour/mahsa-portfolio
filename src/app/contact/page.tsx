@@ -42,7 +42,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <main className="contact-page">
+      <div className="contact-page">
         <section className="contact-hero">
           <h1>Contact</h1>
           <p>If you would like to collaborate, discuss a project, or ask a question, feel free to reach out.</p>
@@ -64,21 +64,27 @@ export default function ContactPage() {
           </div>
 
           <form className="contact-form" onSubmit={handleSubmit}>
+            <label htmlFor="contact-name" className="sr-only">Your name</label>
             <input 
+              id="contact-name"
               type="text" 
               name="name" 
               placeholder="Your Name" 
               required 
               disabled={isLoading}
             />
+            <label htmlFor="contact-email" className="sr-only">Your email</label>
             <input 
+              id="contact-email"
               type="email" 
               name="email" 
               placeholder="Your Email" 
               required 
               disabled={isLoading}
             />
+            <label htmlFor="contact-message" className="sr-only">Your message</label>
             <textarea 
+              id="contact-message"
               name="message" 
               placeholder="Your Message" 
               rows={5} 
@@ -90,9 +96,11 @@ export default function ContactPage() {
             </button>
           </form>
 
-          {status && <p className="form-status">{status}</p>}
+          <div role="status" aria-live="polite">
+            {status && <p className="form-status">{status}</p>}
+          </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

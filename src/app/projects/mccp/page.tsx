@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { runMCCP } from './algorithms';
+import { useModalFocus } from '../../../../components/useModalFocus';
 import './style.css';
 
 interface Point {
@@ -324,14 +325,18 @@ export default function MCCPPage() {
     }
   };
 
-  // Close popup on Escape key
-  useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closePopup();
-    };
-    window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
-  }, []);
+  // Escape closes the popup, Tab stays inside it, and focus returns to the
+  // image or video that opened it
+  const popupRef = useRef<HTMLDivElement>(null);
+  useModalFocus(popupRef, popupContent !== null, closePopup);
+
+  // Let keyboard users open an image popup with Enter or Space
+  const openOnKey = (e: React.KeyboardEvent, src: string) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openPopup('image', src);
+    }
+  };
 
   return (
     <div className={`mccp-container ${isDarkMode ? 'dark-theme' : 'light-theme'}`}>
@@ -383,6 +388,10 @@ export default function MCCPPage() {
               src="/mccp/mccp-poster.png" 
               alt="MCCP Research Poster"
               className="media-image"
+              role="button"
+              tabIndex={0}
+              aria-label="View larger: MCCP Research Poster"
+              onKeyDown={(e) => openOnKey(e, '/mccp/mccp-poster.png')}
               onClick={() => openPopup('image', '/mccp/mccp-poster.png')}
               style={{ cursor: 'pointer' }}
             />
@@ -413,6 +422,10 @@ export default function MCCPPage() {
               src="/mccp/chart.png" 
               alt="MCCP Algorithm Flowchart"
               className="media-image"
+              role="button"
+              tabIndex={0}
+              aria-label="View larger: MCCP Algorithm Flowchart"
+              onKeyDown={(e) => openOnKey(e, '/mccp/chart.png')}
               onClick={() => openPopup('image', '/mccp/chart.png')}
               style={{ cursor: 'pointer' }}
             />
@@ -424,8 +437,15 @@ export default function MCCPPage() {
       {/* Popup Overlay */}
       {popupContent && (
         <div className="popup-overlay" onClick={closePopup}>
-          <div className="popup-content" onClick={(e) => e.stopPropagation()}>
-            <button className="popup-close" onClick={closePopup}>×</button>
+          <div
+            ref={popupRef}
+            className="popup-content"
+            role="dialog"
+            aria-modal="true"
+            aria-label={popupContent.type === 'image' ? 'Enlarged image' : 'Video'}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button type="button" className="popup-close" onClick={closePopup} aria-label="Close">×</button>
             {popupContent.type === 'image' ? (
               <img 
                 src={popupContent.src} 
@@ -451,8 +471,9 @@ export default function MCCPPage() {
       <div className="input-section">
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>Enter Your Points (one pair of X,Y coordinates per line):</label>
+            <label htmlFor="mccp-points">Enter Your Points (one pair of X,Y coordinates per line):</label>
             <textarea
+              id="mccp-points"
               rows={6}
               value={points}
               onChange={(e) => setPoints(e.target.value)}
@@ -473,19 +494,19 @@ export default function MCCPPage() {
 
           <div className="form-row">
             <div className="form-group">
-              <label>Cluster Distance (eps):</label>
-              <input type="number" step="0.1" value={eps} onChange={(e) => setEps(e.target.value)} required />
-              <small>How close points should be to form a group</small>
+              <label htmlFor="mccp-eps">Cluster Distance (eps):</label>
+              <input id="mccp-eps" aria-describedby="mccp-eps-hint" type="number" step="0.1" value={eps} onChange={(e) => setEps(e.target.value)} required />
+              <small id="mccp-eps-hint">How close points should be to form a group</small>
             </div>
             <div className="form-group">
-              <label>Min Points (minPts):</label>
-              <input type="number" step="1" value={minSamples} onChange={(e) => setMinSamples(e.target.value)} required />
-              <small>Minimum points needed for a dense group</small>
+              <label htmlFor="mccp-min-points">Min Points (minPts):</label>
+              <input id="mccp-min-points" aria-describedby="mccp-min-points-hint" type="number" step="1" value={minSamples} onChange={(e) => setMinSamples(e.target.value)} required />
+              <small id="mccp-min-points-hint">Minimum points needed for a dense group</small>
             </div>
             <div className="form-group">
-              <label>Circle Radius:</label>
-              <input type="number" step="0.1" value={radius} onChange={(e) => setRadius(e.target.value)} required />
-              <small>Size of the coverage circle</small>
+              <label htmlFor="mccp-radius">Circle Radius:</label>
+              <input id="mccp-radius" aria-describedby="mccp-radius-hint" type="number" step="0.1" value={radius} onChange={(e) => setRadius(e.target.value)} required />
+              <small id="mccp-radius-hint">Size of the coverage circle</small>
             </div>
           </div>
 

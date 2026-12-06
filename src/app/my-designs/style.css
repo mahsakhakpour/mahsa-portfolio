@@ -156,6 +156,69 @@ body.dark .design-title {
   border: 1px solid var(--border-color);
 }
 
+/* The pause/play button sits on top of the item */
+.grid-item {
+  position: relative;
+}
+
+/* Each item is a button so it can be opened with the keyboard;
+   strip button styles so it looks the same as before */
+.grid-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: inherit;
+}
+
+/* The item clips its content, so draw the focus ring inside the edge */
+.grid-open:focus-visible {
+  outline-offset: -5px;
+}
+
+.video-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.75);
+  color: #ffffff;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.video-toggle:hover {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
 /* Grid Media */
 .grid-media {
   width: 100%;
