@@ -70,14 +70,12 @@ body.dark .project-page {
   font-size: 2rem;
   text-align: center;
   margin: 3rem 0 2rem;
-  color: var(--project-text-primary);
+  color: var(--heading-green);
 }
 
 .project-section-title span {
-  background: linear-gradient(135deg, #10b981, #34d399);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  /* Titles are one colour now: the span takes the heading's green */
+  color: inherit;
 }
 
 /* Screenshot Items */
@@ -149,7 +147,7 @@ body.dark .project-page {
 
 .project-feature-card h3 {
   font-size: 2.5rem;
-  color: #10b981;
+  color: var(--heading-green);
   margin-bottom: 1rem;
   font-weight: bold;
 }
@@ -228,14 +226,14 @@ body.dark .project-page {
 /* On the green header: white button with green text, as on InteriYOUR */
 .project-btn-primary {
   background: #ffffff;
-  color: #047857;
+  color: #0b825b; /* light-mode title green: this button stays white in both modes */
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 /* On the light "Ready to Explore?" card a white button would disappear,
    so it is solid green there */
 .project-links .project-btn-primary {
-  background: #047857;
+  background: var(--heading-green);
   color: #ffffff;
 }
 

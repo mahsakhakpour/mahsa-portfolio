@@ -180,7 +180,7 @@ body {
 
 .section h2 {
   margin-bottom: 30px;
-  color: var(--text-primary);
+  color: var(--heading-green);
   font-size: 2.4rem;
   font-weight: 700;
   letter-spacing: -0.5px;
@@ -195,17 +195,15 @@ body {
   left: 0;
   width: 60px;
   height: 4px;
-  background: var(--accent);
+  background: var(--heading-green);
   border-radius: 4px;
 }
 
-/* Green accent word in headings, as on the InteriYOUR page */
+/* Accent word inside titles */
 .section h2 span,
 .roles h2 span {
-  background: linear-gradient(135deg, #10b981, #34d399);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  /* Titles are one colour now: the span takes the heading's green */
+  color: inherit;
 }
 
 /* Tech Grid */
@@ -232,7 +230,7 @@ body {
 .tech-box h3 {
   font-size: 1.1rem;
   margin-bottom: 8px !important;
-  color: var(--offer-card-text);
+  color: var(--heading-green);
   line-height: 1.3;
   font-weight: 700;
   text-transform: uppercase;
@@ -248,7 +246,7 @@ body {
   left: 25%;
   width: 50%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background: linear-gradient(90deg, transparent, var(--heading-green), transparent);
 }
 
 .tech-box ul {
@@ -308,7 +306,7 @@ section:has(.tech-grid) {
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-light), var(--accent));
+  background: var(--heading-green);
   transform: translateX(-100%);
   transition: transform 0.6s ease;
 }
@@ -371,7 +369,7 @@ section:has(.tech-grid) {
 
 .roles h2 {
   margin-bottom: 15px !important;
-  color: var(--text-primary);
+  color: var(--heading-green);
   font-size: 2.2rem;
   font-weight: 700;
   letter-spacing: -0.5px;
@@ -396,7 +394,7 @@ section:has(.tech-grid) {
   content: "✓";
   position: absolute;
   left: 0;
-  color: var(--accent);
+  color: var(--heading-green);
   font-size: 1rem;
 }
 

@@ -168,7 +168,7 @@ body.dark .dropdownLink {
 }
 
 body.dark .dropdownLink:hover {
-  background: #10b981 !important;
+  background: var(--heading-green) !important;
   color: white !important;
 }
 
@@ -242,7 +242,7 @@ body.dark .dropdownLink:hover {
   }
   
   body.dark .dropdownLink:hover {
-    background: #10b981 !important;
+    background: var(--heading-green) !important;
     color: white !important;
   }
 

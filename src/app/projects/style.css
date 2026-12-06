@@ -187,7 +187,7 @@ img, video {
   left: 25%;
   width: 50%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background: linear-gradient(90deg, transparent, var(--heading-green), transparent);
 }
 
 /* No hover animation on title */

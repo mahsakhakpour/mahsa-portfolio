@@ -94,7 +94,7 @@ body.dark .project-page {
 
 .project-btn-primary {
   background: white;
-  color: #10b981;
+  color: #0b825b; /* light-mode title green: this button stays white in both modes */
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
@@ -116,14 +116,12 @@ body.dark .project-page {
   text-align: left;
   margin-top: 2rem;
   margin-bottom: 1.5rem;
-  color: var(--project-text-primary);
+  color: var(--heading-green);
 }
 
 .project-section-title span {
-  background: linear-gradient(135deg, #10b981, #34d399);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  /* Titles are one colour now: the span takes the heading's green */
+  color: inherit;
 }
 
 /* Overview Section - LEFT ALIGNED */
@@ -163,7 +161,7 @@ body.dark .project-page {
   font-size: 2.5rem;
   font-weight: 800;
   margin-bottom: 0.5rem;
-  color: #10b981;
+  color: var(--heading-green);
 }
 
 .project-feature-card h4 {
@@ -302,7 +300,7 @@ body.dark .project-iframe-wrapper {
 
 .case-study-thumb:focus-visible,
 .case-study-lightbox-close:focus-visible {
-  outline: 3px solid var(--project-accent);
+  outline: 3px solid var(--heading-green);
   outline-offset: 3px;
 }
 

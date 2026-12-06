@@ -123,7 +123,7 @@ img, video {
 .contact-info h2 {
   font-size: 2rem;
   margin-bottom: 20px;
-  color: var(--text-primary);
+  color: var(--heading-green);
   font-weight: 700;
   letter-spacing: -0.5px;
   position: relative;
@@ -137,7 +137,7 @@ img, video {
   left: 0;
   width: 50px;
   height: 3px;
-  background: var(--accent);
+  background: var(--heading-green);
   border-radius: 4px;
 }
 
@@ -163,7 +163,7 @@ img, video {
   display: inline-block;
   padding: 12px 24px;
   background: var(--bg-secondary);
-  color: var(--accent);
+  color: var(--heading-green);
   text-decoration: none;
   border-radius: 50px;
   font-weight: 600;
@@ -198,7 +198,7 @@ img, video {
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-  border-color: var(--accent);
+  border-color: var(--heading-green);
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
 }
 
