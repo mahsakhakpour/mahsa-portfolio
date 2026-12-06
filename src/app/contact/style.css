@@ -123,7 +123,7 @@ img, video {
 .contact-info h2 {
   font-size: 2rem;
   margin-bottom: 20px;
-  color: var(--accent);
+  color: var(--text-primary);
   font-weight: 700;
   letter-spacing: -0.5px;
   position: relative;

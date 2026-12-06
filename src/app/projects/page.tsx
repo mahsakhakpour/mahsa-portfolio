@@ -37,10 +37,12 @@ export default function ProjectsPage() {
 
   return (
     <div className="projects-page">
-      <h1 className="projects-title">Project Samples</h1>
-      <p className="projects-subtitle">
-        Here are some project samples. Please click on each to see details:
-      </p>
+      <section className="page-hero">
+        <h1 className="projects-title">Project Samples</h1>
+        <p className="projects-subtitle">
+          Here are some project samples. Please click on each to see details:
+        </p>
+      </section>
 
       <div className="projects-grid">
         {projects.map((project, index) => (

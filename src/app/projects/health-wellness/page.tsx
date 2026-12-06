@@ -84,7 +84,6 @@ export default function HealthWellnessProject() {
               target="_blank" 
               rel="noopener noreferrer" 
               className="project-btn project-btn-primary"
-              style={{ backgroundColor: '#0d9488', color: 'white' }}
             >
               Live Demo
             </a>
@@ -158,7 +157,6 @@ export default function HealthWellnessProject() {
         target="_blank" 
         rel="noopener noreferrer" 
         className="project-btn project-btn-primary"
-        style={{ backgroundColor: '#0d9488', color: 'white' }}
       >
         Live Demo
       </a>

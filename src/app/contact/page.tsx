@@ -43,14 +43,14 @@ export default function ContactPage() {
   return (
     <>
       <div className="contact-page">
-        <section className="contact-hero">
+        <section className="contact-hero page-hero">
           <h1>Contact</h1>
           <p>If you would like to collaborate, discuss a project, or ask a question, feel free to reach out.</p>
         </section>
 
         <section className="contact-container">
           <div className="contact-info">
-            <h2>Get in Touch</h2>
+            <h2>Get in <span>Touch</span></h2>
             <p>
               I am open to discussing development projects, collaboration opportunities,
               and professional inquiries.

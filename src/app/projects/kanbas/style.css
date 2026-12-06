@@ -123,8 +123,11 @@ body {
   align-items: center;
   gap: 60px;
   margin-bottom: 20px !important;
-  background: var(--bg-gradient-start);
-  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  /* The green gradient header from the InteriYOUR page. It runs from right
+     to left here so the text side is the dark end (WCAG AA); the screenshot
+     sits on the green end. */
+  background: linear-gradient(270deg, #0f172a 0%, #10b981 100%);
+  color: #ffffff;
   padding: 40px;
   border-radius: 32px;
   box-shadow: 0 20px 40px -10px var(--shadow);
@@ -146,7 +149,7 @@ body {
 .hero-text p {
   margin-top: 20px;
   line-height: 1.8;
-  color: var(--text-secondary);
+  color: #ffffff;
   font-size: 1.1rem;
 }
 
@@ -154,25 +157,19 @@ body {
 .title {
   font-size: 3.2rem;
   margin-bottom: 10px;
-  color: var(--accent);
+  color: #ffffff;
   font-weight: 800;
   letter-spacing: -1px;
   line-height: 1.2;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .title span {
   display: block;
   font-size: 1.2rem;
-  color: var(--text-secondary);
+  color: #ffffff;
   margin-top: 8px;
   font-weight: 400;
   letter-spacing: 0;
-  background: none;
-  -webkit-text-fill-color: var(--text-secondary);
 }
 
 /* Sections */
@@ -183,7 +180,7 @@ body {
 
 .section h2 {
   margin-bottom: 30px;
-  color: var(--accent);
+  color: var(--text-primary);
   font-size: 2.4rem;
   font-weight: 700;
   letter-spacing: -0.5px;
@@ -200,6 +197,15 @@ body {
   height: 4px;
   background: var(--accent);
   border-radius: 4px;
+}
+
+/* Green accent word in headings, as on the InteriYOUR page */
+.section h2 span,
+.roles h2 span {
+  background: linear-gradient(135deg, #10b981, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 /* Tech Grid */
@@ -324,7 +330,7 @@ section:has(.tech-grid) {
 
 .feature h3 {
   font-size: 1.8rem;
-  color: var(--offer-card-text);
+  color: var(--text-primary);
   margin-bottom: 16px;
   font-weight: 700;
   letter-spacing: -0.5px;
@@ -365,7 +371,7 @@ section:has(.tech-grid) {
 
 .roles h2 {
   margin-bottom: 15px !important;
-  color: var(--accent);
+  color: var(--text-primary);
   font-size: 2.2rem;
   font-weight: 700;
   letter-spacing: -0.5px;

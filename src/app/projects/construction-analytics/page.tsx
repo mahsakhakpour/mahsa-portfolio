@@ -66,7 +66,6 @@ export default function ConstructionAnalyticsProject() {
               target="_blank" 
               rel="noopener noreferrer" 
               className="project-btn project-btn-primary"
-              style={{ backgroundColor: '#10b981', color: 'white' }}
             >
               Live Demo
             </a>
@@ -83,8 +82,7 @@ export default function ConstructionAnalyticsProject() {
   href="/constructionAnalytics/Construction_Analytics_Case_Study.pdf"
   target="_blank" 
   rel="noopener noreferrer" 
-  className="project-btn project-btn-outline"
-  style={{ backgroundColor: '#10b981', color: 'white' }}
+  className="project-btn project-btn-primary"
 >
   Case Study
 </a>
@@ -149,7 +147,6 @@ export default function ConstructionAnalyticsProject() {
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="project-btn project-btn-primary"
-                style={{ backgroundColor: '#10b981', color: 'white' }}
               >
                 Live Demo
               </a>

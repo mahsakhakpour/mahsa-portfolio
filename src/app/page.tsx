@@ -34,7 +34,7 @@ export default function HomePage() {
     <>
       <div>
         {/* Hero */}
-        <section className="hero">
+        <section className="hero page-hero">
           <h1>
             Bringing Ideas to Life <br />
             In the Digital World
@@ -52,7 +52,7 @@ export default function HomePage() {
             <img src="/Mahsa.png" alt="Mahsa Khakpour" className="about-photo" />
 
             <div className="about-text">
-              <h2>About Me</h2>
+              <h2>About <span>Me</span></h2>
               <p>
                 As a <strong>Design Engineer</strong>, I bring together <strong>UX/UI design</strong> and <strong>front-end development</strong>, driven by a deep love for human-centered experiences. My work lives at the intersection of user empathy, visual storytelling, and problem-solving.
               </p>
@@ -86,7 +86,7 @@ export default function HomePage() {
 
         {/* Design Philosophy */}
         <section className="summary" style={{ textAlign: "left" }}>
-          <h2>Design Philosophy</h2>
+          <h2>Design <span>Philosophy</span></h2>
           <p>
             Design isn't just how it looks, it's how it feels, how it flows, and how it serves the people who use it.
           </p>
@@ -102,7 +102,7 @@ export default function HomePage() {
 
         {/* How I Work */}
         <section className="summary" style={{ textAlign: "left" }}>
-          <h2>How I Work</h2>
+          <h2>How I <span>Work</span></h2>
           <p>
             <strong>1. Understand the problem.</strong> Research, personas, and user journeys define who the product is for and what they need.
           </p>
@@ -122,7 +122,7 @@ export default function HomePage() {
 
         {/* Skills */}
         <section className="skills" id="skills">
-          <h2>Skills Overview</h2>
+          <h2>Skills <span>Overview</span></h2>
 
           <div className="skills-marquee">
             <div className="skills-track">
@@ -142,7 +142,7 @@ export default function HomePage() {
 
         {/* What I Do */}
         <section className="offer">
-          <h2>What I Do</h2>
+          <h2>What I <span>Do</span></h2>
 
           <div className="offer-grid">
             <div className="offer-card">
@@ -196,7 +196,7 @@ export default function HomePage() {
 
         {/* Contact */}
         <section className="contact" id="contact">
-          <h2>Contact</h2>
+          <h2><span>Contact</span></h2>
           <p>
             If you'd like to work together or have any questions, I'd love to hear from you.
           </p>

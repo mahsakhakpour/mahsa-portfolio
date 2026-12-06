@@ -56,7 +56,7 @@ export default function KanbasPage() {
       </section>
 
       <section className="section">
-        <h2>Key Features & Functionality</h2>
+        <h2>Key Features &amp; <span>Functionality</span></h2>
 
         <div className="feature">
           <div>
@@ -100,7 +100,7 @@ export default function KanbasPage() {
       </section>
 
       <section className="section roles">
-        <h2>User Roles</h2>
+        <h2>User <span>Roles</span></h2>
         <ul>
           <li>Students who can enroll in courses and submit work</li>
           <li>Faculty who can create courses and grade assignments</li>

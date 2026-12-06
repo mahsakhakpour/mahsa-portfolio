@@ -138,7 +138,9 @@ export default function MyDesigns() {
 
   return (
     <div className="design-page">
-      <h1 className="design-title">Design & Media Samples</h1>
+      <section className="page-hero">
+        <h1 className="design-title">Design & Media Samples</h1>
+      </section>
 
       <div className="grid-container">
         {items.map((item) => {
