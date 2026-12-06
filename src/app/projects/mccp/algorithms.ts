@@ -170,7 +170,7 @@ export function bruteForceAlgorithm(
   return { center: bestCenter, count: maxCount };
 }
 
-export function suggestAIParameters(points: number[][]): {
+export function suggestParameters(points: number[][]): {
   suggested_eps: number;
   suggested_min_samples: number;
   suggested_radius: number;
@@ -226,7 +226,7 @@ export function suggestAIParameters(points: number[][]): {
     suggested_radius: Math.round(radius * 10) / 10,
     confidence,
     density: Math.round(density * 1000) / 1000,
-    message: `AI analyzed ${n} points with density ${(density * 1000).toFixed(3)}`,
+    message: `Analyzed ${n} points with density ${(density * 1000).toFixed(3)}`,
     reasoning
   };
 }
@@ -297,7 +297,7 @@ export function predictHotspots(points: number[][], radius: number): {
   return {
     hotspots: hotspots.slice(0, 5),
     total_hotspots: hotspots.length,
-    message: `AI identified ${Math.min(5, hotspots.length)} potential service locations`,
+    message: `Identified ${Math.min(5, hotspots.length)} potential service locations`,
     analysis: `Based on ${points.length} points distributed across the area`
   };
 }
@@ -360,7 +360,7 @@ export function getDataInsights(
   
   return {
     insights,
-    summary: `AI analyzed ${n} points with ${(density * 1000).toFixed(3)} density`,
+    summary: `Analyzed ${n} points with ${(density * 1000).toFixed(3)} density`,
     statistics: {
       x_range: Math.round(xRange * 100) / 100,
       y_range: Math.round(yRange * 100) / 100,

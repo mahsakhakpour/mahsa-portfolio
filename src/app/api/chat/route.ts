@@ -69,7 +69,7 @@ function getResponse(message: string): string {
   // MCCP project
   if (m.includes('mccp')) {
     return "MCCP (Maximum Circular Coverage Problem) is Mahsa's capstone project. It uses DBSCAN clustering and a Sliding Circle algorithm to find where a circle covers the most points.\n\n" +
-      "It achieves 94% accuracy and 99% faster execution than brute force. Applications include optimizing 5G tower installations, locating traffic lights, positioning mobile ambulance hubs, and selecting spots for food truck parking.\n\n" +
+      "In testing on 10K and 100K points, it achieves 94–95% accuracy and runs over 99% faster than brute force (up to 238x). Applications include optimizing 5G tower installations, locating traffic lights, positioning mobile ambulance hubs, and selecting spots for food truck parking.\n\n" +
       "Mahsa built an interactive visualization in Next.js and TypeScript that shows how the algorithm works and compares its accuracy and speed against a brute-force search. The algorithm itself runs in Python with FastAPI.\n\n" +
       "View project: [https://www.mahsa.website/projects/mccp](https://www.mahsa.website/projects/mccp)";
   }
@@ -137,7 +137,7 @@ function getResponse(message: string): string {
   if (m.includes('skill') || m.includes('technolog') || m.includes('tech stack')) {
     return "Mahsa's skills include:\n\n" +
       "Design: UX research, user interviews, personas, journey mapping, wireframing, prototyping, usability testing, visual design, interaction and motion design\n\n" +
-      "Front-end: JavaScript, TypeScript, React, Next.js, Angular, HTML5, CSS3, Tailwind CSS\n\n" +
+      "Front-end: JavaScript, TypeScript, React, Next.js, HTML5, CSS3, Tailwind CSS\n\n" +
       "Design tools: Figma, Canva, Photoshop\n\n" +
       "Back-end (used in projects): Node.js, Express, REST APIs, MongoDB, Python\n\n" +
       "Workflow: Git, GitHub";

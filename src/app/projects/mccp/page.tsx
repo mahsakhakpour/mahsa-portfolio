@@ -359,7 +359,7 @@ export default function MCCPPage() {
             >
               DBSCAN clustering algorithm
             </a>
-            , and is orders of magnitude faster than a brute force search while still yielding near-optimal results.
+            . In testing on 10K and 100K points, it achieves 94–95% accuracy and runs over 99% faster than brute force (up to 238x).
             <br /><br />
             An interactive visualization built with Next.js and TypeScript, powered by a Python and FastAPI back end.
           </p>

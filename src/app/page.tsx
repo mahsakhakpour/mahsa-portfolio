@@ -22,10 +22,8 @@ export default function HomePage() {
     { name: "TypeScript", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
     { name: "React", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
     { name: "Next.js", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" },
-    { name: "Angular", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" },
     { name: "Tailwind CSS", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
     { name: "Node.js", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
-    { name: ".NET", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dot-net/dot-net-original.svg" },
     { name: "SQL", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg" },
     { name: "MongoDB", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" },
     { name: "Python", file: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
@@ -69,7 +67,7 @@ export default function HomePage() {
                 The best digital experiences aren't just functional, they're felt. They guide users intuitively, surprise them with delight, and make complex tasks feel simple. Beyond screens, the work is about journeys, emotions, and the connections between people and technology.
               </p>
               <p>
-                A developer who designs and a designer who codes. Designing in Figma and building with Angular, React, Next.js, and TypeScript means what's imagined is what actually ships, with fewer handoff gaps. That track record includes <strong>web applications taken from product design all the way to production code</strong>.
+                A developer who designs and a designer who codes. Designing in Figma and building with React, Next.js, and TypeScript means what's imagined is what actually ships, with fewer handoff gaps. That track record includes <strong>web applications taken from product design all the way to production code</strong>.
               </p>
               <p>
                 Education includes a <strong>Master of Science in Computer Science</strong> from Northeastern University, an <strong>Associate Certificate in Applied Web Development</strong> from BCIT, and a <strong>Bachelor's degree in Computer-Software Engineering</strong>.
