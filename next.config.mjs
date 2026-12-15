@@ -12,6 +12,37 @@ const nextConfig = {
         destination: '/projects/kanbas',
         permanent: true,
       },
+      // The "Construction Analytics" project was renamed to "Vizbana".
+      {
+        source: '/projects/construction-analytics',
+        destination: '/projects/vizbana',
+        permanent: true,
+      },
+      {
+        source: '/constructionAnalytics/construction-analytics.png',
+        destination: '/vizbana/vizbana.png',
+        permanent: true,
+      },
+      {
+        source: '/constructionAnalytics/Construction_Analytics_Case_Study.pdf',
+        destination: '/vizbana/Vizbana_Case_Study.pdf',
+        permanent: true,
+      },
+      {
+        source: '/vizbana/Construction_Analytics_Case_Study.pdf',
+        destination: '/vizbana/Vizbana_Case_Study.pdf',
+        permanent: true,
+      },
+      {
+        source: '/Construction_Analytics_Case_Study.pdf',
+        destination: '/vizbana/Vizbana_Case_Study.pdf',
+        permanent: true,
+      },
+      {
+        source: '/constructionAnalytics/:path*',
+        destination: '/vizbana/:path*',
+        permanent: true,
+      },
       // The Websites page was removed; send old links to the projects list.
       {
         source: '/websites',

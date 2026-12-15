@@ -24,9 +24,9 @@ export default function ProjectsPage() {
     // BOTTOM ROW (2 items)
 
     {
-      title: "Construction Analytics",
-      image: "/constructionAnalytics/construction-analytics.png",
-      link: "/projects/construction-analytics",
+      title: "Vizbana",
+      image: "/vizbana/vizbana.png",
+      link: "/projects/vizbana",
     },
     {
       title: "Kanbas",

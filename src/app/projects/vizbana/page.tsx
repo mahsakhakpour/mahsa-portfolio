@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import './style.css'
 
-export default function ConstructionAnalyticsProject() {
+export default function VizbanaProject() {
   const [isDark, setIsDark] = useState(false)
 
   useEffect(() => {
@@ -29,25 +29,25 @@ export default function ConstructionAnalyticsProject() {
 
   const screenshots = [
     {
-      src: '/constructionAnalytics/home.png',
+      src: '/vizbana/home.png',
       title: 'Home Page - Feedback Form',
       description: 'The main entry point where clients can submit their project feedback. This page features a clean, user-friendly form with real-time validation. Clients enter their company name, project location, and select their project type (Residential, Commercial, or Industrial). The form is built with React Hook Form for efficient validation and error handling. Once submitted, the data is instantly saved and reflected in the charts without any page refresh.',
       tag: 'Getting Started',
     },
     {
-      src: '/constructionAnalytics/dashboard.png',
+      src: '/vizbana/dashboard.png',
       title: 'Analytics Dashboard',
       description: 'A comprehensive overview of all feedback data. This dashboard provides key metrics including total responses, votes per project type, and participation rates. The data is visualized through interactive cards, progress bars, and a dynamic pie chart. Users can quickly identify trends, such as which project type is most popular among clients.',
       tag: 'Data Analysis',
     },
     {
-      src: '/constructionAnalytics/map.png',
+      src: '/vizbana/map.png',
       title: 'Project Distribution Map',
       description: 'An interactive map powered by Leaflet and OpenStreetMap shows the geographic distribution of projects. Each marker is color-coded by project type (Residential, Commercial, Industrial). Click on any marker to see client name, project type, and address. The map automatically zooms to fit all locations.',
       tag: 'Geospatial',
     },
     {
-      src: '/constructionAnalytics/csv.png',
+      src: '/vizbana/csv.png',
       title: 'CSV Export Feature',
       description: 'The dashboard includes an "Export to CSV" button that allows users to download all survey responses as a CSV file. This file can be opened in Excel, Google Sheets, or any data analysis tool. The export includes client names, project types, addresses, and timestamps.',
       tag: 'Data Export',
@@ -58,11 +58,11 @@ export default function ConstructionAnalyticsProject() {
     <div className={`project-page ${isDark ? 'dark' : ''}`}>
       <section className="project-hero">
         <div className="project-container">
-          <h1>Construction Analytics</h1>
+          <h1>Vizbana</h1>
           <p>A feedback platform and dashboard designed to make client preferences and project locations easy to explore across construction project types. Built with Next.js, TypeScript, and Tailwind CSS, it features real-time data visualization, an interactive map, and CSV export.</p>
           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
             <a 
-              href="https://construction-feedback-app.vercel.app" 
+              href="https://vizbana.vercel.app" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="project-btn project-btn-primary"
@@ -70,7 +70,7 @@ export default function ConstructionAnalyticsProject() {
               Live Demo
             </a>
             <a 
-              href="https://github.com/mahsakhakpour/construction-feedback" 
+              href="https://github.com/mahsakhakpour/vizbana" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="project-btn project-btn-dark"
@@ -79,7 +79,7 @@ export default function ConstructionAnalyticsProject() {
             </a>
 
 <a 
-  href="/constructionAnalytics/Construction_Analytics_Case_Study.pdf"
+  href="/vizbana/Vizbana_Case_Study.pdf"
   target="_blank" 
   rel="noopener noreferrer" 
   className="project-btn project-btn-primary"
@@ -143,14 +143,14 @@ export default function ConstructionAnalyticsProject() {
             <p>Check out the complete source code on GitHub or try the live demo.</p>
             <div className="project-buttons">
               <a 
-                href="https://construction-feedback-app.vercel.app" 
+                href="https://vizbana.vercel.app" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="project-btn project-btn-primary"
               >
                 Live Demo
               </a>
-              <a href="https://github.com/mahsakhakpour/construction-feedback" target="_blank" rel="noopener noreferrer" className="project-btn project-btn-dark">
+              <a href="https://github.com/mahsakhakpour/vizbana" target="_blank" rel="noopener noreferrer" className="project-btn project-btn-dark">
                 Source Code
               </a>
             </div>

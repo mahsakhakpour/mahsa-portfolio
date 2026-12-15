@@ -50,12 +50,12 @@ function getResponse(message: string): string {
       "View project: [https://www.mahsa.website/projects/health-wellness](https://www.mahsa.website/projects/health-wellness)";
   }
 
-  // CONSTRUCTION ANALYTICS project (specific)
-  if (m.includes('construction')) {
-    return "Construction Analytics is a feedback tool and dashboard for collecting and exploring client preferences and locations for construction project types.\n\n" +
+  // VIZBANA project (specific)
+  if (m.includes('vizbana') || m.includes('construction')) {
+    return "Vizbana is a feedback tool and dashboard for collecting and exploring client preferences and locations for construction project types.\n\n" +
       "It includes a simple feedback form with real-time validation, a dashboard of cards, progress bars and a pie chart that make trends easy to spot, a colour-coded interactive map of project locations, and CSV export.\n\n" +
       "Built with Next.js, TypeScript, Tailwind CSS, Recharts and Leaflet with OpenStreetMap.\n\n" +
-      "View project: [https://www.mahsa.website/projects/construction-analytics](https://www.mahsa.website/projects/construction-analytics)";
+      "View project: [https://www.mahsa.website/projects/vizbana](https://www.mahsa.website/projects/vizbana)";
   }
 
   // KANBAS project (also matches the old 'kanba' spelling)
@@ -117,8 +117,8 @@ function getResponse(message: string): string {
       "[https://www.mahsa.website/projects/interiyour](https://www.mahsa.website/projects/interiyour)\n\n" +
       "NurKin - Interactive prototype of a family health record app for children with special needs, designed for UGTS\n" +
       "[https://www.mahsa.website/projects/health-wellness](https://www.mahsa.website/projects/health-wellness)\n\n" +
-      "Construction Analytics - Feedback form, dashboard and interactive map for client preferences\n" +
-      "[https://www.mahsa.website/projects/construction-analytics](https://www.mahsa.website/projects/construction-analytics)\n\n" +
+      "Vizbana - Feedback form, dashboard and interactive map for client preferences\n" +
+      "[https://www.mahsa.website/projects/vizbana](https://www.mahsa.website/projects/vizbana)\n\n" +
       "Kanbas - Learning management system with dashboards for students, faculty and administrators\n" +
       "[https://www.mahsa.website/projects/kanbas](https://www.mahsa.website/projects/kanbas)\n\n" +
       "MCCP - Capstone project with an interactive visualization of a coverage algorithm\n" +
@@ -145,13 +145,13 @@ function getResponse(message: string): string {
 
   // REACT
   if (m.includes('react')) {
-    return "Mahsa uses React to turn her designs into polished, interactive interfaces built from reusable components. Kanbas's dashboards, course modules and grade book are built in React with Redux, and NurKin and Construction Analytics are built with React through Next.js.\n\n" +
+    return "Mahsa uses React to turn her designs into polished, interactive interfaces built from reusable components. Kanbas's dashboards, course modules and grade book are built in React with Redux, and NurKin and Vizbana are built with React through Next.js.\n\n" +
       "View Kanbas: [https://www.mahsa.website/projects/kanbas](https://www.mahsa.website/projects/kanbas)";
   }
 
   // NEXT.JS
   if (m.includes('next.js') || m.includes('nextjs') || hasWord('next')) {
-    return "Mahsa builds interactive front-ends with Next.js and TypeScript, including NurKin, Construction Analytics and the visualization for MCCP. This portfolio, including this chat, is built with Next.js too.";
+    return "Mahsa builds interactive front-ends with Next.js and TypeScript, including NurKin, Vizbana and the visualization for MCCP. This portfolio, including this chat, is built with Next.js too.";
   }
   
   // EDUCATION
@@ -198,5 +198,5 @@ function getResponse(message: string): string {
   }
 
   // DEFAULT
-  return "I don't have that information. I can answer questions about Mahsa's design process, skills, work experience, education, projects (InteriYOUR Design, NurKin, Construction Analytics, Kanbas, MCCP), or you can contact her via email at mahsa54@gmail.com or LinkedIn: [https://www.linkedin.com/in/mahsa-khakpour/](https://www.linkedin.com/in/mahsa-khakpour/). What would you like to know?";
+  return "I don't have that information. I can answer questions about Mahsa's design process, skills, work experience, education, projects (InteriYOUR Design, NurKin, Vizbana, Kanbas, MCCP), or you can contact her via email at mahsa54@gmail.com or LinkedIn: [https://www.linkedin.com/in/mahsa-khakpour/](https://www.linkedin.com/in/mahsa-khakpour/). What would you like to know?";
 }
