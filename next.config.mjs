@@ -43,6 +43,28 @@ const nextConfig = {
         destination: '/vizbana/:path*',
         permanent: true,
       },
+      // The "Health & Wellness" project page and images moved to "NurKin".
+      {
+        source: '/projects/health-wellness',
+        destination: '/projects/nurkin',
+        permanent: true,
+      },
+      // The old case study PDF (removed in December 2026) now points to the current one.
+      {
+        source: '/Health-Wellness_Case_Study.pdf',
+        destination: '/nurkin/NurKin-UX-Case-Study.pdf',
+        permanent: true,
+      },
+      {
+        source: '/healthWellness/Dashboard.png',
+        destination: '/nurkin/dashboard.png',
+        permanent: true,
+      },
+      {
+        source: '/healthWellness/:path*',
+        destination: '/nurkin/:path*',
+        permanent: true,
+      },
       // The Websites page was removed; send old links to the projects list.
       {
         source: '/websites',

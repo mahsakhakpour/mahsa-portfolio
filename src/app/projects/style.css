@@ -133,22 +133,31 @@ img, video {
   box-shadow: 0 8px 24px var(--shadow);
 }
 
-/* Keyboard focus: keep the card still, but show the focus ring */
+/* Keyboard focus: keep the card still, but show the focus ring.
+   #0f172a is 17.5:1 on the light page; on the dark page it would vanish (1.0:1),
+   so dark mode uses white (17.85:1). */
 .project-card:focus-visible {
   transform: none !important;
   outline: 3px solid #0f172a;
   outline-offset: 3px;
 }
 
-/* Images - fixed size */
+body.dark .project-card:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Images: every card uses the same landscape 3:2 box (the MCCP poster's
+   shape). Each image is shown whole and centred in it; when its shape differs,
+   the card background shows around it instead of the image being cropped */
 .project-card img {
-  width: 90px;
-  height: 90px;
-  min-width: 90px;
-  min-height: 90px;
-  max-width: 90px;
-  max-height: 90px;
+  width: 96px;
+  height: 64px;
+  min-width: 96px;
+  min-height: 64px;
+  max-width: 96px;
+  max-height: 64px;
   object-fit: contain;
+  object-position: center;
   margin-bottom: 20px;
   filter: drop-shadow(0 4px 8px var(--shadow));
   flex-shrink: 0;
@@ -180,15 +189,7 @@ img, video {
   position: relative;
 }
 
-.project-title::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 25%;
-  width: 50%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--heading-green), transparent);
-}
+/* No line under the titles */
 
 /* No hover animation on title */
 
@@ -229,12 +230,12 @@ body.dark {
   }
   
   .project-card img {
-    width: 70px;
-    height: 70px;
-    min-width: 70px;
-    min-height: 70px;
-    max-width: 70px;
-    max-height: 70px;
+    width: 75px;
+    height: 50px;
+    min-width: 75px;
+    min-height: 50px;
+    max-width: 75px;
+    max-height: 50px;
   }
   
   .project-title {
@@ -269,12 +270,12 @@ body.dark {
   }
   
   .project-card img {
-    width: 60px;
-    height: 60px;
-    min-width: 60px;
-    min-height: 60px;
-    max-width: 60px;
-    max-height: 60px;
+    width: 66px;
+    height: 44px;
+    min-width: 66px;
+    min-height: 44px;
+    max-width: 66px;
+    max-height: 44px;
     margin-bottom: 12px;
   }
   
@@ -304,12 +305,12 @@ body.dark {
   }
   
   .project-card img {
-    width: 70px;
-    height: 70px;
-    min-width: 70px;
-    min-height: 70px;
-    max-width: 70px;
-    max-height: 70px;
+    width: 75px;
+    height: 50px;
+    min-width: 75px;
+    min-height: 50px;
+    max-width: 75px;
+    max-height: 50px;
   }
   
   .project-title {

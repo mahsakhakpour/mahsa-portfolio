@@ -1,0 +1,534 @@
+/* Colours match the InteriYOUR page (src/app/projects/interiyour/style.css).
+   The colour values are kept identical so the rules agree with each other when
+   both stylesheets are loaded after moving between project pages. */
+.project-page {
+  --project-bg-primary: #f9fafb;
+  --project-bg-secondary: #ffffff;
+  --project-text-primary: #111827;
+  --project-text-secondary: #000000;
+  --project-accent: #10b981;
+  --project-accent-dark: #059669;
+  --project-accent-light: #34d399;
+  --project-border: #e5e7eb;
+  --project-shadow: rgba(0, 0, 0, 0.1);
+  --project-card-bg: #ffffff;
+  /* Green text and white-on-green that pass WCAG AA on light backgrounds */
+  --project-accent-text: #047857;
+}
+
+.project-page.dark,
+body.dark .project-page {
+  --project-bg-primary: #0f172a;
+  --project-bg-secondary: #1e293b;
+  --project-text-primary: #f1f5f9;
+  --project-text-secondary: #ffffff;
+  --project-border: #334155;
+  --project-shadow: rgba(0, 0, 0, 0.4);
+  --project-card-bg: #1e293b;
+  --project-accent-text: #34d399;
+}
+
+.project-page {
+  min-height: 100vh;
+  background: var(--project-bg-primary);
+  color: var(--project-text-primary);
+  transition: background 0.3s ease;
+}
+
+.project-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Hero Section: the same green gradient as InteriYOUR */
+.project-hero {
+  --hover-shadow: var(--hover-glow);
+  background: linear-gradient(135deg, #0f172a 0%, #10b981 100%);
+  color: #ffffff;
+  padding: 4rem 0;
+}
+
+.project-hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.project-hero p {
+  font-size: 1.2rem;
+  max-width: 800px;
+  line-height: 1.6;
+  color: #ffffff !important;
+}
+
+/* NurKin hero: the same structure and spacing as the MCCP hero
+   (src/app/projects/mccp/style.css), in the NurKin case study palette (see
+   "NurKin palette" below). These are NurKin-only class names: .project-hero
+   above is shared with InteriYOUR and Vizbana, and page stylesheets stay
+   loaded after moving between pages.
+   WCAG contrast: white text and links on solid #2D2452 are 14.13:1; tags
+   #2D2452 on #E9E4F7 are 11.38:1. All pass AA (4.5:1). Links stay white here:
+   the accent #4E3A9C would be 1.62:1 on #2D2452. */
+.nurkin-hero {
+  padding-top: 24px; /* keeps the card clear of the site header */
+  margin-bottom: 32px;
+}
+
+.nurkin-hero-content {
+  text-align: left;
+  background: var(--nurkin-dark);
+  color: #ffffff;
+  padding: 24px 28px;
+  border-radius: 16px;
+  border: 1px solid var(--nurkin-hero-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.nurkin-hero h1 {
+  font-size: 40px;
+  margin: 0 0 16px;
+  text-align: left;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.nurkin-hero-description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #ffffff;
+  max-width: 100%;
+  margin: 0 0 20px 0;
+  text-align: left;
+}
+
+.nurkin-hero-link {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.nurkin-hero-link:hover,
+.nurkin-hero-link:visited {
+  color: #ffffff;
+}
+
+/* Keyboard focus: a white ring that shows on the purple card */
+.nurkin-hero-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* "Read the UX case study": a solid white button on the dark hero.
+   #2D2452 on white is 14.1:1, and 11.4:1 on the lavender hover */
+.nurkin-hero-actions {
+  margin: 0 0 20px;
+}
+
+.nurkin-page .nurkin-hero-cta,
+.nurkin-page .nurkin-hero-cta:visited {
+  display: inline-block;
+  background: #ffffff;
+  color: var(--nurkin-dark);
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.nurkin-page .nurkin-hero-cta:hover {
+  background: var(--nurkin-lavender);
+  border-color: var(--nurkin-lavender);
+  color: var(--nurkin-dark);
+}
+
+/* Keyboard focus: a white ring outside the button, 14.1:1 on the hero */
+.nurkin-page .nurkin-hero-cta:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.nurkin-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.nurkin-hero-tags span {
+  background: var(--nurkin-lavender);
+  border: 1px solid var(--nurkin-lavender);
+  border-radius: 24px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--nurkin-dark);
+}
+
+/* Section Titles */
+.project-section-title {
+  font-size: 2rem;
+  text-align: center;
+  margin: 3rem 0 2rem;
+  color: var(--heading-green);
+}
+
+.project-section-title span {
+  /* Titles are one colour now: the span takes the heading's green */
+  color: inherit;
+}
+
+/* Screenshot Items */
+.project-screenshot-item {
+  display: flex;
+  gap: 3rem;
+  margin-bottom: 4rem;
+  align-items: center;
+}
+
+.project-screenshot-item.reverse {
+  flex-direction: row-reverse;
+}
+
+.project-screenshot-image {
+  flex: 1;
+}
+
+.project-screenshot-image img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px var(--project-shadow);
+  border: 1px solid var(--project-border);
+}
+
+.project-screenshot-content {
+  flex: 1;
+}
+
+.project-screenshot-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--project-text-primary);
+}
+
+.project-screenshot-content p {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: var(--project-text-secondary);
+}
+
+.project-tag {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--project-accent-text);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* How It Works Cards */
+.project-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.project-feature-card {
+  text-align: center;
+  padding: 2rem;
+  background: var(--project-card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--project-border);
+  box-shadow: 0 8px 24px var(--project-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-feature-card h3 {
+  font-size: 2.5rem;
+  color: var(--heading-green);
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+.project-feature-card h4 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--project-text-primary);
+}
+
+.project-feature-card p {
+  color: var(--project-text-secondary);
+  line-height: 1.5;
+}
+
+/* Tech Stack */
+.project-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2rem 0;
+}
+
+.project-tech-item {
+  background: var(--project-card-bg);
+  border: 1px solid var(--project-border);
+  color: var(--project-text-secondary);
+  padding: 0.5rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+/* Links Section */
+.project-links {
+  text-align: center;
+  margin: 4rem 0;
+  padding: 3rem;
+  background: var(--project-card-bg);
+  border-radius: 16px;
+  border: 1px solid var(--project-border);
+}
+
+.project-links h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--project-text-primary);
+}
+
+.project-links p {
+  color: var(--project-text-secondary);
+  margin-bottom: 2rem;
+}
+
+.project-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.project-btn {
+  padding: 0.75rem 1.8rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+  cursor: pointer;
+  border: none;
+}
+
+/* On the green header: white button with green text, as on InteriYOUR */
+.project-btn-primary {
+  background: #ffffff;
+  color: #0b825b; /* light-mode title green: this button stays white in both modes */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* On the light "Ready to Explore?" card a white button would disappear,
+   so it is solid green there */
+.project-links .project-btn-primary {
+  background: var(--heading-green);
+  color: #ffffff;
+}
+
+.project-btn-dark {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.project-page.dark .project-links .project-btn-dark,
+body.dark .project-page .project-links .project-btn-dark {
+  background: #0f172a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .project-container {
+    padding: 0 1.5rem;
+  }
+
+  .project-hero h1 {
+    font-size: 2rem;
+  }
+
+  .project-hero p {
+    font-size: 1rem;
+  }
+
+  /* Same mobile sizes as the MCCP hero */
+  .nurkin-hero {
+    padding-top: 12px;
+  }
+
+  .nurkin-hero h1 {
+    font-size: 28px;
+  }
+
+  .nurkin-hero-description {
+    font-size: 14px;
+  }
+
+  .nurkin-hero-content {
+    padding: 18px 20px;
+  }
+
+  .project-screenshot-item {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .project-screenshot-item.reverse {
+    flex-direction: column;
+  }
+
+  .project-section-title {
+    font-size: 1.5rem;
+  }
+
+  .project-features {
+    grid-template-columns: 1fr;
+  }
+
+  .project-links {
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+
+  .project-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .project-btn {
+    width: 100%;
+    max-width: 250px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .nurkin-hero-tags span {
+    font-size: 10px;
+    padding: 3px 10px;
+  }
+}
+
+/* ========== NurKin palette ==========
+   NurKin uses a muted purple instead of the site's green. Every rule is scoped
+   to .nurkin-page so InteriYOUR and Vizbana, which share these class names,
+   keep their own colours.
+   Palette (the NurKin case study): accent purple #4E3A9C for titles,
+   buttons, links, underlines and frame borders; dark purple #2D2452 for dark
+   backgrounds only; lavender #E9E4F7 for tags; soft background #F4F2F9;
+   light borders #D9D4EC.
+   WCAG contrast, light mode: titles and step numbers #4E3A9C are 8.34:1 on
+   the page (#F9FAFB) and 8.72:1 on cards; white on #4E3A9C buttons is
+   8.72:1; tags #2D2452 on #E9E4F7 are 11.38:1.
+   Dark mode: #4E3A9C would fail on the dark page and cards (2.05:1 and
+   1.68:1), so text uses the lavender #E9E4F7 instead: 14.37:1 on the page
+   (#0F172A), 11.78:1 on cards (#1E293B). Buttons keep white on #4E3A9C
+   (8.72:1) and get a lavender border, because #4E3A9C barely shows against
+   the dark card (1.68:1). The light borders #D9D4EC are for light mode;
+   dark mode keeps the page's dark borders. */
+.nurkin-page {
+  --nurkin-accent: #4E3A9C;
+  --nurkin-dark: #2D2452;
+  --nurkin-lavender: #E9E4F7;
+  --nurkin-soft: #F4F2F9;
+  --nurkin-light-border: #D9D4EC;
+  --nurkin-title: var(--nurkin-accent);
+  --nurkin-button-border: var(--nurkin-accent);
+  --nurkin-card-border: var(--nurkin-light-border);
+  /* The hero is solid #2D2452 on a light page; its border matches it */
+  --nurkin-hero-border: var(--nurkin-dark);
+}
+
+.nurkin-page.dark,
+body.dark .nurkin-page {
+  --nurkin-title: var(--nurkin-lavender);
+  --nurkin-button-border: var(--nurkin-lavender);
+  --nurkin-card-border: var(--project-border);
+  /* #2D2452 nearly matches the dark page (1.26:1): an accent edge outlines it */
+  --nurkin-hero-border: var(--nurkin-accent);
+}
+
+/* Section titles, such as "Project Walkthrough" */
+.nurkin-page .project-section-title {
+  color: var(--nurkin-title);
+}
+
+/* "How It Works" step numbers */
+.nurkin-page .project-feature-card h3 {
+  color: var(--nurkin-title);
+}
+
+/* Light borders on the page's cards and pills */
+.nurkin-page .project-feature-card,
+.nurkin-page .project-links,
+.nurkin-page .project-tech-item {
+  border-color: var(--nurkin-card-border);
+}
+
+/* Screenshot tags, such as "Security": lavender pills like the hero tags,
+   in both modes (11.38:1) */
+.nurkin-page .project-tag {
+  background: var(--nurkin-lavender);
+  color: var(--nurkin-dark);
+}
+
+/* All buttons ("Live Demo" and "Source Code" in "Ready to Explore?"):
+   accent purple with white text. "body" and "a" lift this above the shared
+   "body.dark .project-page .project-links .project-btn-dark" rule. */
+body .nurkin-page.project-page .project-links a.project-btn {
+  background: var(--nurkin-accent);
+  color: #ffffff;
+  border: 1px solid var(--nurkin-button-border);
+}
+
+/* "Ready to Explore?" is a title too */
+.nurkin-page .project-links h2 {
+  color: var(--nurkin-title);
+}
+
+/* Step titles: the walkthrough titles (h3, such as "Sign-In") and the
+   "How It Works" step titles (h4, such as "Sign In"). They share the section
+   titles' colour (--nurkin-title, see the contrast notes above).
+   The .nurkin-page prefix beats the shared ".project-feature-card h4" and
+   ".project-screenshot-content h3" rules, which set near-black #111827. */
+.nurkin-page .project-screenshot-content h3,
+.nurkin-page .project-feature-card h4 {
+  color: var(--nurkin-title);
+}
+
+/* Screenshot frame: an accent border with a soft background around each
+   image, so screenshots with light edges (like the sign-in page) don't float
+   on the page. Every screenshot is 16:10, so all frames match. */
+.nurkin-page .project-screenshot-image {
+  padding: 8px;
+  background: var(--nurkin-soft);
+  border: 2px solid var(--nurkin-accent);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(78, 58, 156, 0.25); /* #4E3A9C */
+}
+
+.nurkin-page .project-screenshot-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: none;
+  border-radius: 4px; /* 12px outer radius minus the border and mat */
+  box-shadow: none;
+}

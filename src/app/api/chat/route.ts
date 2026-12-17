@@ -47,7 +47,7 @@ function getResponse(message: string): string {
     return "NurKin is an interactive prototype of a family health record app for children with special needs, designed for UGTS. It brings medications, appointments, therapy goals, care team members and the child's profile together in one place.\n\n" +
       "The design centres on a dashboard that shows the most important information at a glance, quick modal forms that update the screen instantly, and interactive sliders and progress bars that make therapy progress easy to see. Mahsa leads the project.\n\n" +
       "Built with Next.js, TypeScript, Tailwind CSS and shadcn/ui. Sign-in uses email and password through NextAuth.js, with passwords stored as bcrypt hashes, and visitors can try it with a demo account. The demo uses sample data, and changes reset when the page is refreshed.\n\n" +
-      "View project: [https://www.mahsa.website/projects/health-wellness](https://www.mahsa.website/projects/health-wellness)";
+      "View project: [https://www.mahsa.website/projects/nurkin](https://www.mahsa.website/projects/nurkin)";
   }
 
   // VIZBANA project (specific)
@@ -106,7 +106,7 @@ function getResponse(message: string): string {
       "4. Build with purpose. She builds the final interface herself in React, Next.js and TypeScript, so what's designed is what ships.\n\n" +
       "Good examples are InteriYOUR Design, a full UX case study with a Figma prototype, and NurKin, an interactive prototype of a family health record app she designed and built around an at-a-glance dashboard.\n\n" +
       "InteriYOUR Design: [https://www.mahsa.website/projects/interiyour](https://www.mahsa.website/projects/interiyour)\n\n" +
-      "NurKin: [https://www.mahsa.website/projects/health-wellness](https://www.mahsa.website/projects/health-wellness)\n\n" +
+      "NurKin: [https://www.mahsa.website/projects/nurkin](https://www.mahsa.website/projects/nurkin)\n\n" +
       "Design & Media Samples: [https://www.mahsa.website/my-designs](https://www.mahsa.website/my-designs)";
   }
 
@@ -116,7 +116,7 @@ function getResponse(message: string): string {
       "InteriYOUR Design - UX/UI case study and Figma prototype for an AR interior design app\n" +
       "[https://www.mahsa.website/projects/interiyour](https://www.mahsa.website/projects/interiyour)\n\n" +
       "NurKin - Interactive prototype of a family health record app for children with special needs, designed for UGTS\n" +
-      "[https://www.mahsa.website/projects/health-wellness](https://www.mahsa.website/projects/health-wellness)\n\n" +
+      "[https://www.mahsa.website/projects/nurkin](https://www.mahsa.website/projects/nurkin)\n\n" +
       "Vizbana - Feedback form, dashboard and interactive map for client preferences\n" +
       "[https://www.mahsa.website/projects/vizbana](https://www.mahsa.website/projects/vizbana)\n\n" +
       "Kanbas - Learning management system with dashboards for students, faculty and administrators\n" +

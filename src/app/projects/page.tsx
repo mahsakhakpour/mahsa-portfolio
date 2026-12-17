@@ -8,12 +8,12 @@ export default function ProjectsPage() {
     // TOP ROW (3 items)
     {
       title: "NurKin",
-      image: "/healthWellness/health.png",
-      link: "/projects/health-wellness",
+      image: "/nurkin/nurkin-thumbnail.png",
+      link: "/projects/nurkin",
     },
     {
       title: "InteriYOUR",
-      image: "/interiYour/interiYOUR.png",
+      image: "/interiYour/interiYOUR-wide.png",
       link: "/projects/interiyour",
     },
     {
@@ -30,7 +30,7 @@ export default function ProjectsPage() {
     },
     {
       title: "Kanbas",
-      image: "/kanbas-images/kanbas.png",
+      image: "/kanbas-images/kanbas-thumbnail.png",
       link: "/projects/kanbas",
     },
   ];
