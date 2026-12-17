@@ -62,7 +62,7 @@ export default function VizbanaProject() {
           <p>A feedback platform and dashboard designed to make client preferences and project locations easy to explore across construction project types. Built with Next.js, TypeScript, and Tailwind CSS, it features real-time data visualization, an interactive map, and CSV export.</p>
           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
             <a 
-              href="https://vizbana.vercel.app" 
+              href="https://vizbana.mahsa.website" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="project-btn project-btn-primary"
@@ -143,7 +143,7 @@ export default function VizbanaProject() {
             <p>Check out the complete source code on GitHub or try the live demo.</p>
             <div className="project-buttons">
               <a 
-                href="https://vizbana.vercel.app" 
+                href="https://vizbana.mahsa.website" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="project-btn project-btn-primary"
