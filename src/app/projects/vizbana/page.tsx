@@ -65,13 +65,6 @@ export default function VizbanaProject() {
     },
   ]
 
-  const sketches = [
-    { src: '/vizbana/vizbana-sketch-home.png', alt: 'Hand-drawn sketch of the Vizbana home page: a feedback form with client name, project location and project type on the left, a feedback results pie chart with legend on the right, and a CSV button below' },
-    { src: '/vizbana/vizbana-sketch-surveys.png', alt: 'Hand-drawn sketch of the Vizbana Client Feedback page: a list of responses with color-coded dots and an Export to CSV button' },
-    { src: '/vizbana/vizbana-sketch-dash.png', alt: 'Hand-drawn sketch of the Vizbana analytics dashboard: three stat cards for Residential, Commercial and Industrial, a pie chart with percentage bars, and a Quick Stats panel with four items' },
-    { src: '/vizbana/vizbana-sketch-map.png', alt: 'Hand-drawn sketch of the Vizbana Project Map page: a map with a marker and its address and type popup, and a project types legend' },
-  ]
-
   return (
     <div className={`project-page ${isDark ? 'dark' : ''}`}>
       <section className="project-hero">
@@ -123,15 +116,6 @@ export default function VizbanaProject() {
               </div>
             </div>
           ))}
-        </section>
-
-        <section>
-          <h2 className="project-section-title"><span>Sketches</span></h2>
-          <div className="project-sketches">
-            {sketches.map((sketch, index) => (
-              <img key={index} src={sketch.src} alt={sketch.alt} />
-            ))}
-          </div>
         </section>
 
         <section>
