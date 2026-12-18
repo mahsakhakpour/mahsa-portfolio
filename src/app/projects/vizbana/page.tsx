@@ -29,29 +29,47 @@ export default function VizbanaProject() {
 
   const screenshots = [
     {
-      src: '/vizbana/home.png',
+      src: '/vizbana/1-home-form.png',
+      alt: 'Vizbana home page in dark mode with the empty feedback form on the left and a pie chart of 2 Residential, 3 Commercial and 4 Industrial responses on the right',
       title: 'Home Page - Feedback Form',
       description: 'The main entry point where clients can submit their project feedback. This page features a clean, user-friendly form with real-time validation. Clients enter their company name, project location, and select their project type (Residential, Commercial, or Industrial). The form is built with React Hook Form for efficient validation and error handling. Once submitted, the data is instantly saved and reflected in the charts without any page refresh.',
       tag: 'Getting Started',
     },
     {
-      src: '/vizbana/dashboard.png',
+      src: '/vizbana/2-dashboard.png',
+      alt: 'Vizbana analytics dashboard with stat cards for Residential, Commercial and Industrial projects, a project distribution pie chart with percentage bars, and Quick Stats',
       title: 'Analytics Dashboard',
       description: 'A comprehensive overview of all feedback data. This dashboard provides key metrics including total responses, votes per project type, and participation rates. The data is visualized through interactive cards, progress bars, and a dynamic pie chart. Users can quickly identify trends, such as which project type is most popular among clients.',
       tag: 'Data Analysis',
     },
     {
-      src: '/vizbana/map.png',
+      src: '/vizbana/3-map.png',
+      alt: 'Vizbana project map of Metro Vancouver with nine color-coded markers for Residential, Commercial and Industrial projects and a legend',
       title: 'Project Distribution Map',
       description: 'An interactive map powered by Leaflet and OpenStreetMap shows the geographic distribution of projects. Each marker is color-coded by project type (Residential, Commercial, Industrial). Click on any marker to see client name, project type, and address. The map automatically zooms to fit all locations.',
       tag: 'Geospatial',
     },
     {
       src: '/vizbana/csv.png',
+      alt: 'Vizbana CSV export opened in Excel, with Client name, Project type, Project location and Submitted at columns for nine responses',
       title: 'CSV Export Feature',
       description: 'The dashboard includes an "Export to CSV" button that allows users to download all survey responses as a CSV file. This file can be opened in Excel, Google Sheets, or any data analysis tool. The export includes client names, project types, addresses, and timestamps.',
       tag: 'Data Export',
     },
+    {
+      src: '/vizbana/5-surveys.png',
+      alt: 'Vizbana Client Feedback page listing nine responses, each with the client name, submission date and a project type badge',
+      title: 'Client Feedback List',
+      description: 'The Surveys page lists every submitted response, newest first. Each entry shows the client name, the submission date, and a color-coded badge for its project type. The total number of responses is shown at the top, and the full list can be exported to CSV from the same page.',
+      tag: 'Responses',
+    },
+  ]
+
+  const sketches = [
+    { src: '/vizbana/vizbana-sketch-home.png', alt: 'Hand-drawn sketch of the Vizbana home page: a feedback form with client name, project location and project type on the left, a feedback results pie chart with legend on the right, and a CSV button below' },
+    { src: '/vizbana/vizbana-sketch-surveys.png', alt: 'Hand-drawn sketch of the Vizbana Client Feedback page: a list of responses with color-coded dots and an Export to CSV button' },
+    { src: '/vizbana/vizbana-sketch-dash.png', alt: 'Hand-drawn sketch of the Vizbana analytics dashboard: three stat cards for Residential, Commercial and Industrial, a pie chart with percentage bars, and a Quick Stats panel with four items' },
+    { src: '/vizbana/vizbana-sketch-map.png', alt: 'Hand-drawn sketch of the Vizbana Project Map page: a map with a marker and its address and type popup, and a project types legend' },
   ]
 
   return (
@@ -96,7 +114,7 @@ export default function VizbanaProject() {
           {screenshots.map((screenshot, index) => (
             <div key={index} className={`project-screenshot-item ${index % 2 === 1 ? 'reverse' : ''}`}>
               <div className="project-screenshot-image">
-                <img src={screenshot.src} alt={screenshot.title} />
+                <img src={screenshot.src} alt={screenshot.alt} />
               </div>
               <div className="project-screenshot-content">
                 <h3>{screenshot.title}</h3>
@@ -105,6 +123,15 @@ export default function VizbanaProject() {
               </div>
             </div>
           ))}
+        </section>
+
+        <section>
+          <h2 className="project-section-title"><span>Sketches</span></h2>
+          <div className="project-sketches">
+            {sketches.map((sketch, index) => (
+              <img key={index} src={sketch.src} alt={sketch.alt} />
+            ))}
+          </div>
         </section>
 
         <section>

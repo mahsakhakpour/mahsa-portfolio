@@ -127,6 +127,21 @@ body.dark .project-page {
   font-weight: 600;
 }
 
+/* Sketches */
+.project-sketches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin: 2rem 0 4rem;
+}
+
+.project-sketches img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px var(--project-shadow);
+  border: 1px solid var(--project-border);
+}
+
 /* How It Works Cards */
 .project-features {
   display: grid;
@@ -275,6 +290,10 @@ body.dark .project-page .project-links .project-btn-dark {
   }
 
   .project-features {
+    grid-template-columns: 1fr;
+  }
+
+  .project-sketches {
     grid-template-columns: 1fr;
   }
 
