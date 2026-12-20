@@ -44,7 +44,7 @@ function getResponse(message: string): string {
 
   // NURKIN project (specific)
   if (m.includes('nurkin') || m.includes('health') || m.includes('wellness')) {
-    return "NurKin is an interactive prototype of a family health record app for children with special needs, designed for UGTS. It brings medications, appointments, therapy goals, care team members and the child's profile together in one place.\n\n" +
+    return "NurKin is an interactive prototype of a family health record app for children with special needs, designed with input from a community organization that supports their families. It brings medications, appointments, therapy goals, care team members and the child's profile together in one place.\n\n" +
       "The design centres on a dashboard that shows the most important information at a glance, quick modal forms that update the screen instantly, and interactive sliders and progress bars that make therapy progress easy to see. Mahsa leads the project.\n\n" +
       "Built with Next.js, TypeScript, Tailwind CSS and shadcn/ui. Sign-in uses email and password through NextAuth.js, with passwords stored as bcrypt hashes, and visitors can try it with a demo account. The demo uses sample data, and changes reset when the page is refreshed.\n\n" +
       "View project: [https://www.mahsa.website/projects/nurkin](https://www.mahsa.website/projects/nurkin)";
@@ -115,7 +115,7 @@ function getResponse(message: string): string {
     return "Mahsa's projects:\n\n" +
       "InteriYOUR Design - UX/UI case study and Figma prototype for an AR interior design app\n" +
       "[https://www.mahsa.website/projects/interiyour](https://www.mahsa.website/projects/interiyour)\n\n" +
-      "NurKin - Interactive prototype of a family health record app for children with special needs, designed for UGTS\n" +
+      "NurKin - Interactive prototype of a family health record app for children with special needs, designed with input from a community organization that supports their families\n" +
       "[https://www.mahsa.website/projects/nurkin](https://www.mahsa.website/projects/nurkin)\n\n" +
       "Vizbana - Feedback form, dashboard and interactive map for client preferences\n" +
       "[https://www.mahsa.website/projects/vizbana](https://www.mahsa.website/projects/vizbana)\n\n" +

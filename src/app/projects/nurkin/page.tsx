@@ -82,7 +82,7 @@ export default function NurKinProject() {
           <div className="nurkin-hero-content">
             <h1>NurKin</h1>
             <p className="nurkin-hero-description">
-              An interactive prototype of a family health record app for children with special needs, designed for UGTS. It brings medications, appointments, therapy goals, and care team members together in one dashboard. Built with Next.js, TypeScript, and Tailwind CSS.
+              An interactive prototype of a family health record app for children with special needs, designed with input from a community organization that supports their families. It brings medications, appointments, therapy goals, and care team members together in one dashboard. Built with Next.js, TypeScript, and Tailwind CSS.
               <br /><br />
               Try the{' '}
               <a
