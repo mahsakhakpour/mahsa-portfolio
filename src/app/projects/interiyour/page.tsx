@@ -130,7 +130,7 @@ export default function InteriYOURProject() {
   const figmaEmbedUrl = `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(figmaUrl)}`;
 
   return (
-    <div className={`project-page ${isDark ? 'dark' : ''}`}>
+    <div className={`project-page interiyour-page ${isDark ? 'dark' : ''}`}>
       {/* Hero Section */}
       <section className="project-hero">
         <div className="project-container">
@@ -150,7 +150,7 @@ export default function InteriYOURProject() {
 
       <div className="project-container">
         {/* Project Overview - Detailed */}
-        <section>
+        <section className="interiyour-card">
           <h2 className="project-section-title">About <span>InteriYOUR Design</span></h2>
           <div className="project-overview">
             <p>
@@ -168,7 +168,7 @@ export default function InteriYOURProject() {
         </section>
 
         {/* Team & Role */}
-        <section>
+        <section className="interiyour-card">
           <h2 className="project-section-title">Team <span>&amp; Role</span></h2>
           <div className="project-overview">
             <p>
@@ -201,7 +201,7 @@ export default function InteriYOURProject() {
         </section>
 
         {/* How It Works - Enhanced with UX process */}
-        <section>
+        <section className="interiyour-card">
           <h2 className="project-section-title">UX <span>Process</span></h2>
           <div className="project-features">
             <div className="project-feature-card">
@@ -228,7 +228,7 @@ export default function InteriYOURProject() {
         </section>
 
         {/* Case Study Highlights - key pages from the case study, enlarge on click */}
-        <section>
+        <section className="interiyour-card">
           <h2 className="project-section-title">Case Study <span>Highlights</span></h2>
           {/* Image and text rows, alternating sides like the other project pages */}
           {caseStudyImages.map((image, index) => (
@@ -295,7 +295,7 @@ export default function InteriYOURProject() {
         </section>
 
         {/* PDF Download Section - Only View PDF */}
-        <section>
+        <section className="interiyour-card">
           <h2 className="project-section-title">Full <span>Documentation</span></h2>
           <div className="project-pdf-section">
             <p>
@@ -315,7 +315,7 @@ export default function InteriYOURProject() {
         </section>
 
         {/* Tech Stack */}
-        <section>
+        <section className="interiyour-card">
           <h2 className="project-section-title">Built <span>With</span></h2>
           <div className="project-tech-stack">
             {['Figma', 'User Interviews', 'Surveys', 'Personas', 'Wireframes', 'User Flows', 'Journey Maps', 'AR Concept Design', 'UX/UI Design'].map((tech, index) => (

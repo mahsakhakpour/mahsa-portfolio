@@ -488,3 +488,93 @@ body.dark .case-study-lightbox-close {
     max-height: calc(100dvh - 1.5rem);
   }
 }
+
+/* ==================== BOXED LAYOUT (like the MCCP page) ====================
+   Every rule starts with .interiyour-page, because NurKin and Vizbana use the
+   same class names (.project-hero, .project-container) and a page's CSS stays
+   loaded after you move to another page. */
+
+/* Hero: a rounded box inside the 1200px container instead of a full-width
+   band. The width matches the container's content (1200px minus padding). */
+.interiyour-page .project-hero {
+  width: min(calc(1200px - 3rem), calc(100% - 3rem));
+  margin: 1.5rem auto 0;
+  border-radius: 1.5rem;
+  padding: 3rem 0;
+  box-shadow: 0 20px 40px -10px var(--project-shadow);
+}
+
+.interiyour-page .project-hero > .project-container {
+  padding: 0 2.5rem;
+}
+
+/* Section cards: soft background, rounded corners, padding inside */
+.interiyour-page .interiyour-card {
+  background: var(--project-card-bg);
+  border: 1px solid var(--project-border);
+  border-radius: 1.5rem;
+  padding: 1.75rem;
+  margin-top: 2rem;
+  box-shadow: 0 8px 24px var(--project-shadow);
+}
+
+.interiyour-page .interiyour-card .project-section-title {
+  margin-top: 0;
+}
+
+/* The card gives the space now, so trim the extra space at the bottom */
+.interiyour-page .interiyour-card .project-overview,
+.interiyour-page .interiyour-card .project-features,
+.interiyour-page .interiyour-card .project-tech-stack {
+  padding-bottom: 0;
+}
+
+.interiyour-page .interiyour-card .project-screenshot-item:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Full Documentation already had its own box: show only the outer card */
+.interiyour-page .interiyour-card .project-pdf-section {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 0;
+}
+
+/* Space below the last card */
+.interiyour-page > .project-container {
+  padding-bottom: 3rem;
+}
+
+/* Long paragraphs: about 75-80 characters per line */
+.interiyour-page .project-overview p {
+  max-width: 65ch;
+}
+
+@media (max-width: 768px) {
+  .interiyour-page .project-hero {
+    padding: 2.5rem 0;
+  }
+
+  .interiyour-page .project-hero > .project-container {
+    padding: 0 1.75rem;
+  }
+
+  .interiyour-page .interiyour-card {
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Match the page's 1rem side padding on small phones */
+  .interiyour-page .project-hero {
+    width: calc(100% - 2rem);
+    margin-top: 1rem;
+    padding: 2rem 0;
+  }
+
+  .interiyour-page .project-hero > .project-container {
+    padding: 0 1.25rem;
+  }
+}

@@ -10,14 +10,10 @@ html, body {
   box-sizing: border-box;
 }
 
-/* Container fixes for all pages */
-.project-container,
-.projects-grid,
-.design-page,
-.contact-container,
-.projects-page,
-.contact-page,
-.design-container,
+/* Container fix for the Kanbas page only. This used to list other pages'
+   containers too (.project-container and others), and because a page's CSS
+   stays loaded after you move to another page, it could make those pages
+   full width. The shared copy for every page lives in src/app/style.css. */
 .kanba-container {
   max-width: 100%;
   overflow-x: hidden;
