@@ -16,8 +16,8 @@ type CaseStudyImage = {
 const caseStudyImages: CaseStudyImage[] = [
   {
     src: '/interiYour/interiyour-persona-harold.jpg',
-    width: 1545,
-    height: 1375,
+    width: 1562,
+    height: 1362,
     alt: 'Persona page for Harold Hammington, a 45-year-old office manager and homeowner, listing his characteristics, pain points such as needing storage without clutter, and needs such as easy-to-use technology.',
     title: 'Persona',
     text: 'One of four personas built from user interviews and surveys. Harold, an office manager and homeowner, wants a polished, high-end space with plenty of storage, and many options without clutter. This shaped a core goal: offer lots of choice while keeping the app easy to use.',
@@ -40,8 +40,8 @@ const caseStudyImages: CaseStudyImage[] = [
   },
   {
     src: '/interiYour/interiyour-journey-map.jpg',
-    width: 1518,
-    height: 1285,
+    width: 1568,
+    height: 1409,
     alt: 'Journey map table across six stages, Style, Photo, Space, Design, Purchase and Delivery, with rows for service, thinking, doing and experience; the Photo stage has a neutral face and the Space stage has a sad face.',
     title: 'Journey Map',
     text: 'Followed users across six stages, style, photo, space, design, purchase and delivery, noting what they think, do and feel at each step. Taking the photo felt neutral, and testing showed that naming and saving a space was the hardest step, so later iterations simplified the saving flow.',
