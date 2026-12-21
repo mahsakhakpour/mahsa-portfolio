@@ -211,8 +211,16 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
+  align-items: stretch; /* every card in the row gets the same height */
   margin: 0 !important;
   padding: 0 !important;
+}
+
+/* The hidden "Tech Stack" heading: ".section h2" sets position: relative,
+   which beat .sr-only and made the heading take the first grid cell, pushing
+   Database onto its own row. Keep it out of the grid. */
+.tech-grid > .sr-only {
+  position: absolute;
 }
 
 .tech-box {
@@ -224,6 +232,11 @@ body {
   margin: 0 !important;
   border: 1px solid var(--border-color);
   transition: all 0.3s ease;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* keeps the text centred as before */
+  justify-content: flex-start; /* content starts at the top */
 }
 
 
