@@ -1,46 +1,26 @@
-/* ==================== GLOBAL MOBILE FIXES ==================== */
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
-  margin: 0;
-  padding: 0;
-}
+/* Every rule in this file starts with :where(.kanba-container), so it only styles
+   the Kanbas page. A page's CSS stays loaded after you move to another page,
+   so unscoped rules here used to change other pages (MCCP and Home share
+   class names like .hero-section and .cta-button). The global resets
+   (html, body, *, img) live in src/app/style.css.
+   :where() adds no specificity, so each rule wins or loses against the
+   site-wide styles exactly as it did before it was scoped. */
 
-* {
-  box-sizing: border-box;
-}
-
-/* Container fix for the Kanbas page only. This used to list other pages'
-   containers too (.project-container and others), and because a page's CSS
-   stays loaded after you move to another page, it could make those pages
-   full width. The shared copy for every page lives in src/app/style.css. */
+/* Container fix for the Kanbas page only */
 .kanba-container {
   max-width: 100%;
   overflow-x: hidden;
   width: 100%;
 }
 
-img, video {
-  max-width: 100%;
-  height: auto;
-}
-
-.grid-container,
-.offer-grid,
-.features-grid {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, Helvetica, sans-serif;
-  background: var(--bg-primary);
-  color: var(--text-primary);
+/* The font, background and colour come from src/app/style.css; only the
+   line height is Kanbas's own, and only while the Kanbas page is open */
+body:has(.kanba-container) {
   line-height: 1.6;
 }
 
 /* Header */
-.main-header {
+:where(.kanba-container) .main-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -53,19 +33,19 @@ body {
   z-index: 100;
 }
 
-.logo-area {
+:where(.kanba-container) .logo-area {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.logo {
+:where(.kanba-container) .logo {
   height: 44px;
   width: auto;
   filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
 }
 
-.site-name {
+:where(.kanba-container) .site-name {
   font-weight: 700;
   font-size: 1.4rem;
   letter-spacing: -0.5px;
@@ -75,7 +55,7 @@ body {
   background-clip: text;
 }
 
-.main-header nav a {
+:where(.kanba-container) .main-header nav a {
   margin-left: 24px;
   text-decoration: none;
   color: rgba(255,255,255,0.9);
@@ -86,11 +66,11 @@ body {
   padding-bottom: 4px;
 }
 
-.main-header nav a:hover {
+:where(.kanba-container) .main-header nav a:hover {
   color: white;
 }
 
-.main-header nav a::after {
+:where(.kanba-container) .main-header nav a::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -101,7 +81,7 @@ body {
   transition: width 0.3s ease;
 }
 
-.main-header nav a:hover::after {
+:where(.kanba-container) .main-header nav a:hover::after {
   width: 100%;
 }
 
@@ -114,7 +94,7 @@ body {
 }
 
 /* Hero Section - STYLISH */
-.hero-section {
+:where(.kanba-container) .hero-section {
   display: flex;
   align-items: center;
   gap: 60px;
@@ -130,7 +110,7 @@ body {
   border: 1px solid var(--border-color);
 }
 
-.hero-img {
+:where(.kanba-container) .hero-img {
   width: 50%;
   border-radius: 24px;
   box-shadow: 0 20px 30px -10px var(--shadow);
@@ -138,11 +118,11 @@ body {
 }
 
 
-.hero-text {
+:where(.kanba-container) .hero-text {
   width: 50%;
 }
 
-.hero-text p {
+:where(.kanba-container) .hero-text p {
   margin-top: 20px;
   line-height: 1.8;
   color: #ffffff;
@@ -150,7 +130,7 @@ body {
 }
 
 /* Title */
-.title {
+:where(.kanba-container) .title {
   font-size: 3.2rem;
   margin-bottom: 10px;
   color: #ffffff;
@@ -159,7 +139,7 @@ body {
   line-height: 1.2;
 }
 
-.title span {
+:where(.kanba-container) .title span {
   display: block;
   font-size: 1.2rem;
   color: #ffffff;
@@ -169,12 +149,12 @@ body {
 }
 
 /* Sections */
-.section {
+:where(.kanba-container) .section {
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
 
-.section h2 {
+:where(.kanba-container) .section h2 {
   margin-bottom: 30px;
   color: var(--heading-green);
   font-size: 2.4rem;
@@ -184,7 +164,7 @@ body {
   display: inline-block;
 }
 
-.section h2::after {
+:where(.kanba-container) .section h2::after {
   content: '';
   position: absolute;
   bottom: -10px;
@@ -196,14 +176,14 @@ body {
 }
 
 /* Accent word inside titles */
-.section h2 span,
-.roles h2 span {
+:where(.kanba-container) .section h2 span,
+:where(.kanba-container) .roles h2 span {
   /* Titles are one colour now: the span takes the heading's green */
   color: inherit;
 }
 
 /* Tech Grid */
-.tech-grid {
+:where(.kanba-container) .tech-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
@@ -215,11 +195,11 @@ body {
 /* The hidden "Tech Stack" heading: ".section h2" sets position: relative,
    which beat .sr-only and made the heading take the first grid cell, pushing
    Database onto its own row. Keep it out of the grid. */
-.tech-grid > .sr-only {
+:where(.kanba-container) .tech-grid > .sr-only {
   position: absolute;
 }
 
-.tech-box {
+:where(.kanba-container) .tech-box {
   background: var(--offer-card-bg);
   padding: 16px 12px !important;
   border-radius: 16px;
@@ -236,7 +216,7 @@ body {
 }
 
 
-.tech-box h3 {
+:where(.kanba-container) .tech-box h3 {
   font-size: 1.1rem;
   margin-bottom: 8px !important;
   color: var(--heading-green);
@@ -248,7 +228,7 @@ body {
   display: inline-block;
 }
 
-.tech-box h3::after {
+:where(.kanba-container) .tech-box h3::after {
   content: '';
   position: absolute;
   bottom: -4px;
@@ -258,14 +238,14 @@ body {
   background: linear-gradient(90deg, transparent, var(--heading-green), transparent);
 }
 
-.tech-box ul {
+:where(.kanba-container) .tech-box ul {
   list-style-type: none;
   padding-left: 0;
   text-align: center;
   margin: 0 !important;
 }
 
-.tech-box ul li {
+:where(.kanba-container) .tech-box ul li {
   font-size: 0.9rem;
   margin-bottom: 4px !important;
   line-height: 1.4;
@@ -274,26 +254,26 @@ body {
   padding: 2px 0;
 }
 
-.tech-box * {
+:where(.kanba-container) .tech-box * {
   margin-top: 0;
   margin-bottom: 0;
 }
 
-section:has(.tech-grid) {
+:where(.kanba-container) section:has(.tech-grid) {
   margin: 0 !important;
   padding: 0 !important;
 }
 
 /* Features Section */
-.features-section {
+:where(.kanba-container) .features-section {
   margin-top: 100px !important;
 }
 
-.features-section h2 {
+:where(.kanba-container) .features-section h2 {
   margin-bottom: 40px;
 }
 
-.feature {
+:where(.kanba-container) .feature {
   display: flex;
   align-items: center;
   gap: 50px;
@@ -308,7 +288,7 @@ section:has(.tech-grid) {
   overflow: hidden;
 }
 
-.feature::before {
+:where(.kanba-container) .feature::before {
   content: '';
   position: absolute;
   top: 0;
@@ -322,7 +302,7 @@ section:has(.tech-grid) {
 
 
 
-.feature img {
+:where(.kanba-container) .feature img {
   width: 50%;
   height: auto;
   border-radius: 20px;
@@ -331,11 +311,11 @@ section:has(.tech-grid) {
 }
 
 
-.feature div {
+:where(.kanba-container) .feature div {
   width: 50%;
 }
 
-.feature h3 {
+:where(.kanba-container) .feature h3 {
   font-size: 1.8rem;
   color: var(--text-primary);
   margin-bottom: 16px;
@@ -343,31 +323,31 @@ section:has(.tech-grid) {
   letter-spacing: -0.5px;
 }
 
-.feature p {
+:where(.kanba-container) .feature p {
   color: var(--text-secondary);
   line-height: 1.7;
   font-size: 1.05rem;
 }
 
 /* Force specific layout */
-.feature:nth-child(1) {
+:where(.kanba-container) .feature:nth-child(1) {
   flex-direction: row;
 }
 
-.feature:nth-child(2) {
+:where(.kanba-container) .feature:nth-child(2) {
   flex-direction: row-reverse;
 }
 
-.feature:nth-child(3) {
+:where(.kanba-container) .feature:nth-child(3) {
   flex-direction: row;
 }
 
-.feature:nth-child(4) {
+:where(.kanba-container) .feature:nth-child(4) {
   flex-direction: row-reverse;
 }
 
 /* Roles */
-.roles {
+:where(.kanba-container) .roles {
   margin-top: 20px !important;
   background: var(--offer-card-bg);
   padding: 30px !important;
@@ -376,7 +356,7 @@ section:has(.tech-grid) {
   border: 1px solid var(--border-color);
 }
 
-.roles h2 {
+:where(.kanba-container) .roles h2 {
   margin-bottom: 15px !important;
   color: var(--heading-green);
   font-size: 2.2rem;
@@ -384,14 +364,14 @@ section:has(.tech-grid) {
   letter-spacing: -0.5px;
 }
 
-.roles ul {
+:where(.kanba-container) .roles ul {
   padding-left: 0;
   color: var(--text-secondary);
   margin: 0 !important;
   list-style-type: none;
 }
 
-.roles li {
+:where(.kanba-container) .roles li {
   margin-bottom: 8px !important;
   line-height: 1.5;
   font-size: 1.1rem;
@@ -399,7 +379,7 @@ section:has(.tech-grid) {
   position: relative;
 }
 
-.roles li::before {
+:where(.kanba-container) .roles li::before {
   content: "✓";
   position: absolute;
   left: 0;
@@ -408,7 +388,7 @@ section:has(.tech-grid) {
 }
 
 /* Buttons */
-.cta-button {
+:where(.kanba-container) .cta-button {
   padding: 14px 32px;
   border: none;
   background: var(--cta-bg);
@@ -427,7 +407,7 @@ section:has(.tech-grid) {
   text-align: center;
 }
 
-.cta-button::before {
+:where(.kanba-container) .cta-button::before {
   content: '';
   position: absolute;
   top: 50%;
@@ -441,7 +421,7 @@ section:has(.tech-grid) {
 }
 
 /* Links Section - No box, just centered buttons */
-.links {
+:where(.kanba-container) .links {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -453,7 +433,7 @@ section:has(.tech-grid) {
   border: none;
 }
 
-.links .button-group {
+:where(.kanba-container) .links .button-group {
   display: flex;
   gap: 20px;
   justify-content: center;
@@ -462,94 +442,94 @@ section:has(.tech-grid) {
 
 /* Responsive */
 @media (max-width: 900px) {
-  .feature {
+  :where(.kanba-container) .feature {
     flex-direction: column !important;
     padding: 30px;
   }
   
-  .feature img,
-  .feature div {
+  :where(.kanba-container) .feature img,
+  :where(.kanba-container) .feature div {
     width: 100%;
   }
   
-  .feature h3 {
+  :where(.kanba-container) .feature h3 {
     font-size: 1.6rem;
   }
 }
 
 @media (max-width: 768px) {
-  .hero-section {
+  :where(.kanba-container) .hero-section {
     flex-direction: column;
     padding: 30px;
     gap: 30px;
   }
 
-  .hero-img,
-  .hero-text {
+  :where(.kanba-container) .hero-img,
+  :where(.kanba-container) .hero-text {
     width: 100%;
   }
   
-  .title {
+  :where(.kanba-container) .title {
     font-size: 2.5rem;
   }
   
-  .title span {
+  :where(.kanba-container) .title span {
     font-size: 1rem;
   }
 
-  .tech-grid {
+  :where(.kanba-container) .tech-grid {
     grid-template-columns: 1fr;
     gap: 10px;
   }
   
-  .tech-box {
+  :where(.kanba-container) .tech-box {
     padding: 14px !important;
   }
   
-  .features-section {
+  :where(.kanba-container) .features-section {
     margin-top: 70px !important;
   }
   
-  .feature {
+  :where(.kanba-container) .feature {
     gap: 30px;
   }
 
-  .links {
+  :where(.kanba-container) .links {
     margin-top: 40px !important;
     margin-bottom: 20px !important;
   }
   
-  .links .button-group {
+  :where(.kanba-container) .links .button-group {
     width: 100%;
     flex-direction: column;
     gap: 15px;
   }
   
-  .links .cta-button {
+  :where(.kanba-container) .links .cta-button {
     width: 100%;
     text-align: center;
   }
 
-  .main-header {
+  :where(.kanba-container) .main-header {
     flex-direction: column;
     gap: 15px;
     padding: 20px;
     text-align: center;
   }
 
-  .main-header nav a {
+  :where(.kanba-container) .main-header nav a {
     margin: 0 12px;
   }
   
-  .roles {
+  :where(.kanba-container) .roles {
     padding: 25px !important;
   }
   
-  .roles h2 {
+  :where(.kanba-container) .roles h2 {
     font-size: 1.8rem;
   }
   
-  .roles li {
+  :where(.kanba-container) .roles li {
     font-size: 1rem;
   }
 }

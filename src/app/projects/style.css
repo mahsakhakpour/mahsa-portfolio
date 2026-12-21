@@ -1,38 +1,7 @@
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
-  margin: 0;
-  padding: 0;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-.project-container,
-.projects-grid,
-.design-page,
-.contact-container,
-.projects-page,
-.contact-page,
-.design-container,
-.kanba-container {
-  max-width: 100%;
-  overflow-x: hidden;
-  width: 100%;
-}
-
-img, video {
-  max-width: 100%;
-  height: auto;
-}
-
-.grid-container,
-.offer-grid,
-.features-grid {
-  max-width: 100%;
-  overflow-x: hidden;
-}
+/* Every rule in this file starts with :where(.projects-page), so it only styles the
+   Projects page. A page's CSS stays loaded after you move to another page, so
+   unscoped rules here used to change other pages. The global resets and the
+   colour variables live in src/app/style.css. */
 
 .projects-page {
   max-width: none;
@@ -43,7 +12,7 @@ img, video {
   min-height: 100vh;
 }
 
-.projects-title {
+:where(.projects-page) .projects-title {
   font-size: 3.5rem;
   font-weight: 800;
   margin-bottom: 20px;
@@ -57,7 +26,7 @@ img, video {
   position: relative;
 }
 
-.projects-title::after {
+:where(.projects-page) .projects-title::after {
   content: '';
   position: absolute;
   bottom: -10px;
@@ -69,7 +38,7 @@ img, video {
   border-radius: 4px;
 }
 
-.projects-subtitle {
+:where(.projects-page) .projects-subtitle {
   margin-bottom: 48px;
   color: var(--text-secondary);
   font-size: 1.2rem;
@@ -80,7 +49,7 @@ img, video {
 }
 
 /* ========== PROJECT GRID - UPDATED FOR 6 PROJECTS ========== */
-.projects-grid {
+:where(.projects-page) .projects-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -92,7 +61,7 @@ img, video {
 }
 
 /* ========== PROJECT CARDS ========== */
-.project-card {
+:where(.projects-page) .project-card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -115,19 +84,19 @@ img, video {
 }
 
 /* Remove all pseudo-elements */
-.project-card::before,
-.project-card::after {
+:where(.projects-page) .project-card::before,
+:where(.projects-page) .project-card::after {
   display: none !important;
   content: none !important;
 }
 
 /* No hover effects at all */
-.project-card:hover {
+:where(.projects-page) .project-card:hover {
   transform: none !important;
 }
 
-.project-card:active,
-.project-card:focus {
+:where(.projects-page) .project-card:active,
+:where(.projects-page) .project-card:focus {
   transform: none !important;
   outline: none;
   box-shadow: 0 8px 24px var(--shadow);
@@ -136,20 +105,20 @@ img, video {
 /* Keyboard focus: keep the card still, but show the focus ring.
    #0f172a is 17.5:1 on the light page; on the dark page it would vanish (1.0:1),
    so dark mode uses white (17.85:1). */
-.project-card:focus-visible {
+:where(.projects-page) .project-card:focus-visible {
   transform: none !important;
   outline: 3px solid #0f172a;
   outline-offset: 3px;
 }
 
-body.dark .project-card:focus-visible {
+body.dark :where(.projects-page) .project-card:focus-visible {
   outline-color: #ffffff;
 }
 
 /* Images: every card uses the same landscape 3:2 box (the MCCP poster's
    shape). Each image is shown whole and centred in it; when its shape differs,
    the card background shows around it instead of the image being cropped */
-.project-card img {
+:where(.projects-page) .project-card img {
   width: 96px;
   height: 64px;
   min-width: 96px;
@@ -167,12 +136,12 @@ body.dark .project-card:focus-visible {
   transform: none !important;
 }
 
-.project-card:hover img {
+:where(.projects-page) .project-card:hover img {
   transform: none !important;
 }
 
 /* Titles */
-.project-title {
+:where(.projects-page) .project-title {
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--text-primary);
@@ -193,43 +162,20 @@ body.dark .project-card:focus-visible {
 
 /* No hover animation on title */
 
-/* ========== THEME VARIABLES ========== */
-:root {
-  --bg-gradient-start: #f9fafb;
-  --bg-gradient-end: #f0fdf4;
-  --accent: #10b981;
-  --accent-light: #34d399;
-  --text-secondary: #000000;
-  --offer-card-bg: #ffffff;
-  --border-color: #e5e7eb;
-  --shadow: rgba(0, 0, 0, 0.1);
-}
-
-body.dark {
-  --bg-gradient-start: #0f172a;
-  --bg-gradient-end: #1e293b;
-  --accent: #10b981;
-  --accent-light: #34d399;
-  --text-secondary: #ffffff;
-  --offer-card-bg: #1e293b;
-  --border-color: #334155;
-  --shadow: rgba(0, 0, 0, 0.4);
-}
-
 /* ========== RESPONSIVE ========== */
 @media (max-width: 1024px) {
-  .projects-grid {
+  :where(.projects-page) .projects-grid {
     gap: 20px;
     max-width: 800px;
   }
   
-  .project-card {
+  :where(.projects-page) .project-card {
     width: 220px;
     height: 180px;
     padding: 24px 16px;
   }
   
-  .project-card img {
+  :where(.projects-page) .project-card img {
     width: 75px;
     height: 50px;
     min-width: 75px;
@@ -238,7 +184,7 @@ body.dark {
     max-height: 50px;
   }
   
-  .project-title {
+  :where(.projects-page) .project-title {
     font-size: 1rem;
   }
 }
@@ -248,28 +194,28 @@ body.dark {
     padding: 0 16px 32px;
   }
   
-  .projects-title {
+  :where(.projects-page) .projects-title {
     font-size: 2.5rem;
   }
   
-  .projects-subtitle {
+  :where(.projects-page) .projects-subtitle {
     font-size: 1rem;
     margin-bottom: 40px;
   }
   
-  .projects-grid {
+  :where(.projects-page) .projects-grid {
     gap: 16px;
     margin-top: 40px;
     max-width: 500px;
   }
   
-  .project-card {
+  :where(.projects-page) .project-card {
     width: 220px;
     height: 160px;
     padding: 20px 15px;
   }
   
-  .project-card img {
+  :where(.projects-page) .project-card img {
     width: 66px;
     height: 44px;
     min-width: 66px;
@@ -279,7 +225,7 @@ body.dark {
     margin-bottom: 12px;
   }
   
-  .project-title {
+  :where(.projects-page) .project-title {
     font-size: 0.9rem;
   }
 }
@@ -289,22 +235,22 @@ body.dark {
     padding: 40px 16px 32px;
   }
   
-  .projects-title {
+  :where(.projects-page) .projects-title {
     font-size: 2rem;
   }
   
-  .projects-grid {
+  :where(.projects-page) .projects-grid {
     gap: 16px;
     max-width: 280px;
   }
   
-  .project-card {
+  :where(.projects-page) .project-card {
     width: 280px;
     height: 180px;
     padding: 28px 20px;
   }
   
-  .project-card img {
+  :where(.projects-page) .project-card img {
     width: 75px;
     height: 50px;
     min-width: 75px;
@@ -313,7 +259,7 @@ body.dark {
     max-height: 50px;
   }
   
-  .project-title {
+  :where(.projects-page) .project-title {
     font-size: 1rem;
   }
 }

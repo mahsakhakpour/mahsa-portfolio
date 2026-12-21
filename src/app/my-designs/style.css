@@ -1,78 +1,19 @@
-/* ==================== GLOBAL MOBILE FIXES ==================== */
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
-  margin: 0;
-  padding: 0;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-/* Container fixes for all pages */
-.project-container,
-.projects-grid,
-.design-page,
-.contact-container,
-.projects-page,
-.contact-page,
-.design-container,
-.kanba-container {
-  max-width: 100%;
-  overflow-x: hidden;
-  width: 100%;
-}
-
-
-img, video {
-  max-width: 100%;
-  height: auto;
-}
-
-
-.grid-container,
-.offer-grid,
-.features-grid {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* Every rule in this file starts with :where(.design-page), so it only styles the
+   My Designs page. A page's CSS stays loaded after you move to another page,
+   so unscoped rules here used to change other pages. The global resets and
+   the shared colour variables live in src/app/style.css; only the two
+   variables below are this page's own. */
 
 /* Light mode */
-:root {
-  --bg-primary: #f9fafb;
-  --bg-secondary: #ffffff;
-  --text-primary: #111827;
-  --text-secondary: #000000;
-  --accent: #10b981;
-  --accent-light: #34d399;
-  --border-color: #e5e7eb;
-  --shadow: rgba(0, 0, 0, 0.1);
+.design-page {
   --card-bg: #ffffff;
   --overlay-bg: rgba(0, 0, 0, 0.9);
-  --bg-gradient-start: #f9fafb;
-  --bg-gradient-end: #f0fdf4;
 }
 
-/* Dark mode*/
-body.dark {
-  --bg-primary: #0f172a;
-  --bg-secondary: #1e293b;
-  --text-primary: #f1f5f9;
-  --text-secondary: #ffffff;
-  --accent: #10b981;
-  --accent-light: #34d399;
-  --border-color: #334155;
-  --shadow: rgba(0, 0, 0, 0.4);
+/* Dark mode */
+body.dark .design-page {
   --card-bg: #1e293b;
   --overlay-bg: rgba(0, 0, 0, 0.95);
-  --bg-gradient-start: #0f172a;
-  --bg-gradient-end: #1e293b;
 }
 
 /* Design page style */
@@ -86,7 +27,7 @@ body.dark {
   color: var(--text-primary);
 }
 
-.design-title {
+:where(.design-page) .design-title {
   font-size: 3.5rem;
   font-weight: 800;
   margin-bottom: 20px;
@@ -101,7 +42,7 @@ body.dark {
   background-clip: text;
 }
 
-.design-title::after {
+:where(.design-page) .design-title::after {
   content: '';
   position: absolute;
   bottom: -10px;
@@ -114,14 +55,14 @@ body.dark {
 }
 
 
-body.dark .design-title {
+body.dark :where(.design-page) .design-title {
   -webkit-text-fill-color: white;
   background: none;
   color: white;
 }
 
 /* Grid Container */
-.grid-container {
+:where(.design-page) .grid-container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
@@ -132,7 +73,7 @@ body.dark .design-title {
 }
 
 /* Grid Items */
-.grid-item.square {
+:where(.design-page) .grid-item.square {
   width: 70%;
   height: 200px;
   overflow: hidden;
@@ -144,7 +85,7 @@ body.dark .design-title {
   border: 1px solid var(--border-color);
 }
 
-.grid-item.rect {
+:where(.design-page) .grid-item.rect {
   width: 100%;
   height: 200px;
   overflow: hidden;
@@ -157,13 +98,13 @@ body.dark .design-title {
 }
 
 /* The pause/play button sits on top of the item */
-.grid-item {
+:where(.design-page) .grid-item {
   position: relative;
 }
 
 /* Each item is a button so it can be opened with the keyboard;
    strip button styles so it looks the same as before */
-.grid-open {
+:where(.design-page) .grid-open {
   display: block;
   width: 100%;
   height: 100%;
@@ -175,11 +116,11 @@ body.dark .design-title {
 }
 
 /* The item clips its content, so draw the focus ring inside the edge */
-.grid-open:focus-visible {
+:where(.design-page) .grid-open:focus-visible {
   outline-offset: -5px;
 }
 
-.video-toggle {
+:where(.design-page) .video-toggle {
   position: absolute;
   right: 12px;
   bottom: 12px;
@@ -196,11 +137,11 @@ body.dark .design-title {
   cursor: pointer;
 }
 
-.video-toggle:hover {
+:where(.design-page) .video-toggle:hover {
   background: rgba(15, 23, 42, 0.9);
 }
 
-.modal-close {
+:where(.design-page) .modal-close {
   position: absolute;
   top: 16px;
   right: 20px;
@@ -215,12 +156,12 @@ body.dark .design-title {
   cursor: pointer;
 }
 
-.modal-close:hover {
+:where(.design-page) .modal-close:hover {
   background: rgba(255, 255, 255, 0.3);
 }
 
 /* Grid Media */
-.grid-media {
+:where(.design-page) .grid-media {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -230,7 +171,7 @@ body.dark .design-title {
 
 
 /* Modal */
-.modal {
+:where(.design-page) .modal {
   position: fixed;
   top: 0;
   left: 0;
@@ -241,11 +182,12 @@ body.dark .design-title {
   justify-content: center;
   align-items: center;
   z-index: 1000;
-  animation: fadeIn 0.3s ease;
+  animation: design-fade-in 0.3s ease;
   cursor: pointer;
 }
 
-@keyframes fadeIn {
+/* Page-specific names: Contact has a different "fadeIn" */
+@keyframes design-fade-in {
   from {
     opacity: 0;
   }
@@ -254,16 +196,16 @@ body.dark .design-title {
   }
 }
 
-.modal-media {
+:where(.design-page) .modal-media {
   max-width: 90%;
   max-height: 90%;
   object-fit: contain;
-  animation: zoomIn 0.3s ease;
+  animation: design-zoom-in 0.3s ease;
   border-radius: 8px;
   box-shadow: 0 20px 40px rgba(0,0,0,0.3);
 }
 
-@keyframes zoomIn {
+@keyframes design-zoom-in {
   from {
     transform: scale(0.9);
     opacity: 0;
@@ -282,22 +224,22 @@ body.dark .design-title {
     padding: 0 20px 40px;
   }
   
-  .design-title {
+  :where(.design-page) .design-title {
     font-size: 2.5rem;
   }
   
-  .grid-container {
+  :where(.design-page) .grid-container {
     gap: 24px;
     margin-top: 40px;
   }
   
-  .grid-item.square {
+  :where(.design-page) .grid-item.square {
     width: 80%;
     height: 160px;
     border-radius: 20px;
   }
   
-  .grid-item.rect {
+  :where(.design-page) .grid-item.rect {
     height: 160px;
     border-radius: 20px;
   }
@@ -309,27 +251,27 @@ body.dark .design-title {
     padding: 48px 16px 32px;
   }
   
-  .design-title {
+  :where(.design-page) .design-title {
     font-size: 2rem;
   }
   
-  .grid-container {
+  :where(.design-page) .grid-container {
     gap: 20px;
     margin-top: 32px;
   }
   
-  .grid-item.square {
+  :where(.design-page) .grid-item.square {
     width: 90%;
     height: 140px;
     border-radius: 16px;
   }
   
-  .grid-item.rect {
+  :where(.design-page) .grid-item.rect {
     height: 140px;
     border-radius: 16px;
   }
   
-  .modal-media {
+  :where(.design-page) .modal-media {
     max-width: 95%;
     max-height: 85%;
   }
@@ -337,22 +279,22 @@ body.dark .design-title {
 
 /* Small Mobile (380px and below) */
 @media (max-width: 380px) {
-  .grid-container {
+  :where(.design-page) .grid-container {
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
   }
   
-  .grid-item.square {
+  :where(.design-page) .grid-item.square {
     width: 100%;
     height: 140px;
   }
   
-  .grid-item.rect {
+  :where(.design-page) .grid-item.rect {
     width: 100%;
     height: 140px;
   }
   
-  .design-title {
+  :where(.design-page) .design-title {
     font-size: 1.75rem;
   }
 }
