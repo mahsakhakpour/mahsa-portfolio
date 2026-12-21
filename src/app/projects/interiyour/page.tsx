@@ -42,9 +42,9 @@ const caseStudyImages: CaseStudyImage[] = [
     src: '/interiYour/interiyour-journey-map.jpg',
     width: 1518,
     height: 1285,
-    alt: 'Journey map table across six stages, Style, Photo, Space, Design, Purchase and Delivery, with rows for service, thinking, doing and experience; the Photo stage has a neutral face.',
+    alt: 'Journey map table across six stages, Style, Photo, Space, Design, Purchase and Delivery, with rows for service, thinking, doing and experience; the Photo stage has a neutral face and the Space stage has a sad face.',
     title: 'Journey Map',
-    text: 'Followed users across six stages, style, photo, space, design, purchase and delivery, noting what they think, do and feel at each step. Taking the photo was the least positive moment, so later iterations focused on making the capture flow simpler.',
+    text: 'Followed users across six stages, style, photo, space, design, purchase and delivery, noting what they think, do and feel at each step. Taking the photo felt neutral, and testing showed that naming and saving a space was the hardest step, so later iterations simplified the saving flow.',
   },
   {
     src: '/interiYour/interiyour-wireframe-sketches.jpg',
@@ -136,7 +136,15 @@ export default function InteriYOURProject() {
         <div className="project-container">
           <h1>InteriYOUR Design</h1>
           <p>UX case study for an interior design mobile app. Features user interviews, surveys, personas, wireframes, and a fully interactive Figma prototype.</p>
-
+          <a
+            href="/interiYour/InteriYOUR-Design_UX-Case-Study.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-btn project-btn-primary"
+            aria-label="View Case Study (PDF, opens in a new tab)"
+          >
+            View Case Study
+          </a>
         </div>
       </section>
 
@@ -154,7 +162,7 @@ export default function InteriYOURProject() {
             </p>
             <br />
             <p>
-              <strong>Research & Validation:</strong> The project was built on extensive user research, including interviews with diverse users (from architects to graphic designers) and surveys that showed 80% of people have redecorated in the past 5-10 years, but almost no one has hired an interior designer due to cost and time constraints. The research validated strong interest in AR technology for interior design.
+              <strong>Research & Validation:</strong> The project was built on extensive user research, including interviews with diverse users (from architects to graphic designers) and surveys. These showed that all 5 participants had redecorated in the past 10 years, but only 1 had ever hired an interior designer, mainly because of cost and time. The research validated strong interest in AR technology for interior design.
             </p>
           </div>
         </section>
@@ -199,7 +207,7 @@ export default function InteriYOURProject() {
             <div className="project-feature-card">
               <h3>1</h3>
               <h4>User Research & Interviews</h4>
-              <p>Conducted in-depth interviews with 5 users (architects, designers, busy professionals) and surveys showing 80% of respondents own their homes, to understand their decorating challenges, preferences, and pain points.</p>
+              <p>Conducted in-depth interviews with 5 users (architects, designers, busy professionals) and a short survey (4 of 5 own their homes), to understand their decorating challenges, preferences, and pain points.</p>
             </div>
             <div className="project-feature-card">
               <h3>2</h3>
