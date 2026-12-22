@@ -231,8 +231,10 @@ body.dark :where(.projects-page) .project-card:focus-visible {
 }
 
 @media (max-width: 480px) {
+  /* No top padding: the header box sets its own 12px space under the site
+     header, as on the Vizbana page */
   .projects-page {
-    padding: 40px 16px 32px;
+    padding: 0 16px 32px;
   }
   
   :where(.projects-page) .projects-title {

@@ -612,17 +612,26 @@ body.dark .hero h1 {
   padding: 0 15px;
 }
 
+/* About page buttons (Send Email, LinkedIn, GitHub): the brand green of the
+   project page buttons, white text at 4.82:1 in both modes. In dark mode a
+   light green edge outlines them on the dark page (an inset shadow, so the
+   button keeps its size). Hover adds the shared hover shadow or glow (see
+   "SHARED HOVER" below); the colours stay. */
 .cta-button {
   display: inline-block;
   padding: 16px 40px;
-  background: var(--cta-bg);
-  color: var(--cta-text);
+  background: #0b825b;
+  color: #ffffff;
   text-decoration: none;
   border-radius: 50px;
   font-weight: 600;
   font-size: 1.1rem;
   transition: all 0.3s ease;
   box-shadow: 0 8px 15px -5px var(--shadow);
+}
+
+body.dark .cta-button {
+  box-shadow: inset 0 0 0 1px #34d399, 0 8px 15px -5px var(--shadow);
 }
 
 /* ==================== CHAT STYLES - WIDER WITH VISIBLE BUTTONS ==================== */
@@ -1307,4 +1316,122 @@ header button:hover,
   .page-hero.page-hero {
     padding: 48px 16px 40px;
   }
+}
+
+/* ========== HEADERS LIKE THE VIZBANA HEADER ==========
+   The About (home), Projects and Contact page headers use the Vizbana
+   project header (src/app/projects/vizbana/style.css): a rounded box at most
+   1152px wide, 24px from the window edge (12px on phones), the same
+   dark-to-green gradient and faint pattern, 24px 28px inside (18px 20px on
+   phones), left-aligned white text that runs the full width of the box, a
+   40px title (28px on phones) with 16px below it, and 16px text (14px on
+   phones). White on the gradient is 4.5:1 or more everywhere.
+   The Designs page also uses .page-hero and keeps its full-width band.
+   "html body" lifts these rules above each page's own header rules, such
+   as "body.dark .hero h1". */
+html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) {
+  --vz-hero-w: min(1152px, calc(100vw - 48px));
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: var(--vz-hero-w);
+  max-width: none;
+  margin: 24px calc(50% - var(--vz-hero-w) / 2) 0;
+  padding: 24px 28px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #0f172a 0%, #047857 100%);
+  background-origin: border-box;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+  color: #ffffff;
+  text-align: left;
+}
+
+html body.dark :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) {
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+}
+
+/* The faint pattern over the Vizbana header */
+html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero)::before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) h1 {
+  display: block;
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-align: left;
+  background: none;
+  -webkit-text-fill-color: #ffffff;
+  color: #ffffff;
+}
+
+/* No underline bar under the title, as on Vizbana */
+html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) h1::after {
+  content: none;
+  display: none;
+}
+
+html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) p {
+  max-width: none;
+  margin: 0 0 20px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) {
+    --vz-hero-w: calc(100vw - 24px);
+    margin-top: 12px;
+    padding: 18px 20px;
+  }
+
+  html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) h1 {
+    font-size: 28px;
+  }
+
+  html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) p {
+    font-size: 14px;
+  }
+}
+
+/* ========== ABOUT PAGE: SECTION TITLES ALIGNED WITH THEIR TEXT ==========
+   "Design Philosophy" and "How I Work": the text sits in a centred column at
+   most 900px wide with 15px on each side (.summary p). The title uses the
+   same column and padding, and its underline bar starts at the padding, so
+   the title, bar and text all start at the same left edge. The text itself
+   does not move. */
+.summary h2 {
+  display: block;
+  box-sizing: border-box;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.summary h2::after {
+  left: 15px;
+  transform: none;
 }

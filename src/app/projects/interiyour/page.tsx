@@ -186,7 +186,7 @@ export default function InteriYOURProject() {
         </section>
 
         {/* Live Prototype - Figma Embedded */}
-        <section>
+        <section className="interiyour-card">
           <h2 className="project-section-title">Live <span>Prototype</span></h2>
           <div className="project-iframe-container">
             <iframe 

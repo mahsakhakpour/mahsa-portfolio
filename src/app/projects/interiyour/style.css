@@ -79,7 +79,6 @@ body.dark .project-page:where(.interiyour-page) {
   font-size: 1.2rem;
   opacity: 0.9;
   margin-bottom: 2rem;
-  max-width: 600px;
   line-height: 1.6;
   color: #ffffff !important;
 }
@@ -501,8 +500,39 @@ body.dark :where(.interiyour-page) .case-study-lightbox-close {
    same class names (.project-hero, .project-container) and a page's CSS stays
    loaded after you move to another page. */
 
+.interiyour-page {
+  /* Space between the window edge and the cards */
+  --iy-gutter: clamp(48px, 5vw, 80px);
+  /* Space inside each card: top/bottom and left/right */
+  --iy-pad-y: 64px;
+  --iy-pad-x: 80px;
+}
+
+/* Page background, a clear step away from the cards in both modes */
+body:not(.dark):has(.interiyour-page),
+body:not(.dark) .project-page.interiyour-page:not(.dark) {
+  background: #e3e7ec;
+}
+
+body.dark:has(.interiyour-page),
+body.dark .project-page.interiyour-page,
+.project-page.interiyour-page.dark {
+  background: #0b1220;
+}
+
+/* Cards at most 1100px wide and centred, with at least 48px of empty space
+   on each side on desktop. content-box puts the gutter outside the 1100px. */
+.interiyour-page > .project-container {
+  box-sizing: content-box;
+  width: auto;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--iy-gutter) 3rem;
+}
+
 /* Hero: a rounded box inside the 1200px container instead of a full-width
-   band. The width matches the container's content (1200px minus padding). */
+   band. The width matches the container's content (1200px minus padding).
+   Kept exactly as committed: the hero sections must not change. */
 .interiyour-page .project-hero {
   width: min(calc(1200px - 3rem), calc(100% - 3rem));
   margin: 1.5rem auto 0;
@@ -515,14 +545,22 @@ body.dark :where(.interiyour-page) .case-study-lightbox-close {
   padding: 0 2.5rem;
 }
 
-/* Section cards: soft background, rounded corners, padding inside */
+/* Section cards: white, rounded corners, 64px top/bottom and 80px left/right
+   inside. The section titles sit inside this padding, so they line up with
+   the content. */
 .interiyour-page .interiyour-card {
-  background: var(--project-card-bg);
-  border: 1px solid var(--project-border);
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
   border-radius: 1.5rem;
-  padding: 1.75rem;
+  padding: var(--iy-pad-y) var(--iy-pad-x);
   margin-top: 2rem;
-  box-shadow: 0 8px 24px var(--project-shadow);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+body.dark .interiyour-page .interiyour-card,
+.interiyour-page.dark .interiyour-card {
+  background: #1a2433;
+  border-color: #2c3a4f;
 }
 
 .interiyour-page .interiyour-card .project-section-title {
@@ -548,17 +586,103 @@ body.dark :where(.interiyour-page) .case-study-lightbox-close {
   margin-top: 0;
 }
 
-/* Space below the last card */
-.interiyour-page > .project-container {
-  padding-bottom: 3rem;
+/* Image frames: case-study thumbnails and the Figma prototype. Hover keeps
+   the site's shared clickable shadow (src/app/style.css, !important). */
+.interiyour-page .case-study-thumb,
+.interiyour-page .project-iframe-container {
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
 }
 
-/* Long paragraphs: about 75-80 characters per line */
-.interiyour-page .project-overview p {
-  max-width: 65ch;
+/* Inner cards (UX Process step cards, image frames, Built With tags) are the
+   opposite of the page: dark on the light page, light on the dark page.
+   Text colours flip with them, so it stays easy to read. */
+
+/* Light mode: dark inner cards, light text, lighter green */
+.interiyour-page .case-study-thumb,
+.interiyour-page .project-iframe-container,
+.interiyour-page .interiyour-card .project-feature-card,
+.interiyour-page .interiyour-card .project-tech-item {
+  background: #1a2433;
+  border: 1px solid #2c3a4f;
+  color: #f1f3f5;
 }
 
+.interiyour-page .interiyour-card .project-feature-card h4,
+.interiyour-page .interiyour-card .project-feature-card p {
+  color: #f1f3f5;
+}
+
+.interiyour-page .interiyour-card .project-feature-card h3 {
+  color: #34d399;
+}
+
+/* Dark mode: light inner cards, dark text, darker green */
+body.dark .interiyour-page .case-study-thumb,
+body.dark .interiyour-page .interiyour-card .project-feature-card,
+body.dark .interiyour-page .interiyour-card .project-tech-item,
+.interiyour-page.dark .case-study-thumb,
+.interiyour-page.dark .project-iframe-container,
+.interiyour-page.dark .interiyour-card .project-feature-card,
+.interiyour-page.dark .interiyour-card .project-tech-item {
+  background: #f3f5f8;
+  border-color: #d0d5dd;
+  color: #1a2433;
+}
+
+body.dark .interiyour-page .interiyour-card .project-feature-card h4,
+body.dark .interiyour-page .interiyour-card .project-feature-card p,
+.interiyour-page.dark .interiyour-card .project-feature-card h4,
+.interiyour-page.dark .interiyour-card .project-feature-card p {
+  color: #1a2433;
+}
+
+body.dark .interiyour-page .interiyour-card .project-feature-card h3,
+.interiyour-page.dark .interiyour-card .project-feature-card h3 {
+  color: #047857;
+}
+
+/* Earlier dark-mode rules set the prototype frame with !important */
+body.dark .interiyour-page .project-iframe-container {
+  background: #f3f5f8 !important;
+  border-color: #d0d5dd;
+}
+
+.interiyour-page .case-study-thumb img {
+  border-radius: 8px;
+}
+
+/* Live Prototype: the embed takes the prototype's own shape. The prototype
+   (a landscape phone frame) is 904 x 436 px, and the Figma link uses
+   scaling=scale-down, which never enlarges it, so the old 650px-tall embed
+   was mostly black. The embed now has the same aspect ratio and is never
+   wider than 904px. Figma still draws its own black margin around the phone
+   inside the embed; that is set in Figma, not here. */
+.interiyour-page .project-iframe-container {
+  max-width: calc(904px + 2 * 16px + 2px); /* prototype + frame padding + border */
+  margin: 0 auto;
+}
+
+.interiyour-page .project-iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 904 / 436;
+  border-radius: 8px;
+}
+
+/* Phones and small tablets: 16px to the window edge, 24px inside cards */
 @media (max-width: 768px) {
+  .interiyour-page {
+    --iy-gutter: 16px;
+    --iy-pad-y: 24px;
+    --iy-pad-x: 24px;
+  }
+
+  .interiyour-page .interiyour-card {
+    margin-top: 1.5rem;
+  }
+
   .interiyour-page .project-hero {
     padding: 2.5rem 0;
   }
@@ -566,15 +690,9 @@ body.dark :where(.interiyour-page) .case-study-lightbox-close {
   .interiyour-page .project-hero > .project-container {
     padding: 0 1.75rem;
   }
-
-  .interiyour-page .interiyour-card {
-    padding: 1.25rem;
-    margin-top: 1.5rem;
-  }
 }
 
 @media (max-width: 480px) {
-  /* Match the page's 1rem side padding on small phones */
   .interiyour-page .project-hero {
     width: calc(100% - 2rem);
     margin-top: 1rem;
@@ -583,5 +701,81 @@ body.dark :where(.interiyour-page) .case-study-lightbox-close {
 
   .interiyour-page .project-hero > .project-container {
     padding: 0 1.25rem;
+  }
+}
+
+/* ==================== HEADER TEXT AND BUTTONS ==================== */
+
+/* Text laid out like the MCCP header (src/app/projects/mccp/style.css):
+   the same box width and position, 24px 28px padding inside (18px 20px on
+   phones), left-aligned text that runs the full width of the box, a 40px
+   title (28px on phones) with 16px below it, 16px description text (14px on
+   phones) with 20px below it. No max-width on the text.
+   Because the text now reaches the right side of the box, the gradient ends
+   at the darker green #047857 at every width: white text stays at 4.5:1 or
+   more everywhere (on #10b981 it would be 2.5:1). */
+
+.interiyour-page .project-hero {
+  width: min(1152px, calc(100% - 48px));
+  margin: 24px auto 0;
+  padding: 0;
+  border: 1px solid transparent;
+  background-origin: border-box; /* no gradient seam under the border */
+  text-align: left;
+  background: linear-gradient(135deg, #0f172a 0%, #047857 100%);
+}
+
+.interiyour-page .project-hero > .project-container {
+  max-width: none;
+  margin: 0;
+  padding: 24px 28px;
+}
+
+.interiyour-page .project-hero h1 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 16px;
+  text-align: left;
+}
+
+.interiyour-page .project-hero p {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: none;
+  margin: 0 0 20px;
+  text-align: left;
+}
+
+/* Buttons outside the header, such as "View Full PDF": brand green with white
+   text, 4.82:1 in both modes. In dark mode a light green edge outlines them
+   on the dark card. */
+.interiyour-page .interiyour-card .project-btn {
+  background: #0b825b;
+  color: #ffffff;
+  border: 1px solid #0b825b;
+}
+
+body.dark .interiyour-page .interiyour-card .project-btn,
+.interiyour-page.dark .interiyour-card .project-btn {
+  border-color: #34d399;
+}
+
+@media (max-width: 768px) {
+  .interiyour-page .project-hero {
+    width: calc(100% - 24px);
+    margin-top: 12px;
+  }
+
+  .interiyour-page .project-hero > .project-container {
+    padding: 18px 20px;
+  }
+
+  .interiyour-page .project-hero h1 {
+    font-size: 28px;
+  }
+
+  .interiyour-page .project-hero p {
+    font-size: 14px;
   }
 }

@@ -76,53 +76,45 @@ export default function NurKinProject() {
 
   return (
     <div className={`project-page nurkin-page ${isDark ? 'dark' : ''}`}>
-      {/* Hero: same structure and spacing as the MCCP hero, in NurKin purple */}
-      <div className="project-container">
-        <section className="nurkin-hero">
-          <div className="nurkin-hero-content">
-            <h1>NurKin</h1>
-            <p className="nurkin-hero-description">
-              An interactive prototype of a family health record app for children with special needs, designed with input from a community organization that supports their families. It brings medications, appointments, therapy goals, and care team members together in one dashboard. Built with Next.js, TypeScript, and Tailwind CSS.
-              <br /><br />
-              Try the{' '}
-              <a
-                href="https://nurkin.mahsa.website"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="nurkin-hero-link"
-              >
-                live demo
-              </a>
-              {' '}or read the{' '}
-              <a
-                href="https://github.com/mahsakhakpour/nurkin"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="nurkin-hero-link"
-              >
-                source code on GitHub
-              </a>
-              . The demo uses sample data, and changes reset when you refresh the page.
-            </p>
-            <div className="nurkin-hero-actions">
-              <a
-                href="/nurkin/NurKin-UX-Case-Study.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="nurkin-hero-cta"
-                aria-label="Read the UX case study (PDF, opens in a new tab)"
-              >
-                Read the UX case study
-              </a>
-            </div>
-            <div className="nurkin-hero-tags">
-              {techStack.map((tech) => (
-                <span key={tech}>{tech}</span>
-              ))}
-            </div>
+      {/* Header: the same structure as the Vizbana header */}
+      <section className="project-hero">
+        <div className="project-container">
+          <h1>NurKin</h1>
+          <p>
+            An interactive prototype of a family health record app for children with special needs, designed with input from a community organization that supports their families. It brings medications, appointments, therapy goals, and care team members together in one dashboard.
+            <br /><br />
+            Try the live demo or read the source code on GitHub. The demo uses sample data, and changes reset when you refresh the page.
+          </p>
+          {/* Header buttons: the same three as on the Vizbana header, in the same order */}
+          <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <a
+              href="https://nurkin.mahsa.website"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-btn project-btn-primary"
+            >
+              Live Demo
+            </a>
+            <a
+              href="https://github.com/mahsakhakpour/nurkin"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-btn project-btn-dark"
+            >
+              Source Code
+            </a>
+            <a
+              href="/nurkin/NurKin-UX-Case-Study.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-btn project-btn-primary"
+              aria-label="Case Study (PDF, opens in a new tab)"
+            >
+              Case Study
+            </a>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
       <div className="project-container">
         <section>
@@ -171,39 +163,39 @@ export default function NurKinProject() {
           </div>
         </section>
 
-<section>
-  <div className="project-links">
-    <h2>Ready to Explore?</h2>
-    <p>Check out the complete source code on GitHub, try the live demo, or read the full case study.</p>
-    <div className="project-buttons">
-      <a 
-        href="https://nurkin.mahsa.website" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        className="project-btn project-btn-primary"
-      >
-        Live Demo
-      </a>
-      <a 
-        href="https://github.com/mahsakhakpour/nurkin" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        className="project-btn project-btn-dark"
-      >
-        Source Code
-      </a>
-      <a 
-        href="/nurkin/NurKin-UX-Case-Study.pdf" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        className="project-btn"
-        aria-label="Full Case Study (PDF, opens in a new tab)"
-      >
-        Full Case Study
-      </a>
-    </div>
-  </div>
-</section>
+        <section>
+          <div className="project-links">
+            <h2>Ready to Explore?</h2>
+            <p>Check out the complete source code on GitHub or try the live demo.</p>
+            <div className="project-buttons">
+              <a
+                href="https://nurkin.mahsa.website"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-btn project-btn-primary"
+              >
+                Live Demo
+              </a>
+              <a
+                href="https://github.com/mahsakhakpour/nurkin"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-btn project-btn-dark"
+              >
+                Source Code
+              </a>
+              <a
+                href="/nurkin/NurKin-UX-Case-Study.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-btn project-btn-primary"
+                aria-label="Case Study (PDF, opens in a new tab)"
+              >
+                Case Study
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   )

@@ -1,133 +1,141 @@
 import "./style.css";
 
+// Key Features: shown like the Vizbana "Project Walkthrough" (image and text
+// side by side, alternating sides)
+const features = [
+  {
+    src: "/kanbas-images/dashboard.png",
+    alt: "Dashboard",
+    title: "Personalized Dashboard",
+    description:
+      "Customized course overview with quick navigation, recent activity feed, and course cards for easy access to enrolled courses.",
+  },
+  {
+    src: "/kanbas-images/module.png",
+    alt: "Modules",
+    title: "Modules & Content",
+    description:
+      "Organize course materials into structured modules with lessons, assignments, and resources. Features drag-and-drop reordering, publish/unpublish controls, and sequential navigation.",
+  },
+  {
+    src: "/kanbas-images/assignments.png",
+    alt: "Assignments",
+    title: "Assignments System",
+    description:
+      "Create and manage assignments with due dates, points, submission tracking, grading functionality, and late submission handling.",
+  },
+  {
+    src: "/kanbas-images/grades.png",
+    alt: "Grades",
+    title: "Grade Management",
+    description:
+      "The grading system automatically calculates scores and displays real-time progress. Instructors can create assessments while students track their performance through an integrated grade book.",
+  },
+];
+
+const techStack = [
+  { title: "Front-End", items: ["React.js", "Redux", "Bootstrap", "HTML/CSS"] },
+  { title: "Back-End", items: ["Node.js", "Express.js", "RESTful API"] },
+  { title: "Database", items: ["MongoDB", "NoSQL"] },
+];
+
+// Kanbas has no live demo or case study: its links are the two source code
+// repos, used where Vizbana has "Source Code"
+const repos = [
+  { label: "Front-End", href: "https://github.com/mahsakhakpour/kanbas-react-web-app-webdevelopment" },
+  { label: "Back-End", href: "https://github.com/mahsakhakpour/kanbas-node-server-app" },
+];
+
 export default function KanbasPage() {
   return (
-    <div className="kanba-container">
-
-      {/* Hero Section */}
-      <section className="hero-section">
-        <img
-          src="/kanbas-images/kanbas.png"
-          alt="Kanbas"
-          className="hero-img"
-        />
-
-        <div className="hero-text">
-          <h1 className="title">
+    <div className="project-page kanbas-page">
+      {/* Header: the same structure as the Vizbana header */}
+      <section className="project-hero">
+        <div className="project-container">
+          <h1>
             Kanbas
             <span>Comprehensive LMS Web Application</span>
           </h1>
-
           <p>
             Kanbas is a learning management web app designed around the people who use it every day. A personalized dashboard brings course cards and recent activity together, course modules keep lessons and assignments organized with drag-and-drop ordering, and an integrated grade book shows progress in real time. Students, faculty, and administrators each get the tools their role needs. Behind the interface, a Node.js and Express REST API with a MongoDB database handles course content, submissions, and automated grading.
           </p>
+          <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", justifyContent: "center" }}>
+            {repos.map((repo) => (
+              <a
+                key={repo.href}
+                href={repo.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-btn project-btn-dark"
+              >
+                {repo.label}
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Tech Grid */}
-      <section className="section tech-grid">
-        <h2 className="sr-only">Tech Stack</h2>
-        <div className="tech-box">
-          <h3>Front-End</h3>
-          <ul>
-            <li>React.js</li>
-            <li>Redux</li>
-            <li>Bootstrap</li>
-            <li>HTML/CSS</li>
+      <div className="project-container">
+        <section>
+          <h2 className="project-section-title">Tech <span>Stack</span></h2>
+          <div className="project-features">
+            {techStack.map((group) => (
+              <div key={group.title} className="project-feature-card kanbas-tech-card">
+                <h3>{group.title}</h3>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 className="project-section-title">Key Features &amp; <span>Functionality</span></h2>
+          {features.map((feature, index) => (
+            <div key={feature.src} className={`project-screenshot-item ${index % 2 === 1 ? "reverse" : ""}`}>
+              <div className="project-screenshot-image">
+                <img src={feature.src} alt={feature.alt} />
+              </div>
+              <div className="project-screenshot-content">
+                <h3>{feature.title}</h3>
+                <p>{feature.description}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          <h2 className="project-section-title">User <span>Roles</span></h2>
+          <ul className="kanbas-roles">
+            <li>Students who can enroll in courses and submit work</li>
+            <li>Faculty who can create courses and grade assignments</li>
+            <li>Administrators who manage the entire system and user accounts</li>
           </ul>
-        </div>
+        </section>
 
-        <div className="tech-box">
-          <h3>Back-End</h3>
-          <ul>
-            <li>Node.js</li>
-            <li>Express.js</li>
-            <li>RESTful API</li>
-          </ul>
-        </div>
-
-        <div className="tech-box">
-          <h3>Database</h3>
-          <ul>
-            <li>MongoDB</li>
-            <li>NoSQL</li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="section">
-        <h2>Key Features &amp; <span>Functionality</span></h2>
-
-        <div className="feature">
-          <div>
-            <h3>Personalized Dashboard</h3>
-            <p>
-              Customized course overview with quick navigation, recent activity feed, and course cards for easy access to enrolled courses.
-            </p>
+        <section>
+          <div className="project-links">
+            <h2>Ready to Explore?</h2>
+            <p>Check out the complete source code on GitHub.</p>
+            <div className="project-buttons">
+              {repos.map((repo) => (
+                <a
+                  key={repo.href}
+                  href={repo.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-btn project-btn-dark"
+                >
+                  {repo.label}
+                </a>
+              ))}
+            </div>
           </div>
-          <img src="/kanbas-images/dashboard.png" alt="Dashboard" />
-        </div>
-
-        <div className="feature">
-          <img src="/kanbas-images/module.png" alt="Modules" />
-          <div>
-            <h3>Modules & Content</h3>
-            <p>
-              Organize course materials into structured modules with lessons, assignments, and resources. Features drag-and-drop reordering, publish/unpublish controls, and sequential navigation.
-            </p>
-          </div>
-        </div>
-
-        <div className="feature">
-          <div>
-            <h3>Assignments System</h3>
-            <p>
-              Create and manage assignments with due dates, points, submission tracking, grading functionality, and late submission handling.
-            </p>
-          </div>
-          <img src="/kanbas-images/assignments.png" alt="Assignments" />
-        </div>
-
-        <div className="feature">
-          <img src="/kanbas-images/grades.png" alt="Grades" />
-          <div>
-            <h3>Grade Management</h3>
-            <p>
-              The grading system automatically calculates scores and displays real-time progress. Instructors can create assessments while students track their performance through an integrated grade book.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section roles">
-        <h2>User <span>Roles</span></h2>
-        <ul>
-          <li>Students who can enroll in courses and submit work</li>
-          <li>Faculty who can create courses and grade assignments</li>
-          <li>Administrators who manage the entire system and user accounts</li>
-        </ul>
-      </section>
-
-      <section className="section links">
-        <div className="button-group">
-          <a
-            href="https://github.com/mahsakhakpour/kanbas-react-web-app-webdevelopment"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cta-button"
-          >
-            Front-End
-          </a>
-          <a
-            href="https://github.com/mahsakhakpour/kanbas-node-server-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cta-button"
-          >
-            Back-End
-          </a>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

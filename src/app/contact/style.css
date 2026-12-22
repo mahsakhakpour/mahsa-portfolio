@@ -113,8 +113,10 @@
   color: var(--text-secondary);
 }
 
+/* "Email:" and "Location:": the heading green of the project pages
+   (#0b825b on the white card is 4.82:1; #10b981 on the dark card is 5.77:1) */
 :where(.contact-page) .contact-info p strong {
-  color: var(--accent);
+  color: var(--heading-green);
 }
 
 /* Contact Links */
@@ -125,17 +127,19 @@
   flex-wrap: wrap;
 }
 
+/* LinkedIn and GitHub buttons: the brand green of the project page buttons,
+   white text at 4.82:1 in both modes */
 :where(.contact-page) .contact-links a {
   display: inline-block;
   padding: 12px 24px;
-  background: var(--bg-secondary);
-  color: var(--heading-green);
+  background: #0b825b;
+  color: #ffffff;
   text-decoration: none;
   border-radius: 50px;
   font-weight: 600;
   font-size: 0.95rem;
   transition: all 0.3s ease;
-  border: 1px solid var(--border-color);
+  border: 1px solid #0b825b;
 }
 
 /* Contact Form */
@@ -158,7 +162,9 @@
   font-size: 1rem;
   font-family: inherit;
   background: var(--bg-primary);
-  color: var(--text-primary);
+  /* The body text colour of the site: black in light mode (19.8:1 on the
+     field), white in dark mode (17.9:1) */
+  color: var(--text-secondary);
   transition: all 0.3s ease;
 }
 
@@ -174,14 +180,18 @@
   cursor: not-allowed;
 }
 
+/* Send Message: the same brand green, white text at 4.82:1 in both modes.
+   font-family: inherit gives it the site font (buttons don't inherit it by
+   default, so it was showing in Arial). */
 :where(.contact-page) .contact-form button {
+  font-family: inherit;
   width: 100%;
   padding: 16px;
-  background: var(--cta-bg);
-  color: var(--cta-text);
+  background: #0b825b;
+  color: #ffffff;
   border: none;
   border-radius: 50px;
-  font-size: 1.1rem;
+  font-size: 1rem; /* 16px, 600: the same as the Vizbana page buttons */
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -207,6 +217,31 @@
   opacity: 0.7;
   cursor: not-allowed;
   transform: none;
+}
+
+/* Placeholder text ("Your Name"): #4b5563 on the light field is 7.3:1,
+   #94a3b8 on the dark field is 6.9:1 (the browser default grey was below 4.5:1) */
+:where(.contact-page) .contact-form input::placeholder,
+:where(.contact-page) .contact-form textarea::placeholder {
+  font-family: inherit;
+  color: #4b5563;
+  opacity: 1;
+}
+
+body.dark :where(.contact-page) .contact-form input::placeholder,
+body.dark :where(.contact-page) .contact-form textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* Dark mode: a light green edge outlines the buttons on the dark page. The
+   Send Message button has no border, so its edge is an inset shadow and the
+   button keeps its size. */
+body.dark :where(.contact-page) .contact-links a {
+  border-color: #34d399;
+}
+
+body.dark :where(.contact-page) .contact-form button {
+  box-shadow: inset 0 0 0 1px #34d399, 0 8px 15px -5px var(--shadow);
 }
 
 /* Form Status */
@@ -303,4 +338,46 @@
   .contact-page {
   min-height: calc(100vh - 200px);
 }
+}
+/* ==================== CONTACT TEXT COLOURS ====================
+   Body text, labels ("Email:", "Location:" and the form field labels), the
+   form status message and the text people type: #1a2433 in light mode,
+   #f1f3f5 in dark mode. Placeholders: #4b5563 in light mode, #cbd5e1 in dark
+   mode. Regular text is weight 400 (never light or thin); the "Email:" and
+   "Location:" labels stay bold. */
+.contact-page .contact-info p,
+.contact-page .contact-info p strong,
+.contact-page .contact-form label,
+.contact-page .contact-form input,
+.contact-page .contact-form textarea,
+.contact-page .form-status {
+  color: #1a2433;
+}
+
+.contact-page .contact-info p,
+.contact-page .contact-form label,
+.contact-page .contact-form input,
+.contact-page .contact-form textarea {
+  font-weight: 400;
+}
+
+.contact-page .contact-form input::placeholder,
+.contact-page .contact-form textarea::placeholder {
+  color: #4b5563;
+  font-weight: 400;
+  opacity: 1;
+}
+
+body.dark .contact-page .contact-info p,
+body.dark .contact-page .contact-info p strong,
+body.dark .contact-page .contact-form label,
+body.dark .contact-page .contact-form input,
+body.dark .contact-page .contact-form textarea,
+body.dark .contact-page .form-status {
+  color: #f1f3f5;
+}
+
+body.dark .contact-page .contact-form input::placeholder,
+body.dark .contact-page .contact-form textarea::placeholder {
+  color: #cbd5e1;
 }

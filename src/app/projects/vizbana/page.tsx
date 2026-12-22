@@ -164,6 +164,14 @@ export default function VizbanaProject() {
               <a href="https://github.com/mahsakhakpour/vizbana" target="_blank" rel="noopener noreferrer" className="project-btn project-btn-dark">
                 Source Code
               </a>
+              <a
+                href="/vizbana/Vizbana_Case_Study.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-btn project-btn-primary"
+              >
+                Case Study
+              </a>
             </div>
           </div>
         </section>

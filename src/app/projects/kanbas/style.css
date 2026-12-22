@@ -1,535 +1,717 @@
-/* Every rule in this file starts with :where(.kanba-container), so it only styles
-   the Kanbas page. A page's CSS stays loaded after you move to another page,
-   so unscoped rules here used to change other pages (MCCP and Home share
-   class names like .hero-section and .cta-button). The global resets
-   (html, body, *, img) live in src/app/style.css.
-   :where() adds no specificity, so each rule wins or loses against the
-   site-wide styles exactly as it did before it was scoped. */
+/* Kanbas page styles. The Vizbana page is the reference design: everything
+   below the next comment is a copy of src/app/projects/vizbana/style.css with
+   .vizbana-page renamed to .kanbas-page, so the two pages look the same. The
+   Kanbas-only parts (the header subtitle, the tech stack lists and the user
+   roles list) are at the end of this file. */
 
-/* Container fix for the Kanbas page only */
-.kanba-container {
-  max-width: 100%;
-  overflow-x: hidden;
-  width: 100%;
+/* Every rule in this file is limited to the Kanbas page with :where(.kanbas-page)
+   (or names .kanbas-page directly). InteriYOUR, NurKin and Vizbana share class names
+   like .project-hero, and a page's CSS stays loaded after you move to
+   another page, so unscoped rules used to change the other two pages.
+   :where() adds no specificity, so each rule wins or loses exactly as it did
+   before it was scoped. */
+
+/* Colours match the InteriYOUR page (src/app/projects/interiyour/style.css).
+   The colour values are kept identical so the rules agree with each other when
+   both stylesheets are loaded after moving between project pages. */
+.project-page:where(.kanbas-page) {
+  --project-bg-primary: #f9fafb;
+  --project-bg-secondary: #ffffff;
+  --project-text-primary: #111827;
+  --project-text-secondary: #000000;
+  --project-accent: #10b981;
+  --project-accent-dark: #059669;
+  --project-accent-light: #34d399;
+  --project-border: #e5e7eb;
+  --project-shadow: rgba(0, 0, 0, 0.1);
+  --project-card-bg: #ffffff;
+  /* Green text and white-on-green that pass WCAG AA on light backgrounds */
+  --project-accent-text: #047857;
 }
 
-/* The font, background and colour come from src/app/style.css; only the
-   line height is Kanbas's own, and only while the Kanbas page is open */
-body:has(.kanba-container) {
-  line-height: 1.6;
+.project-page:where(.kanbas-page).dark,
+body.dark .project-page:where(.kanbas-page) {
+  --project-bg-primary: #0f172a;
+  --project-bg-secondary: #1e293b;
+  --project-text-primary: #f1f5f9;
+  --project-text-secondary: #ffffff;
+  --project-border: #334155;
+  --project-shadow: rgba(0, 0, 0, 0.4);
+  --project-card-bg: #1e293b;
+  --project-accent-text: #34d399;
 }
 
-/* Header */
-:where(.kanba-container) .main-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 32px;
-  background: var(--header-bg);
-  color: var(--header-text);
-  box-shadow: 0 4px 20px var(--shadow);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+.project-page:where(.kanbas-page) {
+  min-height: 100vh;
+  background: var(--project-bg-primary);
+  color: var(--project-text-primary);
+  transition: background 0.3s ease;
 }
 
-:where(.kanba-container) .logo-area {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-:where(.kanba-container) .logo {
-  height: 44px;
-  width: auto;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
-}
-
-:where(.kanba-container) .site-name {
-  font-weight: 700;
-  font-size: 1.4rem;
-  letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #ffffff 0%, #e0f2f2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-:where(.kanba-container) .main-header nav a {
-  margin-left: 24px;
-  text-decoration: none;
-  color: rgba(255,255,255,0.9);
-  font-weight: 500;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  position: relative;
-  padding-bottom: 4px;
-}
-
-:where(.kanba-container) .main-header nav a:hover {
-  color: white;
-}
-
-:where(.kanba-container) .main-header nav a::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: white;
-  transition: width 0.3s ease;
-}
-
-:where(.kanba-container) .main-header nav a:hover::after {
-  width: 100%;
-}
-
-/* Container */
-.kanba-container {
+:where(.kanbas-page) .project-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 24px;
-  color: var(--text-primary);
+  padding: 0 2rem;
 }
 
-/* Hero Section - STYLISH */
-:where(.kanba-container) .hero-section {
-  display: flex;
-  align-items: center;
-  gap: 60px;
-  margin-bottom: 20px !important;
-  /* The green gradient header from the InteriYOUR page. It runs from right
-     to left here so the text side is the dark end (WCAG AA); the screenshot
-     sits on the green end. */
-  background: linear-gradient(270deg, #0f172a 0%, #10b981 100%);
+/* Hero Section: the same green gradient as InteriYOUR */
+:where(.kanbas-page) .project-hero {
+  --hover-shadow: var(--hover-glow);
+  background: linear-gradient(135deg, #0f172a 0%, #10b981 100%);
   color: #ffffff;
-  padding: 40px;
-  border-radius: 32px;
-  box-shadow: 0 20px 40px -10px var(--shadow);
-  border: 1px solid var(--border-color);
+  padding: 4rem 0;
+  text-align: center;
 }
 
-:where(.kanba-container) .hero-img {
-  width: 50%;
-  border-radius: 24px;
-  box-shadow: 0 20px 30px -10px var(--shadow);
-  transition: transform 0.5s ease;
-}
-
-
-:where(.kanba-container) .hero-text {
-  width: 50%;
-}
-
-:where(.kanba-container) .hero-text p {
-  margin-top: 20px;
-  line-height: 1.8;
+:where(.kanbas-page) .project-hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
   color: #ffffff;
-  font-size: 1.1rem;
 }
 
-/* Title */
-:where(.kanba-container) .title {
-  font-size: 3.2rem;
-  margin-bottom: 10px;
-  color: #ffffff;
-  font-weight: 800;
-  letter-spacing: -1px;
-  line-height: 1.2;
-}
-
-:where(.kanba-container) .title span {
-  display: block;
+:where(.kanbas-page) .project-hero p {
   font-size: 1.2rem;
-  color: #ffffff;
-  margin-top: 8px;
-  font-weight: 400;
-  letter-spacing: 0;
+  max-width: 800px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+  color: #ffffff !important;
 }
 
-/* Sections */
-:where(.kanba-container) .section {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-}
-
-:where(.kanba-container) .section h2 {
-  margin-bottom: 30px;
+/* Section Titles */
+:where(.kanbas-page) .project-section-title {
+  font-size: 2rem;
+  text-align: center;
+  margin: 3rem 0 2rem;
   color: var(--heading-green);
-  font-size: 2.4rem;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  position: relative;
-  display: inline-block;
 }
 
-:where(.kanba-container) .section h2::after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 0;
-  width: 60px;
-  height: 4px;
-  background: var(--heading-green);
-  border-radius: 4px;
-}
-
-/* Accent word inside titles */
-:where(.kanba-container) .section h2 span,
-:where(.kanba-container) .roles h2 span {
+:where(.kanbas-page) .project-section-title span {
   /* Titles are one colour now: the span takes the heading's green */
   color: inherit;
 }
 
-/* Tech Grid */
-:where(.kanba-container) .tech-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  align-items: stretch; /* every card in the row gets the same height */
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-/* The hidden "Tech Stack" heading: ".section h2" sets position: relative,
-   which beat .sr-only and made the heading take the first grid cell, pushing
-   Database onto its own row. Keep it out of the grid. */
-:where(.kanba-container) .tech-grid > .sr-only {
-  position: absolute;
-}
-
-:where(.kanba-container) .tech-box {
-  background: var(--offer-card-bg);
-  padding: 16px 12px !important;
-  border-radius: 16px;
-  box-shadow: 0 8px 20px -8px var(--shadow);
-  text-align: center;
-  margin: 0 !important;
-  border: 1px solid var(--border-color);
-  transition: all 0.3s ease;
-  align-self: stretch;
+/* Screenshot Items */
+:where(.kanbas-page) .project-screenshot-item {
   display: flex;
-  flex-direction: column;
-  align-items: center; /* keeps the text centred as before */
-  justify-content: flex-start; /* content starts at the top */
-}
-
-
-:where(.kanba-container) .tech-box h3 {
-  font-size: 1.1rem;
-  margin-bottom: 8px !important;
-  color: var(--heading-green);
-  line-height: 1.3;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  position: relative;
-  display: inline-block;
-}
-
-:where(.kanba-container) .tech-box h3::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 25%;
-  width: 50%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--heading-green), transparent);
-}
-
-:where(.kanba-container) .tech-box ul {
-  list-style-type: none;
-  padding-left: 0;
-  text-align: center;
-  margin: 0 !important;
-}
-
-:where(.kanba-container) .tech-box ul li {
-  font-size: 0.9rem;
-  margin-bottom: 4px !important;
-  line-height: 1.4;
-  color: var(--text-secondary);
-  font-weight: 500;
-  padding: 2px 0;
-}
-
-:where(.kanba-container) .tech-box * {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
-:where(.kanba-container) section:has(.tech-grid) {
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-/* Features Section */
-:where(.kanba-container) .features-section {
-  margin-top: 100px !important;
-}
-
-:where(.kanba-container) .features-section h2 {
-  margin-bottom: 40px;
-}
-
-:where(.kanba-container) .feature {
-  display: flex;
+  gap: 3rem;
+  margin-bottom: 4rem;
   align-items: center;
-  gap: 50px;
-  margin-top: 40px;
-  background: var(--offer-card-bg);
-  padding: 40px;
-  border-radius: 32px;
-  box-shadow: 0 20px 40px -15px var(--shadow);
-  border: 1px solid var(--border-color);
-  transition: all 0.4s ease;
-  position: relative;
-  overflow: hidden;
 }
 
-:where(.kanba-container) .feature::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--heading-green);
-  transform: translateX(-100%);
-  transition: transform 0.6s ease;
+:where(.kanbas-page) .project-screenshot-item.reverse {
+  flex-direction: row-reverse;
 }
 
+:where(.kanbas-page) .project-screenshot-image {
+  flex: 1;
+}
 
+:where(.kanbas-page) .project-screenshot-image img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px var(--project-shadow);
+  border: 1px solid var(--project-border);
+}
 
-:where(.kanba-container) .feature img {
-  width: 50%;
-  height: auto;
+:where(.kanbas-page) .project-screenshot-content {
+  flex: 1;
+}
+
+:where(.kanbas-page) .project-screenshot-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--project-text-primary);
+}
+
+:where(.kanbas-page) .project-screenshot-content p {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: var(--project-text-secondary);
+}
+
+:where(.kanbas-page) .project-tag {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--project-accent-text);
+  padding: 0.25rem 0.75rem;
   border-radius: 20px;
-  box-shadow: 0 15px 30px -8px var(--shadow);
-  transition: transform 0.5s ease;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
-
-:where(.kanba-container) .feature div {
-  width: 50%;
+/* How It Works Cards */
+:where(.kanbas-page) .project-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
 }
 
-:where(.kanba-container) .feature h3 {
-  font-size: 1.8rem;
-  color: var(--text-primary);
-  margin-bottom: 16px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
+:where(.kanbas-page) .project-feature-card {
+  text-align: center;
+  padding: 2rem;
+  background: var(--project-card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--project-border);
+  box-shadow: 0 8px 24px var(--project-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-:where(.kanba-container) .feature p {
-  color: var(--text-secondary);
-  line-height: 1.7;
-  font-size: 1.05rem;
-}
-
-/* Force specific layout */
-:where(.kanba-container) .feature:nth-child(1) {
-  flex-direction: row;
-}
-
-:where(.kanba-container) .feature:nth-child(2) {
-  flex-direction: row-reverse;
-}
-
-:where(.kanba-container) .feature:nth-child(3) {
-  flex-direction: row;
-}
-
-:where(.kanba-container) .feature:nth-child(4) {
-  flex-direction: row-reverse;
-}
-
-/* Roles */
-:where(.kanba-container) .roles {
-  margin-top: 20px !important;
-  background: var(--offer-card-bg);
-  padding: 30px !important;
-  border-radius: 32px;
-  box-shadow: 0 15px 30px -10px var(--shadow);
-  border: 1px solid var(--border-color);
-}
-
-:where(.kanba-container) .roles h2 {
-  margin-bottom: 15px !important;
+:where(.kanbas-page) .project-feature-card h3 {
+  font-size: 2.5rem;
   color: var(--heading-green);
-  font-size: 2.2rem;
-  font-weight: 700;
-  letter-spacing: -0.5px;
+  margin-bottom: 1rem;
+  font-weight: bold;
 }
 
-:where(.kanba-container) .roles ul {
-  padding-left: 0;
-  color: var(--text-secondary);
-  margin: 0 !important;
-  list-style-type: none;
+:where(.kanbas-page) .project-feature-card h4 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--project-text-primary);
 }
 
-:where(.kanba-container) .roles li {
-  margin-bottom: 8px !important;
+:where(.kanbas-page) .project-feature-card p {
+  color: var(--project-text-secondary);
   line-height: 1.5;
-  font-size: 1.1rem;
-  padding-left: 28px;
-  position: relative;
 }
 
-:where(.kanba-container) .roles li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: var(--heading-green);
-  font-size: 1rem;
+/* Tech Stack */
+:where(.kanbas-page) .project-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2rem 0;
+}
+
+:where(.kanbas-page) .project-tech-item {
+  background: var(--project-card-bg);
+  border: 1px solid var(--project-border);
+  color: var(--project-text-secondary);
+  padding: 0.5rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+/* Links Section */
+:where(.kanbas-page) .project-links {
+  text-align: center;
+  margin: 4rem 0;
+  padding: 3rem;
+  background: var(--project-card-bg);
+  border-radius: 16px;
+  border: 1px solid var(--project-border);
+}
+
+:where(.kanbas-page) .project-links h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--project-text-primary);
+}
+
+:where(.kanbas-page) .project-links p {
+  color: var(--project-text-secondary);
+  margin-bottom: 2rem;
+}
+
+:where(.kanbas-page) .project-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 /* Buttons */
-:where(.kanba-container) .cta-button {
-  padding: 14px 32px;
-  border: none;
-  background: var(--cta-bg);
-  color: var(--cta-text);
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: 600;
-  font-size: 1rem;
-  letter-spacing: 0.5px;
-  box-shadow: 0 8px 15px -5px var(--shadow);
-  position: relative;
-  overflow: hidden;
+:where(.kanbas-page) .project-btn {
+  padding: 0.75rem 1.8rem;
+  border-radius: 8px;
   text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
   display: inline-block;
-  text-align: center;
-}
-
-:where(.kanba-container) .cta-button::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.2);
-  transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
-}
-
-/* Links Section - No box, just centered buttons */
-:where(.kanba-container) .links {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 60px !important;
-  margin-bottom: 20px !important;
-  background: transparent;
-  padding: 0;
-  box-shadow: none;
+  cursor: pointer;
   border: none;
 }
 
-:where(.kanba-container) .links .button-group {
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-  align-items: center;
+/* On the green header: white button with green text, as on InteriYOUR */
+:where(.kanbas-page) .project-btn-primary {
+  background: #ffffff;
+  color: #0b825b; /* light-mode title green: this button stays white in both modes */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* On the light "Ready to Explore?" card a white button would disappear,
+   so it is solid green there */
+:where(.kanbas-page) .project-links .project-btn-primary {
+  background: var(--heading-green);
+  color: #ffffff;
+}
+
+:where(.kanbas-page) .project-btn-dark {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.project-page:where(.kanbas-page).dark .project-links .project-btn-dark,
+body.dark .project-page:where(.kanbas-page) .project-links .project-btn-dark {
+  background: #0f172a;
 }
 
 /* Responsive */
-@media (max-width: 900px) {
-  :where(.kanba-container) .feature {
-    flex-direction: column !important;
-    padding: 30px;
+@media (max-width: 768px) {
+  :where(.kanbas-page) .project-container {
+    padding: 0 1.5rem;
   }
-  
-  :where(.kanba-container) .feature img,
-  :where(.kanba-container) .feature div {
+
+  :where(.kanbas-page) .project-hero h1 {
+    font-size: 2rem;
+  }
+
+  :where(.kanbas-page) .project-hero p {
+    font-size: 1rem;
+  }
+
+  :where(.kanbas-page) .project-screenshot-item {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  :where(.kanbas-page) .project-screenshot-item.reverse {
+    flex-direction: column;
+  }
+
+  :where(.kanbas-page) .project-section-title {
+    font-size: 1.5rem;
+  }
+
+  :where(.kanbas-page) .project-features {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.kanbas-page) .project-links {
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+
+  :where(.kanbas-page) .project-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  :where(.kanbas-page) .project-btn {
     width: 100%;
-  }
-  
-  :where(.kanba-container) .feature h3 {
-    font-size: 1.6rem;
+    max-width: 250px;
+    text-align: center;
   }
 }
 
+/* ==================== BOXED LAYOUT (same as the InteriYOUR page) ====================
+   Every rule names .kanbas-page, so it only styles the Kanbas page. The hero
+   is not touched: only the content container after it (.kanbas-page > .project-container) and what
+   is inside it. */
+
+.kanbas-page {
+  /* Space between the window edge and the cards */
+  --pg-gutter: clamp(48px, 5vw, 80px);
+  /* Space inside each card: top/bottom and left/right */
+  --pg-pad-y: 64px;
+  --pg-pad-x: 80px;
+}
+
+/* Page background, a clear step away from the cards in both modes */
+body:not(.dark):has(.kanbas-page),
+body:not(.dark) .project-page.kanbas-page:not(.dark) {
+  background: #e3e7ec;
+}
+
+body.dark:has(.kanbas-page),
+body.dark .project-page.kanbas-page,
+.project-page.kanbas-page.dark {
+  background: #0b1220;
+}
+
+/* Cards at most 1100px wide and centred, with at least 48px of empty space
+   on each side on desktop. content-box puts the gutter outside the 1100px. */
+.kanbas-page > .project-container {
+  box-sizing: content-box;
+  width: auto;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--pg-gutter) 3rem;
+}
+
+/* Section cards: white (dark slate in dark mode), rounded corners, 64px
+   top/bottom and 80px left/right inside. The section titles sit inside this
+   padding, so they line up with the content. */
+.kanbas-page > .project-container > section {
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
+  border-radius: 1.5rem;
+  padding: var(--pg-pad-y) var(--pg-pad-x);
+  margin-top: 2rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+body.dark .kanbas-page > .project-container > section,
+.kanbas-page.dark > .project-container > section {
+  background: #1a2433;
+  border-color: #2c3a4f;
+}
+
+/* Section titles start at the card's padding, as on InteriYOUR */
+.kanbas-page > .project-container > section .project-section-title {
+  text-align: left;
+  margin-top: 0;
+}
+
+/* The card gives the space now, so trim the extra space at the bottom */
+.kanbas-page > .project-container > section .project-screenshot-item:last-of-type {
+  margin-bottom: 0;
+}
+
+.kanbas-page > .project-container > section .project-features,
+.kanbas-page > .project-container > section .project-tech-stack {
+  margin-bottom: 0;
+}
+
+/* "Ready to Explore?" already had its own box: show only the outer card */
+.kanbas-page > .project-container > section .project-links {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Image frames, as on InteriYOUR: 16px around the image, 1px border, 16px
+   corners and a soft shadow */
+.kanbas-page > .project-container .project-screenshot-image img {
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+}
+
+/* Inner cards (image frames, How It Works step cards, Built With tags) are
+   the opposite of the page: dark on the light page, light on the dark page.
+   Text colours flip with them, so it stays easy to read. */
+
+/* Light mode: dark inner cards, light text, lighter green */
+.kanbas-page > .project-container .project-screenshot-image img,
+.kanbas-page > .project-container .project-feature-card,
+.kanbas-page > .project-container .project-tech-item {
+  background: #1a2433;
+  border: 1px solid #2c3a4f;
+  color: #f1f3f5;
+}
+
+.kanbas-page > .project-container .project-feature-card h4,
+.kanbas-page > .project-container .project-feature-card p {
+  color: #f1f3f5;
+}
+
+.kanbas-page > .project-container .project-feature-card h3 {
+  color: #34d399;
+}
+
+/* Dark mode: light inner cards, dark text, darker green */
+body.dark .kanbas-page > .project-container .project-screenshot-image img,
+body.dark .kanbas-page > .project-container .project-feature-card,
+body.dark .kanbas-page > .project-container .project-tech-item,
+.kanbas-page.dark > .project-container .project-screenshot-image img,
+.kanbas-page.dark > .project-container .project-feature-card,
+.kanbas-page.dark > .project-container .project-tech-item {
+  background: #f3f5f8;
+  border-color: #d0d5dd;
+  color: #1a2433;
+}
+
+body.dark .kanbas-page > .project-container .project-feature-card h4,
+body.dark .kanbas-page > .project-container .project-feature-card p,
+.kanbas-page.dark > .project-container .project-feature-card h4,
+.kanbas-page.dark > .project-container .project-feature-card p {
+  color: #1a2433;
+}
+
+body.dark .kanbas-page > .project-container .project-feature-card h3,
+.kanbas-page.dark > .project-container .project-feature-card h3 {
+  color: #047857;
+}
+
+/* Phones and small tablets: 16px to the window edge, 24px inside cards */
 @media (max-width: 768px) {
-  :where(.kanba-container) .hero-section {
-    flex-direction: column;
-    padding: 30px;
-    gap: 30px;
+  .kanbas-page {
+    --pg-gutter: 16px;
+    --pg-pad-y: 24px;
+    --pg-pad-x: 24px;
   }
 
-  :where(.kanba-container) .hero-img,
-  :where(.kanba-container) .hero-text {
-    width: 100%;
+  .kanbas-page > .project-container > section {
+    margin-top: 1.5rem;
   }
-  
-  :where(.kanba-container) .title {
-    font-size: 2.5rem;
-  }
-  
-  :where(.kanba-container) .title span {
-    font-size: 1rem;
+}
+
+/* ==================== HEADER (like the InteriYOUR page) ====================
+   A rounded box with the same dark-teal-to-green gradient, white text and
+   white pill buttons, instead of a full-width band. The sizes match the
+   InteriYOUR header; the text layout is in "HEADER TEXT AND BUTTONS" below.
+   The buttons are green #0b825b on white (4.82:1). */
+.kanbas-page .project-hero {
+  position: relative;
+  overflow: hidden;
+  width: min(calc(1200px - 3rem), calc(100% - 3rem));
+  margin: 1.5rem auto 0;
+  border-radius: 1.5rem;
+  padding: 3rem 0;
+  text-align: left;
+  box-shadow: 0 20px 40px -10px var(--project-shadow);
+}
+
+/* The faint pattern over the InteriYOUR header */
+.kanbas-page .project-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.kanbas-page .project-hero > .project-container {
+  padding: 0 2.5rem;
+}
+
+.kanbas-page .project-hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.kanbas-page .project-hero p {
+  margin: 0 0 2rem;
+  opacity: 0.9;
+}
+
+/* The button row is centred by an inline style in page.tsx; start it on the
+   left, like the rest of the header text */
+.kanbas-page .project-hero > .project-container > div {
+  justify-content: flex-start !important;
+}
+
+/* All header buttons: the InteriYOUR header's white pill */
+.kanbas-page .project-hero .project-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.75rem;
+  border: none;
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: #ffffff;
+  color: #0b825b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 768px) {
+  .kanbas-page .project-hero {
+    padding: 2.5rem 0;
   }
 
-  :where(.kanba-container) .tech-grid {
+  .kanbas-page .project-hero > .project-container {
+    padding: 0 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .kanbas-page .project-hero {
+    width: calc(100% - 2rem);
+    margin-top: 1rem;
+    padding: 2rem 0;
+  }
+
+  .kanbas-page .project-hero > .project-container {
+    padding: 0 1.25rem;
+  }
+
+  .kanbas-page .project-hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .kanbas-page .project-hero .project-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* ==================== HEADER TEXT AND BUTTONS ==================== */
+
+/* Text laid out like the MCCP header (src/app/projects/mccp/style.css):
+   the same box width and position, 24px 28px padding inside (18px 20px on
+   phones), left-aligned text that runs the full width of the box, a 40px
+   title (28px on phones) with 16px below it, 16px description text (14px on
+   phones) with 20px below it. No max-width on the text.
+   Because the text now reaches the right side of the box, the gradient ends
+   at the darker green #047857 at every width: white text stays at 4.5:1 or
+   more everywhere (on #10b981 it would be 2.5:1). */
+
+.kanbas-page .project-hero {
+  width: min(1152px, calc(100% - 48px));
+  margin: 24px auto 0;
+  padding: 0;
+  border: 1px solid transparent;
+  background-origin: border-box; /* no gradient seam under the border */
+  background: linear-gradient(135deg, #0f172a 0%, #047857 100%);
+}
+
+.kanbas-page .project-hero > .project-container {
+  max-width: none;
+  margin: 0;
+  padding: 24px 28px;
+}
+
+.kanbas-page .project-hero h1 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 16px;
+  text-align: left;
+}
+
+.kanbas-page .project-hero p {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: none;
+  margin: 0 0 20px;
+  text-align: left;
+}
+
+/* Buttons in "Ready to Explore?". "body" and "a" lift this above the shared
+   ".project-page.dark .project-links .project-btn-dark" rules: brand green
+   with white text, 4.82:1 in both modes. In dark mode a light green edge
+   outlines them on the dark card. */
+body .kanbas-page.project-page .project-links a.project-btn {
+  background: #0b825b;
+  color: #ffffff;
+  border: 1px solid #0b825b;
+}
+
+body.dark .kanbas-page.project-page .project-links a.project-btn,
+body .kanbas-page.project-page.dark .project-links a.project-btn {
+  border-color: #34d399;
+}
+
+@media (max-width: 768px) {
+  .kanbas-page .project-hero {
+    width: calc(100% - 24px);
+    margin-top: 12px;
+  }
+
+  .kanbas-page .project-hero > .project-container {
+    padding: 18px 20px;
+  }
+
+  .kanbas-page .project-hero h1 {
+    font-size: 28px;
+  }
+
+  .kanbas-page .project-hero p {
+    font-size: 14px;
+  }
+}
+
+/* ==================== HOW IT WORKS: ONE ROW ====================
+   The three step cards sit side by side on desktop: three equal columns
+   (the grid used auto-fit with a 280px minimum, so they wrapped once the
+   card got narrower than about 900px inside). Grid rows stretch, so the
+   cards are the same height, and their content starts at the top. Slightly
+   less padding inside (24px instead of 32px) gives the text more room. On
+   phones they stack in one column. */
+.kanbas-page > .project-container > section .project-features {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.kanbas-page > .project-container .project-feature-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 24px;
+}
+
+@media (max-width: 768px) {
+  .kanbas-page > .project-container > section .project-features {
     grid-template-columns: 1fr;
-    gap: 10px;
   }
-  
-  :where(.kanba-container) .tech-box {
-    padding: 14px !important;
-  }
-  
-  :where(.kanba-container) .features-section {
-    margin-top: 70px !important;
-  }
-  
-  :where(.kanba-container) .feature {
-    gap: 30px;
-  }
+}
 
-  :where(.kanba-container) .links {
-    margin-top: 40px !important;
-    margin-bottom: 20px !important;
-  }
-  
-  :where(.kanba-container) .links .button-group {
-    width: 100%;
-    flex-direction: column;
-    gap: 15px;
-  }
-  
-  :where(.kanba-container) .links .cta-button {
-    width: 100%;
-    text-align: center;
-  }
+/* ==================== KANBAS ONLY ==================== */
 
-  :where(.kanba-container) .main-header {
-    flex-direction: column;
-    gap: 15px;
-    padding: 20px;
-    text-align: center;
-  }
+/* Header subtitle ("Comprehensive LMS Web Application"), under the title */
+.kanbas-page .project-hero h1 span {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
 
-  :where(.kanba-container) .main-header nav a {
-    margin: 0 12px;
-  }
-  
-  :where(.kanba-container) .roles {
-    padding: 25px !important;
-  }
-  
-  :where(.kanba-container) .roles h2 {
-    font-size: 1.8rem;
-  }
-  
-  :where(.kanba-container) .roles li {
-    font-size: 1rem;
+/* Keyboard focus on the header buttons: a white ring outside the button */
+.kanbas-page .project-hero .project-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Tech Stack: three inner cards like the How It Works step cards, with the
+   group name in the step-number green and its list in the card text colour */
+.kanbas-page > .project-container .kanbas-tech-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.kanbas-page > .project-container .kanbas-tech-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kanbas-page > .project-container .kanbas-tech-card li {
+  line-height: 1.5;
+  margin-bottom: 0.25rem;
+  color: inherit;
+}
+
+/* User Roles: the walkthrough text style, with a green check before each
+   role (#047857 on white is 5.48:1; #34d399 on the dark card is 8.2:1) */
+.kanbas-page .kanbas-roles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kanbas-page .kanbas-roles li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+  color: var(--project-text-secondary);
+}
+
+.kanbas-page .kanbas-roles li:last-child {
+  margin-bottom: 0;
+}
+
+.kanbas-page .kanbas-roles li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--project-accent-text);
+}
+
+@media (max-width: 768px) {
+  .kanbas-page .project-hero h1 span {
+    font-size: 18px;
   }
 }
