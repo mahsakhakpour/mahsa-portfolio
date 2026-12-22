@@ -1,7 +1,14 @@
+/* Every rule in this file is limited to the Vizbana page with :where(.vizbana-page)
+   (or names .vizbana-page directly). InteriYOUR, NurKin and Vizbana share class names
+   like .project-hero, and a page's CSS stays loaded after you move to
+   another page, so unscoped rules used to change the other two pages.
+   :where() adds no specificity, so each rule wins or loses exactly as it did
+   before it was scoped. */
+
 /* Colours match the InteriYOUR page (src/app/projects/interiyour/style.css).
    The colour values are kept identical so the rules agree with each other when
    both stylesheets are loaded after moving between project pages. */
-.project-page {
+.project-page:where(.vizbana-page) {
   --project-bg-primary: #f9fafb;
   --project-bg-secondary: #ffffff;
   --project-text-primary: #111827;
@@ -16,8 +23,8 @@
   --project-accent-text: #047857;
 }
 
-.project-page.dark,
-body.dark .project-page {
+.project-page:where(.vizbana-page).dark,
+body.dark .project-page:where(.vizbana-page) {
   --project-bg-primary: #0f172a;
   --project-bg-secondary: #1e293b;
   --project-text-primary: #f1f5f9;
@@ -28,21 +35,21 @@ body.dark .project-page {
   --project-accent-text: #34d399;
 }
 
-.project-page {
+.project-page:where(.vizbana-page) {
   min-height: 100vh;
   background: var(--project-bg-primary);
   color: var(--project-text-primary);
   transition: background 0.3s ease;
 }
 
-.project-container {
+:where(.vizbana-page) .project-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 2rem;
 }
 
 /* Hero Section: the same green gradient as InteriYOUR */
-.project-hero {
+:where(.vizbana-page) .project-hero {
   --hover-shadow: var(--hover-glow);
   background: linear-gradient(135deg, #0f172a 0%, #10b981 100%);
   color: #ffffff;
@@ -50,14 +57,14 @@ body.dark .project-page {
   text-align: center;
 }
 
-.project-hero h1 {
+:where(.vizbana-page) .project-hero h1 {
   font-size: 3rem;
   margin-bottom: 1rem;
   font-weight: bold;
   color: #ffffff;
 }
 
-.project-hero p {
+:where(.vizbana-page) .project-hero p {
   font-size: 1.2rem;
   max-width: 800px;
   margin: 0 auto 2rem;
@@ -66,58 +73,58 @@ body.dark .project-page {
 }
 
 /* Section Titles */
-.project-section-title {
+:where(.vizbana-page) .project-section-title {
   font-size: 2rem;
   text-align: center;
   margin: 3rem 0 2rem;
   color: var(--heading-green);
 }
 
-.project-section-title span {
+:where(.vizbana-page) .project-section-title span {
   /* Titles are one colour now: the span takes the heading's green */
   color: inherit;
 }
 
 /* Screenshot Items */
-.project-screenshot-item {
+:where(.vizbana-page) .project-screenshot-item {
   display: flex;
   gap: 3rem;
   margin-bottom: 4rem;
   align-items: center;
 }
 
-.project-screenshot-item.reverse {
+:where(.vizbana-page) .project-screenshot-item.reverse {
   flex-direction: row-reverse;
 }
 
-.project-screenshot-image {
+:where(.vizbana-page) .project-screenshot-image {
   flex: 1;
 }
 
-.project-screenshot-image img {
+:where(.vizbana-page) .project-screenshot-image img {
   width: 100%;
   border-radius: 12px;
   box-shadow: 0 8px 24px var(--project-shadow);
   border: 1px solid var(--project-border);
 }
 
-.project-screenshot-content {
+:where(.vizbana-page) .project-screenshot-content {
   flex: 1;
 }
 
-.project-screenshot-content h3 {
+:where(.vizbana-page) .project-screenshot-content h3 {
   font-size: 1.5rem;
   margin-bottom: 1rem;
   color: var(--project-text-primary);
 }
 
-.project-screenshot-content p {
+:where(.vizbana-page) .project-screenshot-content p {
   line-height: 1.6;
   margin-bottom: 1rem;
   color: var(--project-text-secondary);
 }
 
-.project-tag {
+:where(.vizbana-page) .project-tag {
   display: inline-block;
   background: rgba(16, 185, 129, 0.12);
   color: var(--project-accent-text);
@@ -128,14 +135,14 @@ body.dark .project-page {
 }
 
 /* How It Works Cards */
-.project-features {
+:where(.vizbana-page) .project-features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
   margin: 2rem 0;
 }
 
-.project-feature-card {
+:where(.vizbana-page) .project-feature-card {
   text-align: center;
   padding: 2rem;
   background: var(--project-card-bg);
@@ -145,26 +152,26 @@ body.dark .project-page {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.project-feature-card h3 {
+:where(.vizbana-page) .project-feature-card h3 {
   font-size: 2.5rem;
   color: var(--heading-green);
   margin-bottom: 1rem;
   font-weight: bold;
 }
 
-.project-feature-card h4 {
+:where(.vizbana-page) .project-feature-card h4 {
   font-size: 1.2rem;
   margin-bottom: 1rem;
   color: var(--project-text-primary);
 }
 
-.project-feature-card p {
+:where(.vizbana-page) .project-feature-card p {
   color: var(--project-text-secondary);
   line-height: 1.5;
 }
 
 /* Tech Stack */
-.project-tech-stack {
+:where(.vizbana-page) .project-tech-stack {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -172,7 +179,7 @@ body.dark .project-page {
   margin: 2rem 0;
 }
 
-.project-tech-item {
+:where(.vizbana-page) .project-tech-item {
   background: var(--project-card-bg);
   border: 1px solid var(--project-border);
   color: var(--project-text-secondary);
@@ -184,7 +191,7 @@ body.dark .project-page {
 }
 
 /* Links Section */
-.project-links {
+:where(.vizbana-page) .project-links {
   text-align: center;
   margin: 4rem 0;
   padding: 3rem;
@@ -193,18 +200,18 @@ body.dark .project-page {
   border: 1px solid var(--project-border);
 }
 
-.project-links h2 {
+:where(.vizbana-page) .project-links h2 {
   font-size: 1.8rem;
   margin-bottom: 1rem;
   color: var(--project-text-primary);
 }
 
-.project-links p {
+:where(.vizbana-page) .project-links p {
   color: var(--project-text-secondary);
   margin-bottom: 2rem;
 }
 
-.project-buttons {
+:where(.vizbana-page) .project-buttons {
   display: flex;
   gap: 1rem;
   justify-content: center;
@@ -212,7 +219,7 @@ body.dark .project-page {
 }
 
 /* Buttons */
-.project-btn {
+:where(.vizbana-page) .project-btn {
   padding: 0.75rem 1.8rem;
   border-radius: 8px;
   text-decoration: none;
@@ -224,7 +231,7 @@ body.dark .project-page {
 }
 
 /* On the green header: white button with green text, as on InteriYOUR */
-.project-btn-primary {
+:where(.vizbana-page) .project-btn-primary {
   background: #ffffff;
   color: #0b825b; /* light-mode title green: this button stays white in both modes */
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -232,63 +239,63 @@ body.dark .project-page {
 
 /* On the light "Ready to Explore?" card a white button would disappear,
    so it is solid green there */
-.project-links .project-btn-primary {
+:where(.vizbana-page) .project-links .project-btn-primary {
   background: var(--heading-green);
   color: #ffffff;
 }
 
-.project-btn-dark {
+:where(.vizbana-page) .project-btn-dark {
   background: #1e293b;
   color: #ffffff;
 }
 
-.project-page.dark .project-links .project-btn-dark,
-body.dark .project-page .project-links .project-btn-dark {
+.project-page:where(.vizbana-page).dark .project-links .project-btn-dark,
+body.dark .project-page:where(.vizbana-page) .project-links .project-btn-dark {
   background: #0f172a;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .project-container {
+  :where(.vizbana-page) .project-container {
     padding: 0 1.5rem;
   }
 
-  .project-hero h1 {
+  :where(.vizbana-page) .project-hero h1 {
     font-size: 2rem;
   }
 
-  .project-hero p {
+  :where(.vizbana-page) .project-hero p {
     font-size: 1rem;
   }
 
-  .project-screenshot-item {
+  :where(.vizbana-page) .project-screenshot-item {
     flex-direction: column;
     gap: 1.5rem;
   }
 
-  .project-screenshot-item.reverse {
+  :where(.vizbana-page) .project-screenshot-item.reverse {
     flex-direction: column;
   }
 
-  .project-section-title {
+  :where(.vizbana-page) .project-section-title {
     font-size: 1.5rem;
   }
 
-  .project-features {
+  :where(.vizbana-page) .project-features {
     grid-template-columns: 1fr;
   }
 
-  .project-links {
+  :where(.vizbana-page) .project-links {
     padding: 2rem;
     margin: 2rem 0;
   }
 
-  .project-buttons {
+  :where(.vizbana-page) .project-buttons {
     flex-direction: column;
     align-items: center;
   }
 
-  .project-btn {
+  :where(.vizbana-page) .project-btn {
     width: 100%;
     max-width: 250px;
     text-align: center;

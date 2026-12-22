@@ -1,5 +1,12 @@
+/* Every rule in this file is limited to the InteriYOUR page with :where(.interiyour-page)
+   (or names .interiyour-page directly). InteriYOUR, NurKin and Vizbana share class names
+   like .project-hero, and a page's CSS stays loaded after you move to
+   another page, so unscoped rules used to change the other two pages.
+   :where() adds no specificity, so each rule wins or loses exactly as it did
+   before it was scoped. */
+
 /* ==================== PROJECT PAGE THEME ==================== */
-.project-page {
+.project-page:where(.interiyour-page) {
   --project-bg-primary: #f9fafb;
   --project-bg-secondary: #ffffff;
   --project-text-primary: #111827;
@@ -12,8 +19,8 @@
   --project-card-bg: #ffffff;
 }
 
-.project-page.dark,
-body.dark .project-page {
+.project-page:where(.interiyour-page).dark,
+body.dark .project-page:where(.interiyour-page) {
   --project-bg-primary: #0f172a;
   --project-bg-secondary: #1e293b;
   --project-text-primary: #f1f5f9;
@@ -23,7 +30,7 @@ body.dark .project-page {
   --project-card-bg: #1e293b;
 }
 
-.project-page {
+.project-page:where(.interiyour-page) {
   background: var(--project-bg-primary);
   color: var(--project-text-primary);
   min-height: 100vh;
@@ -31,7 +38,7 @@ body.dark .project-page {
 }
 
 /* Container */
-.project-container {
+:where(.interiyour-page) .project-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.5rem;
@@ -40,7 +47,7 @@ body.dark .project-page {
 }
 
 /* Hero Section */
-.project-hero {
+:where(.interiyour-page) .project-hero {
   --hover-shadow: var(--hover-glow);
   background: linear-gradient(135deg, #0f172a 0%, #10b981 100%);
   color: white;
@@ -49,7 +56,7 @@ body.dark .project-page {
   overflow: hidden;
 }
 
-.project-hero::before {
+:where(.interiyour-page) .project-hero::before {
   content: '';
   position: absolute;
   top: 0;
@@ -61,14 +68,14 @@ body.dark .project-page {
   pointer-events: none;
 }
 
-.project-hero h1 {
+:where(.interiyour-page) .project-hero h1 {
   font-size: 3rem;
   font-weight: 800;
   margin-bottom: 1rem;
   letter-spacing: -0.02em;
 }
 
-.project-hero p {
+:where(.interiyour-page) .project-hero p {
   font-size: 1.2rem;
   opacity: 0.9;
   margin-bottom: 2rem;
@@ -78,7 +85,7 @@ body.dark .project-page {
 }
 
 /* Buttons */
-.project-btn {
+:where(.interiyour-page) .project-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -92,25 +99,25 @@ body.dark .project-page {
   font-size: 0.95rem;
 }
 
-.project-btn-primary {
+:where(.interiyour-page) .project-btn-primary {
   background: white;
   color: #0b825b; /* light-mode title green: this button stays white in both modes */
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.project-btn-secondary {
+:where(.interiyour-page) .project-btn-secondary {
   background: rgba(255, 255, 255, 0.2);
   color: white;
   backdrop-filter: blur(8px);
 }
 
-.project-btn-dark {
+:where(.interiyour-page) .project-btn-dark {
   background: #1e293b;
   color: white;
 }
 
 /* Section Titles - LEFT ALIGNED */
-.project-section-title {
+:where(.interiyour-page) .project-section-title {
   font-size: 2rem;
   font-weight: 700;
   text-align: left;
@@ -119,19 +126,19 @@ body.dark .project-page {
   color: var(--heading-green);
 }
 
-.project-section-title span {
+:where(.interiyour-page) .project-section-title span {
   /* Titles are one colour now: the span takes the heading's green */
   color: inherit;
 }
 
 /* Overview Section - LEFT ALIGNED */
-.project-overview {
+:where(.interiyour-page) .project-overview {
   max-width: 100%;
   margin: 0;
   padding: 1rem 0 2rem;
 }
 
-.project-overview p {
+:where(.interiyour-page) .project-overview p {
   font-size: 1.05rem;
   line-height: 1.8;
   color: var(--project-text-secondary);
@@ -139,14 +146,14 @@ body.dark .project-page {
 }
 
 /* Feature Cards - LEFT ALIGNED */
-.project-features {
+:where(.interiyour-page) .project-features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
   padding: 1rem 0 2rem;
 }
 
-.project-feature-card {
+:where(.interiyour-page) .project-feature-card {
   background: var(--project-card-bg);
   border-radius: 1.5rem;
   padding: 2rem 1.5rem;
@@ -157,21 +164,21 @@ body.dark .project-page {
 }
 
 
-.project-feature-card h3 {
+:where(.interiyour-page) .project-feature-card h3 {
   font-size: 2.5rem;
   font-weight: 800;
   margin-bottom: 0.5rem;
   color: var(--heading-green);
 }
 
-.project-feature-card h4 {
+:where(.interiyour-page) .project-feature-card h4 {
   font-size: 1.2rem;
   font-weight: 600;
   margin-bottom: 1rem;
   color: var(--project-text-primary);
 }
 
-.project-feature-card p {
+:where(.interiyour-page) .project-feature-card p {
   color: var(--project-text-secondary);
   line-height: 1.6;
   font-size: 0.95rem;
@@ -179,7 +186,7 @@ body.dark .project-page {
 }
 
 /* IFRAME - Black padding fix */
-.project-iframe-wrapper {
+:where(.interiyour-page) .project-iframe-wrapper {
   background: var(--project-bg-primary);
   padding: 1.5rem;
   border-radius: 1.5rem;
@@ -187,11 +194,11 @@ body.dark .project-page {
   max-width: 100%;
 }
 
-body.dark .project-iframe-wrapper {
+body.dark :where(.interiyour-page) .project-iframe-wrapper {
   background: var(--project-bg-primary);
 }
 
-.project-iframe-container {
+:where(.interiyour-page) .project-iframe-container {
   max-width: 1200px;
   margin: 0 auto;
   border-radius: 1rem;
@@ -201,7 +208,7 @@ body.dark .project-iframe-wrapper {
   line-height: 0;
 }
 
-.project-iframe {
+:where(.interiyour-page) .project-iframe {
   width: 100%;
   height: 650px;
   border: none;
@@ -211,17 +218,17 @@ body.dark .project-iframe-wrapper {
   padding: 0;
 }
 
-body.dark .project-iframe-container,
-body.dark .project-iframe {
+body.dark :where(.interiyour-page) .project-iframe-container,
+body.dark :where(.interiyour-page) .project-iframe {
   background: var(--project-bg-secondary) !important;
 }
 
-body.dark .project-iframe-wrapper {
+body.dark :where(.interiyour-page) .project-iframe-wrapper {
   background: var(--project-bg-primary) !important;
 }
 
 /* PDF Section - LEFT ALIGNED */
-.project-pdf-section {
+:where(.interiyour-page) .project-pdf-section {
   background: var(--project-card-bg);
   border-radius: 1.5rem;
   padding: 3rem 2rem;
@@ -230,7 +237,7 @@ body.dark .project-iframe-wrapper {
   margin-top: 1rem;
 }
 
-.project-pdf-section p {
+:where(.interiyour-page) .project-pdf-section p {
   font-size: 1.05rem;
   color: var(--project-text-secondary);
   max-width: 700px;
@@ -239,40 +246,40 @@ body.dark .project-iframe-wrapper {
   text-align: left;
 }
 
-.project-pdf-section .project-btn {
+:where(.interiyour-page) .project-pdf-section .project-btn {
   display: inline-flex;
 }
 
 /* Case Study Highlights: image and text rows, same layout as the
    project-screenshot-item rows on the other project pages */
-.project-screenshot-item {
+:where(.interiyour-page) .project-screenshot-item {
   display: flex;
   gap: 3rem;
   margin-bottom: 4rem;
   align-items: center;
 }
 
-.project-screenshot-item.reverse {
+:where(.interiyour-page) .project-screenshot-item.reverse {
   flex-direction: row-reverse;
 }
 
-.project-screenshot-image {
+:where(.interiyour-page) .project-screenshot-image {
   flex: 1;
   display: flex;
   justify-content: center;
 }
 
-.project-screenshot-content {
+:where(.interiyour-page) .project-screenshot-content {
   flex: 1;
 }
 
-.project-screenshot-content h3 {
+:where(.interiyour-page) .project-screenshot-content h3 {
   font-size: 1.5rem;
   margin-bottom: 1rem;
   color: var(--project-text-primary);
 }
 
-.project-screenshot-content p {
+:where(.interiyour-page) .project-screenshot-content p {
   line-height: 1.6;
   margin-bottom: 1rem;
   color: var(--project-text-secondary);
@@ -280,7 +287,7 @@ body.dark .project-iframe-wrapper {
 
 /* A button so the thumbnails work with the keyboard too. Hover uses the
    site's shared clickable shadow (src/app/style.css), with no movement. */
-.case-study-thumb {
+:where(.interiyour-page) .case-study-thumb {
   display: block;
   width: 100%;
   padding: 0;
@@ -292,20 +299,20 @@ body.dark .project-iframe-wrapper {
   transition: box-shadow 0.3s ease;
 }
 
-.case-study-thumb img {
+:where(.interiyour-page) .case-study-thumb img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.case-study-thumb:focus-visible,
-.case-study-lightbox-close:focus-visible {
+:where(.interiyour-page) .case-study-thumb:focus-visible,
+:where(.interiyour-page) .case-study-lightbox-close:focus-visible {
   outline: 3px solid var(--heading-green);
   outline-offset: 3px;
 }
 
 /* Larger view: a native modal dialog */
-.case-study-lightbox {
+:where(.interiyour-page) .case-study-lightbox {
   /* The backdrop is dark in both themes, so use the light glow on hover */
   --hover-shadow: var(--hover-glow);
   width: 100vw;
@@ -321,11 +328,11 @@ body.dark .project-iframe-wrapper {
   justify-content: center;
 }
 
-.case-study-lightbox[open] {
+:where(.interiyour-page) .case-study-lightbox[open] {
   display: flex;
 }
 
-.case-study-lightbox::backdrop {
+:where(.interiyour-page) .case-study-lightbox::backdrop {
   background: rgba(15, 23, 42, 0.85);
 }
 
@@ -334,12 +341,12 @@ html:has(.case-study-lightbox[open]) {
   overflow: hidden;
 }
 
-.case-study-lightbox-content {
+:where(.interiyour-page) .case-study-lightbox-content {
   position: relative;
   line-height: 0;
 }
 
-.case-study-lightbox-content img {
+:where(.interiyour-page) .case-study-lightbox-content img {
   display: block;
   width: auto;
   height: auto;
@@ -349,7 +356,7 @@ html:has(.case-study-lightbox[open]) {
   box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
 }
 
-.case-study-lightbox-close {
+:where(.interiyour-page) .case-study-lightbox-close {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
@@ -365,12 +372,12 @@ html:has(.case-study-lightbox[open]) {
   transition: box-shadow 0.3s ease;
 }
 
-body.dark .case-study-lightbox-close {
+body.dark :where(.interiyour-page) .case-study-lightbox-close {
   background: #0f172a;
 }
 
 /* Tech Stack - CENTERED (keeps it clean) */
-.project-tech-stack {
+:where(.interiyour-page) .project-tech-stack {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -378,7 +385,7 @@ body.dark .case-study-lightbox-close {
   padding: 1.5rem 0 2rem;
 }
 
-.project-tech-item {
+:where(.interiyour-page) .project-tech-item {
   padding: 0.5rem 1.2rem;
   background: var(--project-card-bg);
   border: 1px solid var(--project-border);
@@ -392,99 +399,99 @@ body.dark .case-study-lightbox-close {
 
 /* Responsive */
 @media (max-width: 768px) {
-  .project-hero {
+  :where(.interiyour-page) .project-hero {
     padding: 3rem 0;
   }
   
-  .project-hero h1 {
+  :where(.interiyour-page) .project-hero h1 {
     font-size: 2rem;
   }
   
-  .project-hero p {
+  :where(.interiyour-page) .project-hero p {
     font-size: 1rem;
   }
   
-  .project-section-title {
+  :where(.interiyour-page) .project-section-title {
     font-size: 1.5rem;
     margin-top: 1.5rem;
     margin-bottom: 1.5rem;
   }
   
-  .project-features {
+  :where(.interiyour-page) .project-features {
     gap: 1.5rem;
     padding: 0.5rem 0 1.5rem;
   }
   
-  .project-feature-card {
+  :where(.interiyour-page) .project-feature-card {
     padding: 1.5rem 1rem;
   }
   
-  .project-feature-card h3 {
+  :where(.interiyour-page) .project-feature-card h3 {
     font-size: 2rem;
   }
   
-  .project-iframe {
+  :where(.interiyour-page) .project-iframe {
     height: 500px;
   }
   
-  .project-pdf-section {
+  :where(.interiyour-page) .project-pdf-section {
     padding: 2rem 1.5rem;
   }
   
-  .project-overview {
+  :where(.interiyour-page) .project-overview {
     padding: 0.5rem 0 1rem;
   }
 
-  .project-screenshot-item,
-  .project-screenshot-item.reverse {
+  :where(.interiyour-page) .project-screenshot-item,
+  :where(.interiyour-page) .project-screenshot-item.reverse {
     flex-direction: column;
     gap: 1.5rem;
     margin-bottom: 3rem;
   }
 
-  .project-screenshot-content h3 {
+  :where(.interiyour-page) .project-screenshot-content h3 {
     font-size: 1.25rem;
   }
 }
 
 @media (max-width: 480px) {
-  .project-container {
+  :where(.interiyour-page) .project-container {
     padding: 0 1rem;
   }
   
-  .project-hero {
+  :where(.interiyour-page) .project-hero {
     padding: 2rem 0;
   }
   
-  .project-hero h1 {
+  :where(.interiyour-page) .project-hero h1 {
     font-size: 1.75rem;
   }
   
-  .project-iframe {
+  :where(.interiyour-page) .project-iframe {
     height: 400px;
   }
   
-  .project-btn {
+  :where(.interiyour-page) .project-btn {
     padding: 0.6rem 1.2rem;
     font-size: 0.85rem;
   }
   
-  .project-tech-item {
+  :where(.interiyour-page) .project-tech-item {
     font-size: 0.7rem;
     padding: 0.4rem 1rem;
   }
   
-  .project-section-title {
+  :where(.interiyour-page) .project-section-title {
     font-size: 1.3rem;
     margin-top: 1rem;
     margin-bottom: 1rem;
   }
 
-  .case-study-lightbox {
+  :where(.interiyour-page) .case-study-lightbox {
     padding: 0.75rem;
   }
 
-  .case-study-lightbox-content img {
+  :where(.interiyour-page) .case-study-lightbox-content img {
     max-height: calc(100dvh - 1.5rem);
   }
 }

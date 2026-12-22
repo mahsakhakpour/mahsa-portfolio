@@ -1,7 +1,14 @@
+/* Every rule in this file is limited to the NurKin page with :where(.nurkin-page)
+   (or names .nurkin-page directly). InteriYOUR, NurKin and Vizbana share class names
+   like .project-hero, and a page's CSS stays loaded after you move to
+   another page, so unscoped rules used to change the other two pages.
+   :where() adds no specificity, so each rule wins or loses exactly as it did
+   before it was scoped. */
+
 /* Colours match the InteriYOUR page (src/app/projects/interiyour/style.css).
    The colour values are kept identical so the rules agree with each other when
    both stylesheets are loaded after moving between project pages. */
-.project-page {
+.project-page:where(.nurkin-page) {
   --project-bg-primary: #f9fafb;
   --project-bg-secondary: #ffffff;
   --project-text-primary: #111827;
@@ -16,8 +23,8 @@
   --project-accent-text: #047857;
 }
 
-.project-page.dark,
-body.dark .project-page {
+.project-page:where(.nurkin-page).dark,
+body.dark .project-page:where(.nurkin-page) {
   --project-bg-primary: #0f172a;
   --project-bg-secondary: #1e293b;
   --project-text-primary: #f1f5f9;
@@ -28,35 +35,35 @@ body.dark .project-page {
   --project-accent-text: #34d399;
 }
 
-.project-page {
+.project-page:where(.nurkin-page) {
   min-height: 100vh;
   background: var(--project-bg-primary);
   color: var(--project-text-primary);
   transition: background 0.3s ease;
 }
 
-.project-container {
+:where(.nurkin-page) .project-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 2rem;
 }
 
 /* Hero Section: the same green gradient as InteriYOUR */
-.project-hero {
+:where(.nurkin-page) .project-hero {
   --hover-shadow: var(--hover-glow);
   background: linear-gradient(135deg, #0f172a 0%, #10b981 100%);
   color: #ffffff;
   padding: 4rem 0;
 }
 
-.project-hero h1 {
+:where(.nurkin-page) .project-hero h1 {
   font-size: 3rem;
   margin-bottom: 1rem;
   font-weight: bold;
   color: #ffffff;
 }
 
-.project-hero p {
+:where(.nurkin-page) .project-hero p {
   font-size: 1.2rem;
   max-width: 800px;
   line-height: 1.6;
@@ -71,12 +78,12 @@ body.dark .project-page {
    WCAG contrast: white text and links on solid #2D2452 are 14.13:1; tags
    #2D2452 on #E9E4F7 are 11.38:1. All pass AA (4.5:1). Links stay white here:
    the accent #4E3A9C would be 1.62:1 on #2D2452. */
-.nurkin-hero {
+:where(.nurkin-page) .nurkin-hero {
   padding-top: 24px; /* keeps the card clear of the site header */
   margin-bottom: 32px;
 }
 
-.nurkin-hero-content {
+:where(.nurkin-page) .nurkin-hero-content {
   text-align: left;
   background: var(--nurkin-dark);
   color: #ffffff;
@@ -86,7 +93,7 @@ body.dark .project-page {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 
-.nurkin-hero h1 {
+:where(.nurkin-page) .nurkin-hero h1 {
   font-size: 40px;
   margin: 0 0 16px;
   text-align: left;
@@ -94,7 +101,7 @@ body.dark .project-page {
   letter-spacing: -0.02em;
 }
 
-.nurkin-hero-description {
+:where(.nurkin-page) .nurkin-hero-description {
   font-size: 16px;
   line-height: 1.6;
   color: #ffffff;
@@ -103,20 +110,20 @@ body.dark .project-page {
   text-align: left;
 }
 
-.nurkin-hero-link {
+:where(.nurkin-page) .nurkin-hero-link {
   color: #ffffff;
   text-decoration: underline;
   text-underline-offset: 2px;
   font-weight: 600;
 }
 
-.nurkin-hero-link:hover,
-.nurkin-hero-link:visited {
+:where(.nurkin-page) .nurkin-hero-link:hover,
+:where(.nurkin-page) .nurkin-hero-link:visited {
   color: #ffffff;
 }
 
 /* Keyboard focus: a white ring that shows on the purple card */
-.nurkin-hero-link:focus-visible {
+:where(.nurkin-page) .nurkin-hero-link:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 2px;
   border-radius: 2px;
@@ -124,7 +131,7 @@ body.dark .project-page {
 
 /* "Read the UX case study": a solid white button on the dark hero.
    #2D2452 on white is 14.1:1, and 11.4:1 on the lavender hover */
-.nurkin-hero-actions {
+:where(.nurkin-page) .nurkin-hero-actions {
   margin: 0 0 20px;
 }
 
@@ -155,14 +162,14 @@ body.dark .project-page {
   outline-offset: 3px;
 }
 
-.nurkin-hero-tags {
+:where(.nurkin-page) .nurkin-hero-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 6px;
 }
 
-.nurkin-hero-tags span {
+:where(.nurkin-page) .nurkin-hero-tags span {
   background: var(--nurkin-lavender);
   border: 1px solid var(--nurkin-lavender);
   border-radius: 24px;
@@ -173,58 +180,58 @@ body.dark .project-page {
 }
 
 /* Section Titles */
-.project-section-title {
+:where(.nurkin-page) .project-section-title {
   font-size: 2rem;
   text-align: center;
   margin: 3rem 0 2rem;
   color: var(--heading-green);
 }
 
-.project-section-title span {
+:where(.nurkin-page) .project-section-title span {
   /* Titles are one colour now: the span takes the heading's green */
   color: inherit;
 }
 
 /* Screenshot Items */
-.project-screenshot-item {
+:where(.nurkin-page) .project-screenshot-item {
   display: flex;
   gap: 3rem;
   margin-bottom: 4rem;
   align-items: center;
 }
 
-.project-screenshot-item.reverse {
+:where(.nurkin-page) .project-screenshot-item.reverse {
   flex-direction: row-reverse;
 }
 
-.project-screenshot-image {
+:where(.nurkin-page) .project-screenshot-image {
   flex: 1;
 }
 
-.project-screenshot-image img {
+:where(.nurkin-page) .project-screenshot-image img {
   width: 100%;
   border-radius: 12px;
   box-shadow: 0 8px 24px var(--project-shadow);
   border: 1px solid var(--project-border);
 }
 
-.project-screenshot-content {
+:where(.nurkin-page) .project-screenshot-content {
   flex: 1;
 }
 
-.project-screenshot-content h3 {
+:where(.nurkin-page) .project-screenshot-content h3 {
   font-size: 1.5rem;
   margin-bottom: 1rem;
   color: var(--project-text-primary);
 }
 
-.project-screenshot-content p {
+:where(.nurkin-page) .project-screenshot-content p {
   line-height: 1.6;
   margin-bottom: 1rem;
   color: var(--project-text-secondary);
 }
 
-.project-tag {
+:where(.nurkin-page) .project-tag {
   display: inline-block;
   background: rgba(16, 185, 129, 0.12);
   color: var(--project-accent-text);
@@ -235,14 +242,14 @@ body.dark .project-page {
 }
 
 /* How It Works Cards */
-.project-features {
+:where(.nurkin-page) .project-features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
   margin: 2rem 0;
 }
 
-.project-feature-card {
+:where(.nurkin-page) .project-feature-card {
   text-align: center;
   padding: 2rem;
   background: var(--project-card-bg);
@@ -252,26 +259,26 @@ body.dark .project-page {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.project-feature-card h3 {
+:where(.nurkin-page) .project-feature-card h3 {
   font-size: 2.5rem;
   color: var(--heading-green);
   margin-bottom: 1rem;
   font-weight: bold;
 }
 
-.project-feature-card h4 {
+:where(.nurkin-page) .project-feature-card h4 {
   font-size: 1.2rem;
   margin-bottom: 1rem;
   color: var(--project-text-primary);
 }
 
-.project-feature-card p {
+:where(.nurkin-page) .project-feature-card p {
   color: var(--project-text-secondary);
   line-height: 1.5;
 }
 
 /* Tech Stack */
-.project-tech-stack {
+:where(.nurkin-page) .project-tech-stack {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -279,7 +286,7 @@ body.dark .project-page {
   margin: 2rem 0;
 }
 
-.project-tech-item {
+:where(.nurkin-page) .project-tech-item {
   background: var(--project-card-bg);
   border: 1px solid var(--project-border);
   color: var(--project-text-secondary);
@@ -291,7 +298,7 @@ body.dark .project-page {
 }
 
 /* Links Section */
-.project-links {
+:where(.nurkin-page) .project-links {
   text-align: center;
   margin: 4rem 0;
   padding: 3rem;
@@ -300,18 +307,18 @@ body.dark .project-page {
   border: 1px solid var(--project-border);
 }
 
-.project-links h2 {
+:where(.nurkin-page) .project-links h2 {
   font-size: 1.8rem;
   margin-bottom: 1rem;
   color: var(--project-text-primary);
 }
 
-.project-links p {
+:where(.nurkin-page) .project-links p {
   color: var(--project-text-secondary);
   margin-bottom: 2rem;
 }
 
-.project-buttons {
+:where(.nurkin-page) .project-buttons {
   display: flex;
   gap: 1rem;
   justify-content: center;
@@ -319,7 +326,7 @@ body.dark .project-page {
 }
 
 /* Buttons */
-.project-btn {
+:where(.nurkin-page) .project-btn {
   padding: 0.75rem 1.8rem;
   border-radius: 8px;
   text-decoration: none;
@@ -331,7 +338,7 @@ body.dark .project-page {
 }
 
 /* On the green header: white button with green text, as on InteriYOUR */
-.project-btn-primary {
+:where(.nurkin-page) .project-btn-primary {
   background: #ffffff;
   color: #0b825b; /* light-mode title green: this button stays white in both modes */
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -339,80 +346,80 @@ body.dark .project-page {
 
 /* On the light "Ready to Explore?" card a white button would disappear,
    so it is solid green there */
-.project-links .project-btn-primary {
+:where(.nurkin-page) .project-links .project-btn-primary {
   background: var(--heading-green);
   color: #ffffff;
 }
 
-.project-btn-dark {
+:where(.nurkin-page) .project-btn-dark {
   background: #1e293b;
   color: #ffffff;
 }
 
-.project-page.dark .project-links .project-btn-dark,
-body.dark .project-page .project-links .project-btn-dark {
+.project-page:where(.nurkin-page).dark .project-links .project-btn-dark,
+body.dark .project-page:where(.nurkin-page) .project-links .project-btn-dark {
   background: #0f172a;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .project-container {
+  :where(.nurkin-page) .project-container {
     padding: 0 1.5rem;
   }
 
-  .project-hero h1 {
+  :where(.nurkin-page) .project-hero h1 {
     font-size: 2rem;
   }
 
-  .project-hero p {
+  :where(.nurkin-page) .project-hero p {
     font-size: 1rem;
   }
 
   /* Same mobile sizes as the MCCP hero */
-  .nurkin-hero {
+  :where(.nurkin-page) .nurkin-hero {
     padding-top: 12px;
   }
 
-  .nurkin-hero h1 {
+  :where(.nurkin-page) .nurkin-hero h1 {
     font-size: 28px;
   }
 
-  .nurkin-hero-description {
+  :where(.nurkin-page) .nurkin-hero-description {
     font-size: 14px;
   }
 
-  .nurkin-hero-content {
+  :where(.nurkin-page) .nurkin-hero-content {
     padding: 18px 20px;
   }
 
-  .project-screenshot-item {
+  :where(.nurkin-page) .project-screenshot-item {
     flex-direction: column;
     gap: 1.5rem;
   }
 
-  .project-screenshot-item.reverse {
+  :where(.nurkin-page) .project-screenshot-item.reverse {
     flex-direction: column;
   }
 
-  .project-section-title {
+  :where(.nurkin-page) .project-section-title {
     font-size: 1.5rem;
   }
 
-  .project-features {
+  :where(.nurkin-page) .project-features {
     grid-template-columns: 1fr;
   }
 
-  .project-links {
+  :where(.nurkin-page) .project-links {
     padding: 2rem;
     margin: 2rem 0;
   }
 
-  .project-buttons {
+  :where(.nurkin-page) .project-buttons {
     flex-direction: column;
     align-items: center;
   }
 
-  .project-btn {
+  :where(.nurkin-page) .project-btn {
     width: 100%;
     max-width: 250px;
     text-align: center;
@@ -420,7 +427,7 @@ body.dark .project-page .project-links .project-btn-dark {
 }
 
 @media (max-width: 480px) {
-  .nurkin-hero-tags span {
+  :where(.nurkin-page) .nurkin-hero-tags span {
     font-size: 10px;
     padding: 3px 10px;
   }

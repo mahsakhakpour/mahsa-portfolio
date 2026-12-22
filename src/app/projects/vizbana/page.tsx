@@ -66,7 +66,7 @@ export default function VizbanaProject() {
   ]
 
   return (
-    <div className={`project-page ${isDark ? 'dark' : ''}`}>
+    <div className={`project-page vizbana-page ${isDark ? 'dark' : ''}`}>
       <section className="project-hero">
         <div className="project-container">
           <h1>Vizbana</h1>
