@@ -247,8 +247,10 @@ body.dark :where(.design-page) .design-title {
 
 /* Mobile (480px and below) */
 @media (max-width: 480px) {
+  /* No top padding: the header box sets its own 12px space under the site
+     header, as on the Vizbana page */
   .design-page {
-    padding: 48px 16px 32px;
+    padding: 0 16px 32px;
   }
   
   :where(.design-page) .design-title {

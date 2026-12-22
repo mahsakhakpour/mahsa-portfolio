@@ -238,9 +238,10 @@ body.dark .project-page:where(.vizbana-page) {
 }
 
 /* On the light "Ready to Explore?" card a white button would disappear,
-   so it is solid green there */
+   so it is solid green there: #0b825b in both modes, like the other green
+   buttons on the site (white text 4.82:1; #10b981 in dark mode was 2.54:1) */
 :where(.vizbana-page) .project-links .project-btn-primary {
-  background: var(--heading-green);
+  background: #0b825b;
   color: #ffffff;
 }
 

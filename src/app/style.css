@@ -1319,17 +1319,16 @@ header button:hover,
 }
 
 /* ========== HEADERS LIKE THE VIZBANA HEADER ==========
-   The About (home), Projects and Contact page headers use the Vizbana
+   The About (home), Projects, My Designs and Contact page headers use the Vizbana
    project header (src/app/projects/vizbana/style.css): a rounded box at most
    1152px wide, 24px from the window edge (12px on phones), the same
    dark-to-green gradient and faint pattern, 24px 28px inside (18px 20px on
    phones), left-aligned white text that runs the full width of the box, a
    40px title (28px on phones) with 16px below it, and 16px text (14px on
    phones). White on the gradient is 4.5:1 or more everywhere.
-   The Designs page also uses .page-hero and keeps its full-width band.
    "html body" lifts these rules above each page's own header rules, such
    as "body.dark .hero h1". */
-html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) {
+html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero, .design-page > .page-hero) {
   --vz-hero-w: min(1152px, calc(100vw - 48px));
   position: relative;
   overflow: hidden;
@@ -1347,12 +1346,12 @@ html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .pag
   text-align: left;
 }
 
-html body.dark :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) {
+html body.dark :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero, .design-page > .page-hero) {
   box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
 }
 
 /* The faint pattern over the Vizbana header */
-html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero)::before {
+html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero, .design-page > .page-hero)::before {
   content: '';
   display: block;
   position: absolute;
@@ -1364,7 +1363,7 @@ html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .pag
   pointer-events: none;
 }
 
-html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) h1 {
+html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero, .design-page > .page-hero) h1 {
   display: block;
   margin: 0 0 16px;
   padding: 0;
@@ -1379,12 +1378,12 @@ html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .pag
 }
 
 /* No underline bar under the title, as on Vizbana */
-html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) h1::after {
+html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero, .design-page > .page-hero) h1::after {
   content: none;
   display: none;
 }
 
-html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) p {
+html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero, .design-page > .page-hero) p {
   max-width: none;
   margin: 0 0 20px;
   padding: 0;
@@ -1395,22 +1394,22 @@ html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .pag
   opacity: 0.9;
 }
 
-html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) > :last-child {
+html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero, .design-page > .page-hero) > :last-child {
   margin-bottom: 0;
 }
 
 @media (max-width: 768px) {
-  html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) {
+  html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero, .design-page > .page-hero) {
     --vz-hero-w: calc(100vw - 24px);
     margin-top: 12px;
     padding: 18px 20px;
   }
 
-  html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) h1 {
+  html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero, .design-page > .page-hero) h1 {
     font-size: 28px;
   }
 
-  html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero) p {
+  html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .page-hero, .design-page > .page-hero) p {
     font-size: 14px;
   }
 }
