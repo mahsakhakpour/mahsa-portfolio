@@ -169,7 +169,7 @@ export default function HomePage() {
               href="https://mail.google.com/mail/?view=cm&fs=1&to=mahsa54@gmail.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="cta-button"
+              className="cta-button cta-email"
             >
               <MdEmail /> Send Email
             </a>
@@ -178,7 +178,7 @@ export default function HomePage() {
               href="https://www.linkedin.com/in/mahsa-khakpour/"
               target="_blank"
               rel="noopener noreferrer"
-              className="cta-button"
+              className="cta-button cta-linkedin"
             >
               <FaLinkedin /> LinkedIn
             </a>
@@ -187,7 +187,7 @@ export default function HomePage() {
               href="https://github.com/mahsakhakpour"
               target="_blank"
               rel="noopener noreferrer"
-              className="cta-button"
+              className="cta-button cta-github"
             >
               <FaGithub /> GitHub
             </a>

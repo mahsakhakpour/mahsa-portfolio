@@ -715,3 +715,196 @@ body .kanbas-page.project-page.dark .project-links a.project-btn {
     font-size: 18px;
   }
 }
+
+
+/* ==================== LOGO COLOURS (same styles as the NurKin page) ==================== */
+
+/* Screenshot frames: 4px logo-teal border, 12px corners, soft light
+   shadow, no dark padding. Image size and layout are unchanged. */
+body .kanbas-page.project-page > .project-container .project-screenshot-image img,
+body.dark .kanbas-page.project-page > .project-container .project-screenshot-image img,
+body .kanbas-page.project-page.dark > .project-container .project-screenshot-image img {
+  padding: 0;
+  background: none;
+  border: 4px solid #2FA2A5;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* Buttons by what they do, in the logo colours (as on the NurKin page).
+   Size and shape are unchanged: only colours, and the border takes the
+   button colour where there is one.
+   Try (Live Demo): logo yellow #E4A436, navy #1A3552 text 5.77:1; hover #D9962A, 4.98:1.
+   Code (GitHub): dark teal #1F7A7D, white 5.1:1; hover #186265, 7.1:1.
+   Case study / PDF: dark orange #C2410C, white 5.2:1; hover #9A3412, 7.3:1.
+   Other: navy #224467, white 10.0:1; hover #1A3552, 12.5:1. */
+
+body .kanbas-page.project-page a.project-btn.btn-try,
+body.dark .kanbas-page.project-page a.project-btn.btn-try,
+body .kanbas-page.project-page.dark a.project-btn.btn-try {
+  background: #E4A436;
+  border-color: #E4A436;
+  color: #1A3552;
+}
+
+body .kanbas-page.project-page a.project-btn.btn-try:hover,
+body.dark .kanbas-page.project-page a.project-btn.btn-try:hover,
+body .kanbas-page.project-page.dark a.project-btn.btn-try:hover {
+  background: #D9962A;
+  border-color: #D9962A;
+}
+
+body .kanbas-page.project-page a.project-btn.btn-code,
+body.dark .kanbas-page.project-page a.project-btn.btn-code,
+body .kanbas-page.project-page.dark a.project-btn.btn-code {
+  background: #1F7A7D;
+  border-color: #1F7A7D;
+  color: #ffffff;
+}
+
+body .kanbas-page.project-page a.project-btn.btn-code:hover,
+body.dark .kanbas-page.project-page a.project-btn.btn-code:hover,
+body .kanbas-page.project-page.dark a.project-btn.btn-code:hover {
+  background: #186265;
+  border-color: #186265;
+}
+
+body .kanbas-page.project-page a.project-btn.btn-case,
+body.dark .kanbas-page.project-page a.project-btn.btn-case,
+body .kanbas-page.project-page.dark a.project-btn.btn-case {
+  background: #C2410C;
+  border-color: #C2410C;
+  color: #ffffff;
+}
+
+body .kanbas-page.project-page a.project-btn.btn-case:hover,
+body.dark .kanbas-page.project-page a.project-btn.btn-case:hover,
+body .kanbas-page.project-page.dark a.project-btn.btn-case:hover {
+  background: #9A3412;
+  border-color: #9A3412;
+}
+
+body .kanbas-page.project-page a.project-btn.btn-other,
+body.dark .kanbas-page.project-page a.project-btn.btn-other,
+body .kanbas-page.project-page.dark a.project-btn.btn-other {
+  background: #224467;
+  border-color: #224467;
+  color: #ffffff;
+}
+
+body .kanbas-page.project-page a.project-btn.btn-other:hover,
+body.dark .kanbas-page.project-page a.project-btn.btn-other:hover,
+body .kanbas-page.project-page.dark a.project-btn.btn-other:hover {
+  background: #1A3552;
+  border-color: #1A3552;
+}
+
+/* Tech Stack cards: the NurKin card style. White cards (the page's dark
+   card colour in dark mode) with the normal text colours, a light border,
+   a soft shadow and a 4px top border cycling through the logo colours:
+   Front-End logo yellow, Back-End dark orange, Database navy. They have no icon or number
+   circle. Titles use the normal heading text colour. */
+
+body .kanbas-page.project-page > .project-container .project-feature-card.kanbas-tech-card:nth-child(4n + 1),
+body.dark .kanbas-page.project-page > .project-container .project-feature-card.kanbas-tech-card:nth-child(4n + 1),
+body .kanbas-page.project-page.dark > .project-container .project-feature-card.kanbas-tech-card:nth-child(4n + 1) {
+  --step-color: #E4A436;
+}
+
+body .kanbas-page.project-page > .project-container .project-feature-card.kanbas-tech-card:nth-child(4n + 2),
+body.dark .kanbas-page.project-page > .project-container .project-feature-card.kanbas-tech-card:nth-child(4n + 2),
+body .kanbas-page.project-page.dark > .project-container .project-feature-card.kanbas-tech-card:nth-child(4n + 2) {
+  --step-color: #C2410C;
+}
+
+body .kanbas-page.project-page > .project-container .project-feature-card.kanbas-tech-card:nth-child(4n + 3),
+body.dark .kanbas-page.project-page > .project-container .project-feature-card.kanbas-tech-card:nth-child(4n + 3),
+body .kanbas-page.project-page.dark > .project-container .project-feature-card.kanbas-tech-card:nth-child(4n + 3) {
+  --step-color: #224467;
+}
+
+body .kanbas-page.project-page > .project-container .project-feature-card.kanbas-tech-card:nth-child(4n + 4),
+body.dark .kanbas-page.project-page > .project-container .project-feature-card.kanbas-tech-card:nth-child(4n + 4),
+body .kanbas-page.project-page.dark > .project-container .project-feature-card.kanbas-tech-card:nth-child(4n + 4) {
+  --step-color: #E4A436;
+}
+
+body .kanbas-page.project-page > .project-container .project-feature-card.kanbas-tech-card {
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
+  border-top: 4px solid var(--step-color);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  color: var(--project-text-primary);
+}
+
+body.dark .kanbas-page.project-page > .project-container .project-feature-card.kanbas-tech-card,
+body .kanbas-page.project-page.dark > .project-container .project-feature-card.kanbas-tech-card {
+  background: var(--project-card-bg);
+  border: 1px solid #2c3a4f;
+  border-top: 4px solid var(--step-color);
+  color: var(--project-text-primary);
+}
+
+body .kanbas-page.project-page > .project-container .project-feature-card.kanbas-tech-card h3,
+body.dark .kanbas-page.project-page > .project-container .project-feature-card.kanbas-tech-card h3,
+body .kanbas-page.project-page.dark > .project-container .project-feature-card.kanbas-tech-card h3 {
+  color: var(--project-text-primary);
+}
+
+body .kanbas-page.project-page > .project-container .project-feature-card.kanbas-tech-card li,
+body.dark .kanbas-page.project-page > .project-container .project-feature-card.kanbas-tech-card li,
+body .kanbas-page.project-page.dark > .project-container .project-feature-card.kanbas-tech-card li {
+  color: var(--project-text-secondary);
+}
+
+/* ==================== KEY FEATURES GRID ====================
+   Cards like the InteriYOUR Case Study Highlights: 2 per row on desktop,
+   1 on phones. Each image fills the card width at its own shape (height
+   follows the image; nothing is cropped or stretched) in a 4px logo-teal
+   frame with 12px corners and a soft shadow, then the title and paragraph.
+   No hover scroll. */
+.kanbas-page .kb-feat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  align-items: start;
+}
+
+.kanbas-page .kb-feat-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kanbas-page .kb-feat-card img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  margin-bottom: 1.25rem;
+  padding: 0;
+  background: #ffffff;
+  border: 4px solid #2FA2A5;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.kanbas-page .kb-feat-card h3 {
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+  color: var(--project-text-primary);
+}
+
+.kanbas-page .kb-feat-card p {
+  line-height: 1.6;
+  margin: 0;
+  color: var(--project-text-secondary);
+}
+
+@media (max-width: 768px) {
+  .kanbas-page .kb-feat-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

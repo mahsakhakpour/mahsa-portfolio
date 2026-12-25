@@ -140,7 +140,7 @@ export default function InteriYOURProject() {
             href="/interiYour/InteriYOUR-Design_UX-Case-Study.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="project-btn project-btn-primary"
+            className="project-btn project-btn-primary btn-try"
             aria-label="View Case Study (PDF, opens in a new tab)"
           >
             View Case Study
@@ -230,13 +230,10 @@ export default function InteriYOURProject() {
         {/* Case Study Highlights - key pages from the case study, enlarge on click */}
         <section className="interiyour-card">
           <h2 className="project-section-title">Case Study <span>Highlights</span></h2>
-          {/* Image and text rows, alternating sides like the other project pages */}
-          {caseStudyImages.map((image, index) => (
-            <div
-              key={image.src}
-              className={`project-screenshot-item ${index % 2 === 1 ? 'reverse' : ''}`}
-            >
-              <div className="project-screenshot-image">
+          {/* Grid of cards like the NurKin walkthrough: image on top, then the text */}
+          <div className="iy-cs-grid">
+            {caseStudyImages.map((image) => (
+              <article key={image.src} className="iy-cs-card">
                 <button
                   type="button"
                   className="case-study-thumb"
@@ -249,16 +246,14 @@ export default function InteriYOURProject() {
                     width={image.width}
                     height={image.height}
                     loading="lazy"
-                    sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1200px) calc(50vw - 3rem), 552px"
+                    sizes="(max-width: 768px) calc(100vw - 4rem), 470px"
                   />
                 </button>
-              </div>
-              <div className="project-screenshot-content">
                 <h3>{image.title}</h3>
                 <p>{image.text}</p>
-              </div>
-            </div>
-          ))}
+              </article>
+            ))}
+          </div>
 
           <dialog
             ref={lightboxRef}
@@ -306,7 +301,7 @@ export default function InteriYOURProject() {
                 href="/interiYour/InteriYOUR-Design_UX-Case-Study.pdf" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="project-btn project-btn-dark"
+                className="project-btn project-btn-dark btn-case"
               >
                 View Full PDF
               </a>

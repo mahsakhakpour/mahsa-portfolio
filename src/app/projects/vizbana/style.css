@@ -639,3 +639,174 @@ body .vizbana-page.project-page.dark .project-links a.project-btn {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==================== LOGO COLOURS (same styles as the NurKin page) ==================== */
+
+/* Screenshot frames: 4px logo-teal border, 12px corners, soft light
+   shadow, no dark padding. Image size and layout are unchanged. */
+body .vizbana-page.project-page > .project-container .project-screenshot-image img,
+body.dark .vizbana-page.project-page > .project-container .project-screenshot-image img,
+body .vizbana-page.project-page.dark > .project-container .project-screenshot-image img {
+  padding: 0;
+  background: none;
+  border: 4px solid #2FA2A5;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* Buttons by what they do, in the logo colours (as on the NurKin page).
+   Size and shape are unchanged: only colours, and the border takes the
+   button colour where there is one.
+   Try (Live Demo): logo yellow #E4A436, navy #1A3552 text 5.77:1; hover #D9962A, 4.98:1.
+   Code (GitHub): dark teal #1F7A7D, white 5.1:1; hover #186265, 7.1:1.
+   Case study / PDF: dark orange #C2410C, white 5.2:1; hover #9A3412, 7.3:1.
+   Other: navy #224467, white 10.0:1; hover #1A3552, 12.5:1. */
+
+body .vizbana-page.project-page a.project-btn.btn-try,
+body.dark .vizbana-page.project-page a.project-btn.btn-try,
+body .vizbana-page.project-page.dark a.project-btn.btn-try {
+  background: #E4A436;
+  border-color: #E4A436;
+  color: #1A3552;
+}
+
+body .vizbana-page.project-page a.project-btn.btn-try:hover,
+body.dark .vizbana-page.project-page a.project-btn.btn-try:hover,
+body .vizbana-page.project-page.dark a.project-btn.btn-try:hover {
+  background: #D9962A;
+  border-color: #D9962A;
+}
+
+body .vizbana-page.project-page a.project-btn.btn-code,
+body.dark .vizbana-page.project-page a.project-btn.btn-code,
+body .vizbana-page.project-page.dark a.project-btn.btn-code {
+  background: #1F7A7D;
+  border-color: #1F7A7D;
+  color: #ffffff;
+}
+
+body .vizbana-page.project-page a.project-btn.btn-code:hover,
+body.dark .vizbana-page.project-page a.project-btn.btn-code:hover,
+body .vizbana-page.project-page.dark a.project-btn.btn-code:hover {
+  background: #186265;
+  border-color: #186265;
+}
+
+body .vizbana-page.project-page a.project-btn.btn-case,
+body.dark .vizbana-page.project-page a.project-btn.btn-case,
+body .vizbana-page.project-page.dark a.project-btn.btn-case {
+  background: #C2410C;
+  border-color: #C2410C;
+  color: #ffffff;
+}
+
+body .vizbana-page.project-page a.project-btn.btn-case:hover,
+body.dark .vizbana-page.project-page a.project-btn.btn-case:hover,
+body .vizbana-page.project-page.dark a.project-btn.btn-case:hover {
+  background: #9A3412;
+  border-color: #9A3412;
+}
+
+body .vizbana-page.project-page a.project-btn.btn-other,
+body.dark .vizbana-page.project-page a.project-btn.btn-other,
+body .vizbana-page.project-page.dark a.project-btn.btn-other {
+  background: #224467;
+  border-color: #224467;
+  color: #ffffff;
+}
+
+body .vizbana-page.project-page a.project-btn.btn-other:hover,
+body.dark .vizbana-page.project-page a.project-btn.btn-other:hover,
+body .vizbana-page.project-page.dark a.project-btn.btn-other:hover {
+  background: #1A3552;
+  border-color: #1A3552;
+}
+
+/* Numbered step cards, as on the NurKin page: white cards (the page's dark
+   card colour in dark mode) with the normal text colours, a light border,
+   a soft shadow, a 4px top border in the logo colours (navy, dark teal,
+   dark orange, logo yellow) and the step number in a filled circle of the
+   same colour: white on navy 10.0:1, teal 5.1:1, orange 5.2:1; navy
+   #1A3552 on yellow 5.77:1. */
+
+body .vizbana-page.project-page > .project-container .project-feature-card:nth-child(4n + 1),
+body.dark .vizbana-page.project-page > .project-container .project-feature-card:nth-child(4n + 1),
+body .vizbana-page.project-page.dark > .project-container .project-feature-card:nth-child(4n + 1) {
+  --step-color: #224467;
+  --step-text: #ffffff;
+}
+
+body .vizbana-page.project-page > .project-container .project-feature-card:nth-child(4n + 2),
+body.dark .vizbana-page.project-page > .project-container .project-feature-card:nth-child(4n + 2),
+body .vizbana-page.project-page.dark > .project-container .project-feature-card:nth-child(4n + 2) {
+  --step-color: #1F7A7D;
+  --step-text: #ffffff;
+}
+
+body .vizbana-page.project-page > .project-container .project-feature-card:nth-child(4n + 3),
+body.dark .vizbana-page.project-page > .project-container .project-feature-card:nth-child(4n + 3),
+body .vizbana-page.project-page.dark > .project-container .project-feature-card:nth-child(4n + 3) {
+  --step-color: #C2410C;
+  --step-text: #ffffff;
+}
+
+body .vizbana-page.project-page > .project-container .project-feature-card:nth-child(4n + 4),
+body.dark .vizbana-page.project-page > .project-container .project-feature-card:nth-child(4n + 4),
+body .vizbana-page.project-page.dark > .project-container .project-feature-card:nth-child(4n + 4) {
+  --step-color: #E4A436;
+  --step-text: #1A3552;
+}
+
+body .vizbana-page.project-page > .project-container .project-feature-card {
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
+  border-top: 4px solid var(--step-color);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  color: var(--project-text-primary);
+}
+
+body.dark .vizbana-page.project-page > .project-container .project-feature-card,
+body .vizbana-page.project-page.dark > .project-container .project-feature-card {
+  background: var(--project-card-bg);
+  border: 1px solid #2c3a4f;
+  border-top: 4px solid var(--step-color);
+  color: var(--project-text-primary);
+}
+
+body .vizbana-page.project-page > .project-container .project-feature-card h4,
+body.dark .vizbana-page.project-page > .project-container .project-feature-card h4,
+body .vizbana-page.project-page.dark > .project-container .project-feature-card h4 {
+  color: var(--project-text-primary);
+}
+
+body .vizbana-page.project-page > .project-container .project-feature-card p,
+body.dark .vizbana-page.project-page > .project-container .project-feature-card p,
+body .vizbana-page.project-page.dark > .project-container .project-feature-card p {
+  color: var(--project-text-secondary);
+}
+
+body .vizbana-page.project-page > .project-container .project-feature-card h3,
+body.dark .vizbana-page.project-page > .project-container .project-feature-card h3,
+body .vizbana-page.project-page.dark > .project-container .project-feature-card h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 50%;
+  background: var(--step-color);
+  color: var(--step-text);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* Near-black boxes in light mode are navy #224467 with white text (10.0:1) */
+body:not(.dark) .vizbana-page.project-page:not(.dark) > .project-container .project-tech-item {
+  background: #224467;
+  border-color: #224467;
+  color: #ffffff;
+}

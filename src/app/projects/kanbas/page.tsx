@@ -66,7 +66,7 @@ export default function KanbasPage() {
                 href={repo.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="project-btn project-btn-dark"
+                className={`project-btn project-btn-dark ${repo.label === "Front-End" ? "btn-try" : "btn-case"}`}
               >
                 {repo.label}
               </a>
@@ -94,17 +94,16 @@ export default function KanbasPage() {
 
         <section>
           <h2 className="project-section-title">Key Features &amp; <span>Functionality</span></h2>
-          {features.map((feature, index) => (
-            <div key={feature.src} className={`project-screenshot-item ${index % 2 === 1 ? "reverse" : ""}`}>
-              <div className="project-screenshot-image">
+          {/* Grid of cards like the InteriYOUR Case Study Highlights: image on top, then the text */}
+          <div className="kb-feat-grid">
+            {features.map((feature) => (
+              <article key={feature.src} className="kb-feat-card">
                 <img src={feature.src} alt={feature.alt} />
-              </div>
-              <div className="project-screenshot-content">
                 <h3>{feature.title}</h3>
                 <p>{feature.description}</p>
-              </div>
-            </div>
-          ))}
+              </article>
+            ))}
+          </div>
         </section>
 
         <section>
@@ -127,7 +126,7 @@ export default function KanbasPage() {
                   href={repo.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="project-btn project-btn-dark"
+                  className={`project-btn project-btn-dark ${repo.label === "Front-End" ? "btn-try" : "btn-case"}`}
                 >
                   {repo.label}
                 </a>

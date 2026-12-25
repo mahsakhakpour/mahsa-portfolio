@@ -76,7 +76,7 @@ export default function VizbanaProject() {
               href="https://vizbana.mahsa.website" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="project-btn project-btn-primary"
+              className="project-btn project-btn-primary btn-try"
             >
               Live Demo
             </a>
@@ -84,7 +84,7 @@ export default function VizbanaProject() {
               href="https://github.com/mahsakhakpour/vizbana" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="project-btn project-btn-dark"
+              className="project-btn project-btn-dark btn-code"
             >
               Source Code
             </a>
@@ -93,7 +93,7 @@ export default function VizbanaProject() {
   href="/vizbana/Vizbana_Case_Study.pdf"
   target="_blank" 
   rel="noopener noreferrer" 
-  className="project-btn project-btn-primary"
+  className="project-btn project-btn-primary btn-case"
 >
   Case Study
 </a>
@@ -157,18 +157,18 @@ export default function VizbanaProject() {
                 href="https://vizbana.mahsa.website" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="project-btn project-btn-primary"
+                className="project-btn project-btn-primary btn-try"
               >
                 Live Demo
               </a>
-              <a href="https://github.com/mahsakhakpour/vizbana" target="_blank" rel="noopener noreferrer" className="project-btn project-btn-dark">
+              <a href="https://github.com/mahsakhakpour/vizbana" target="_blank" rel="noopener noreferrer" className="project-btn project-btn-dark btn-code">
                 Source Code
               </a>
               <a
                 href="/vizbana/Vizbana_Case_Study.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="project-btn project-btn-primary"
+                className="project-btn project-btn-primary btn-case"
               >
                 Case Study
               </a>

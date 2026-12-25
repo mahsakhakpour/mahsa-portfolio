@@ -779,3 +779,299 @@ body.dark .interiyour-page .interiyour-card .project-btn,
     font-size: 14px;
   }
 }
+
+
+/* ==================== LOGO COLOURS (same styles as the NurKin page) ==================== */
+
+/* Image frames (case-study thumbnails and the Figma prototype): 4px
+   logo-teal border, 12px corners, soft light shadow, no dark padding.
+   The prototype frame keeps its width: 904px plus the border. Figma still
+   draws its own margin inside the embed. */
+body .interiyour-page.project-page .case-study-thumb,
+body.dark .interiyour-page.project-page .case-study-thumb,
+body .interiyour-page.project-page.dark .case-study-thumb,
+body .interiyour-page.project-page .project-iframe-container,
+body.dark .interiyour-page.project-page .project-iframe-container,
+body .interiyour-page.project-page.dark .project-iframe-container {
+  padding: 0;
+  background: none;
+  border: 4px solid #2FA2A5;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+body .interiyour-page.project-page .case-study-thumb img,
+body .interiyour-page.project-page .project-iframe {
+  border-radius: 0;
+}
+
+body.dark .interiyour-page.project-page .project-iframe-container,
+body .interiyour-page.project-page.dark .project-iframe-container {
+  background: none !important;
+}
+
+body .interiyour-page.project-page .project-iframe-container {
+  max-width: calc(904px + 2 * 4px);
+  overflow: hidden;
+}
+
+/* Buttons by what they do, in the logo colours (as on the NurKin page).
+   Size and shape are unchanged: only colours, and the border takes the
+   button colour where there is one.
+   Try (Live Demo): logo yellow #E4A436, navy #1A3552 text 5.77:1; hover #D9962A, 4.98:1.
+   Code (GitHub): dark teal #1F7A7D, white 5.1:1; hover #186265, 7.1:1.
+   Case study / PDF: dark orange #C2410C, white 5.2:1; hover #9A3412, 7.3:1.
+   Other: navy #224467, white 10.0:1; hover #1A3552, 12.5:1. */
+
+body .interiyour-page.project-page a.project-btn.btn-try,
+body.dark .interiyour-page.project-page a.project-btn.btn-try,
+body .interiyour-page.project-page.dark a.project-btn.btn-try {
+  background: #E4A436;
+  border-color: #E4A436;
+  color: #1A3552;
+}
+
+body .interiyour-page.project-page a.project-btn.btn-try:hover,
+body.dark .interiyour-page.project-page a.project-btn.btn-try:hover,
+body .interiyour-page.project-page.dark a.project-btn.btn-try:hover {
+  background: #D9962A;
+  border-color: #D9962A;
+}
+
+body .interiyour-page.project-page a.project-btn.btn-code,
+body.dark .interiyour-page.project-page a.project-btn.btn-code,
+body .interiyour-page.project-page.dark a.project-btn.btn-code {
+  background: #1F7A7D;
+  border-color: #1F7A7D;
+  color: #ffffff;
+}
+
+body .interiyour-page.project-page a.project-btn.btn-code:hover,
+body.dark .interiyour-page.project-page a.project-btn.btn-code:hover,
+body .interiyour-page.project-page.dark a.project-btn.btn-code:hover {
+  background: #186265;
+  border-color: #186265;
+}
+
+body .interiyour-page.project-page a.project-btn.btn-case,
+body.dark .interiyour-page.project-page a.project-btn.btn-case,
+body .interiyour-page.project-page.dark a.project-btn.btn-case {
+  background: #C2410C;
+  border-color: #C2410C;
+  color: #ffffff;
+}
+
+body .interiyour-page.project-page a.project-btn.btn-case:hover,
+body.dark .interiyour-page.project-page a.project-btn.btn-case:hover,
+body .interiyour-page.project-page.dark a.project-btn.btn-case:hover {
+  background: #9A3412;
+  border-color: #9A3412;
+}
+
+body .interiyour-page.project-page a.project-btn.btn-other,
+body.dark .interiyour-page.project-page a.project-btn.btn-other,
+body .interiyour-page.project-page.dark a.project-btn.btn-other {
+  background: #224467;
+  border-color: #224467;
+  color: #ffffff;
+}
+
+body .interiyour-page.project-page a.project-btn.btn-other:hover,
+body.dark .interiyour-page.project-page a.project-btn.btn-other:hover,
+body .interiyour-page.project-page.dark a.project-btn.btn-other:hover {
+  background: #1A3552;
+  border-color: #1A3552;
+}
+
+/* The lightbox close button was near-black: navy with a white x (10.0:1) */
+body .interiyour-page.project-page .case-study-lightbox-close,
+body.dark .interiyour-page.project-page .case-study-lightbox-close,
+body .interiyour-page.project-page.dark .case-study-lightbox-close {
+  background: #224467;
+  color: #ffffff;
+}
+
+body .interiyour-page.project-page .case-study-lightbox-close:hover,
+body.dark .interiyour-page.project-page .case-study-lightbox-close:hover,
+body .interiyour-page.project-page.dark .case-study-lightbox-close:hover {
+  background: #1A3552;
+}
+
+/* Numbered step cards, as on the NurKin page: white cards (the page's dark
+   card colour in dark mode) with the normal text colours, a light border,
+   a soft shadow, a 4px top border in the logo colours (navy, dark teal,
+   dark orange, logo yellow) and the step number in a filled circle of the
+   same colour: white on navy 10.0:1, teal 5.1:1, orange 5.2:1; navy
+   #1A3552 on yellow 5.77:1. */
+
+body .interiyour-page.project-page .interiyour-card .project-feature-card:nth-child(4n + 1),
+body.dark .interiyour-page.project-page .interiyour-card .project-feature-card:nth-child(4n + 1),
+body .interiyour-page.project-page.dark .interiyour-card .project-feature-card:nth-child(4n + 1) {
+  --step-color: #224467;
+  --step-text: #ffffff;
+}
+
+body .interiyour-page.project-page .interiyour-card .project-feature-card:nth-child(4n + 2),
+body.dark .interiyour-page.project-page .interiyour-card .project-feature-card:nth-child(4n + 2),
+body .interiyour-page.project-page.dark .interiyour-card .project-feature-card:nth-child(4n + 2) {
+  --step-color: #1F7A7D;
+  --step-text: #ffffff;
+}
+
+body .interiyour-page.project-page .interiyour-card .project-feature-card:nth-child(4n + 3),
+body.dark .interiyour-page.project-page .interiyour-card .project-feature-card:nth-child(4n + 3),
+body .interiyour-page.project-page.dark .interiyour-card .project-feature-card:nth-child(4n + 3) {
+  --step-color: #C2410C;
+  --step-text: #ffffff;
+}
+
+body .interiyour-page.project-page .interiyour-card .project-feature-card:nth-child(4n + 4),
+body.dark .interiyour-page.project-page .interiyour-card .project-feature-card:nth-child(4n + 4),
+body .interiyour-page.project-page.dark .interiyour-card .project-feature-card:nth-child(4n + 4) {
+  --step-color: #E4A436;
+  --step-text: #1A3552;
+}
+
+body .interiyour-page.project-page .interiyour-card .project-feature-card {
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
+  border-top: 4px solid var(--step-color);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  color: var(--project-text-primary);
+}
+
+body.dark .interiyour-page.project-page .interiyour-card .project-feature-card,
+body .interiyour-page.project-page.dark .interiyour-card .project-feature-card {
+  background: var(--project-card-bg);
+  border: 1px solid #2c3a4f;
+  border-top: 4px solid var(--step-color);
+  color: var(--project-text-primary);
+}
+
+body .interiyour-page.project-page .interiyour-card .project-feature-card h4,
+body.dark .interiyour-page.project-page .interiyour-card .project-feature-card h4,
+body .interiyour-page.project-page.dark .interiyour-card .project-feature-card h4 {
+  color: var(--project-text-primary);
+}
+
+body .interiyour-page.project-page .interiyour-card .project-feature-card p,
+body.dark .interiyour-page.project-page .interiyour-card .project-feature-card p,
+body .interiyour-page.project-page.dark .interiyour-card .project-feature-card p {
+  color: var(--project-text-secondary);
+}
+
+body .interiyour-page.project-page .interiyour-card .project-feature-card h3,
+body.dark .interiyour-page.project-page .interiyour-card .project-feature-card h3,
+body .interiyour-page.project-page.dark .interiyour-card .project-feature-card h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 50%;
+  background: var(--step-color);
+  color: var(--step-text);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* Near-black boxes in light mode are navy #224467 with white text (10.0:1) */
+body:not(.dark) .interiyour-page.project-page:not(.dark) .interiyour-card .project-tech-item {
+  background: #224467;
+  border-color: #224467;
+  color: #ffffff;
+}
+
+/* ==================== LAYOUT AND SPACING ====================
+   UX Process: 4 step cards in one row on desktop, 2 by 2 on tablets and
+   one per row on phones. Inside padding is slightly smaller in the 4-up
+   row so the text has room.
+   Case Study Highlights: the image-and-text rows sit 40px apart with a
+   40px gap between image and text, the same spacing as the NurKin
+   walkthrough, instead of 64px and 48px. */
+body .interiyour-page.project-page .interiyour-card .project-features {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+body .interiyour-page.project-page .interiyour-card .project-feature-card {
+  padding: 24px 18px;
+}
+
+body .interiyour-page.project-page .interiyour-card .project-screenshot-item {
+  margin-bottom: 40px;
+  gap: 40px;
+}
+
+body .interiyour-page.project-page .interiyour-card .project-screenshot-item:last-of-type {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1024px) {
+  body .interiyour-page.project-page .interiyour-card .project-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  body .interiyour-page.project-page .interiyour-card .project-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  body .interiyour-page.project-page .interiyour-card .project-screenshot-item {
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+}
+
+/* ==================== CASE STUDY HIGHLIGHTS GRID ====================
+   Cards like the NurKin walkthrough: 2 per row on desktop, 1 on phones.
+   Each image fills the card width at its own shape (height follows the
+   image; nothing is cropped or stretched) in the 4px teal frame, then the
+   title and paragraph. Images still open larger on click. No hover scroll. */
+.interiyour-page .iy-cs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  align-items: start;
+}
+
+.interiyour-page .iy-cs-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.interiyour-page .iy-cs-card .case-study-thumb {
+  margin-bottom: 1.25rem;
+}
+
+.interiyour-page .iy-cs-card .case-study-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.interiyour-page .iy-cs-card h3 {
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+  color: var(--project-text-primary);
+}
+
+.interiyour-page .iy-cs-card p {
+  line-height: 1.6;
+  margin: 0;
+  color: var(--project-text-secondary);
+}
+
+@media (max-width: 768px) {
+  .interiyour-page .iy-cs-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
