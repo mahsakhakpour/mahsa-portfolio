@@ -652,3 +652,279 @@ body .nurkin-page.project-page.dark .project-links a.project-btn {
   outline: 3px solid #ffffff;
   outline-offset: 3px;
 }
+
+/* "Two Views, One Record" and the four How It Works steps: two cards per
+   row on desktop, one column on phones */
+.nurkin-page > .project-container > section .project-features.nurkin-two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.nurkin-page > .project-container .project-feature-card p + p {
+  margin-top: 0.75rem;
+}
+
+.nurkin-page .nurkin-intro {
+  line-height: 1.6;
+  color: var(--project-text-secondary);
+  margin-bottom: 0;
+}
+
+.nurkin-page > .project-container > section .nurkin-demo-actions {
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .nurkin-page > .project-container > section .project-features.nurkin-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== WALKTHROUGH GRID ====================
+   Cards, 2 per row on desktop and 1 on phones. Each card has a screenshot
+   frame of fixed height (380px) with a 4px logo-teal border, 12px corners
+   and a soft shadow, then the title and paragraph.
+   The image fills the frame's width and starts at the top. On hover or
+   keyboard focus it slides up slowly to show the rest; translateY(-100%)
+   moves it by its own height and + 372px (the frame's inside height) stops
+   it at its bottom edge, and min() keeps short images from moving at all.
+   On touch screens, and when the user prefers reduced motion, there is no
+   animation: the frame scrolls normally instead. */
+.nurkin-page .nurkin-walk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+}
+
+.nurkin-page .nurkin-walk-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nurkin-page .nurkin-walk-frame {
+  box-sizing: border-box;
+  height: 380px;
+  overflow: hidden;
+  border: 4px solid #2FA2A5;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  margin-bottom: 1.25rem;
+}
+
+.nurkin-page .nurkin-walk-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  transform: translateY(0);
+  /* Back to the top fairly quickly when the mouse leaves */
+  transition: transform 0.8s ease-out;
+}
+
+.nurkin-page .nurkin-walk-frame:hover img,
+.nurkin-page .nurkin-walk-frame:focus-visible img {
+  transform: translateY(min(0px, calc(-100% + 372px)));
+  /* Slow scroll down */
+  transition: transform 6s linear;
+}
+
+/* Visible keyboard focus: a navy ring outside the frame (light green in
+   dark mode, where navy would not show on the dark card) */
+.nurkin-page .nurkin-walk-frame:focus-visible {
+  outline: 3px solid #224467;
+  outline-offset: 3px;
+}
+
+body.dark .nurkin-page .nurkin-walk-frame:focus-visible,
+.nurkin-page.dark .nurkin-walk-frame:focus-visible {
+  outline-color: #34d399;
+}
+
+/* Touch screens: scroll with a finger, no animation */
+@media (hover: none) {
+  .nurkin-page .nurkin-walk-frame {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nurkin-page .nurkin-walk-frame img,
+  .nurkin-page .nurkin-walk-frame:hover img,
+  .nurkin-page .nurkin-walk-frame:focus-visible img {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Reduced motion: no animation, normal scrolling inside the frame */
+@media (prefers-reduced-motion: reduce) {
+  .nurkin-page .nurkin-walk-frame {
+    overflow-y: auto;
+  }
+
+  .nurkin-page .nurkin-walk-frame img,
+  .nurkin-page .nurkin-walk-frame:hover img,
+  .nurkin-page .nurkin-walk-frame:focus-visible img {
+    transform: none;
+    transition: none;
+  }
+}
+
+.nurkin-page .nurkin-walk-card h3 {
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+  color: var(--project-text-primary);
+}
+
+.nurkin-page .nurkin-walk-card p {
+  line-height: 1.6;
+  margin: 0;
+  color: var(--project-text-secondary);
+}
+
+@media (max-width: 768px) {
+  .nurkin-page .nurkin-walk-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ==================== TWO VIEWS CARDS ====================
+   Brand green with white text (5.48:1) in light and dark mode */
+.nurkin-page.project-page > .project-container .project-feature-card.nurkin-view-card {
+  background: #047857;
+  border-color: #047857;
+  color: #ffffff;
+}
+
+.nurkin-page.project-page > .project-container .project-feature-card.nurkin-view-card h4,
+.nurkin-page.project-page > .project-container .project-feature-card.nurkin-view-card p {
+  color: #ffffff;
+}
+
+/* ==================== BUTTONS ====================
+   Logo colours, in the hero, the Two Views section and
+   "Ready to Explore?". Live Demo is logo yellow #E4A436 with navy #1A3552 text
+   (5.77:1; hover #D9962A, 4.98:1). White text contrast: teal #1F7A7D
+   5.1:1, orange #C2410C 5.2:1; their hover shades are darker still.
+   Only colours change: size, shape and borders stay as they were (the
+   border takes the button colour where there is one). The body.dark and
+   .dark lines lift these above the dark-mode border rule. */
+body .nurkin-page.project-page a.project-btn.nurkin-btn-demo,
+body.dark .nurkin-page.project-page a.project-btn.nurkin-btn-demo,
+body .nurkin-page.project-page.dark a.project-btn.nurkin-btn-demo {
+  background: #E4A436;
+  border-color: #E4A436;
+  color: #1A3552;
+}
+
+body .nurkin-page.project-page a.project-btn.nurkin-btn-demo:hover,
+body.dark .nurkin-page.project-page a.project-btn.nurkin-btn-demo:hover,
+body .nurkin-page.project-page.dark a.project-btn.nurkin-btn-demo:hover {
+  background: #D9962A;
+  border-color: #D9962A;
+}
+
+body .nurkin-page.project-page a.project-btn.nurkin-btn-github,
+body.dark .nurkin-page.project-page a.project-btn.nurkin-btn-github,
+body .nurkin-page.project-page.dark a.project-btn.nurkin-btn-github {
+  background: #1F7A7D;
+  border-color: #1F7A7D;
+  color: #ffffff;
+}
+
+body .nurkin-page.project-page a.project-btn.nurkin-btn-github:hover,
+body.dark .nurkin-page.project-page a.project-btn.nurkin-btn-github:hover,
+body .nurkin-page.project-page.dark a.project-btn.nurkin-btn-github:hover {
+  background: #186265;
+  border-color: #186265;
+}
+
+body .nurkin-page.project-page a.project-btn.nurkin-btn-case,
+body.dark .nurkin-page.project-page a.project-btn.nurkin-btn-case,
+body .nurkin-page.project-page.dark a.project-btn.nurkin-btn-case {
+  background: #C2410C;
+  border-color: #C2410C;
+  color: #ffffff;
+}
+
+body .nurkin-page.project-page a.project-btn.nurkin-btn-case:hover,
+body.dark .nurkin-page.project-page a.project-btn.nurkin-btn-case:hover,
+body .nurkin-page.project-page.dark a.project-btn.nurkin-btn-case:hover {
+  background: #9a3412;
+  border-color: #9a3412;
+}
+
+/* ==================== HOW IT WORKS CARDS ====================
+   White cards (the page's dark card colour in dark mode) with the page's
+   normal text colours, a light border and soft shadow like the other white
+   cards, and a 4px top border in the logo colours, in order: navy, dark
+   teal, dark orange, logo yellow (#E4A436, sampled from public/logo.png).
+   The step number sits in a filled circle of the same colour: white on
+   navy (10.0:1), teal (5.1:1) and orange (5.2:1), dark navy #1A3552 on
+   yellow (5.77:1). The selectors name .project-page as well, so they win
+   over the earlier light/dark card rules. */
+.nurkin-page.project-page > .project-container .project-feature-card:not(.nurkin-view-card):nth-child(4n + 1) {
+  --step-color: #224467;
+  --step-text: #ffffff;
+}
+
+.nurkin-page.project-page > .project-container .project-feature-card:not(.nurkin-view-card):nth-child(4n + 2) {
+  --step-color: #1F7A7D;
+  --step-text: #ffffff;
+}
+
+.nurkin-page.project-page > .project-container .project-feature-card:not(.nurkin-view-card):nth-child(4n + 3) {
+  --step-color: #C2410C;
+  --step-text: #ffffff;
+}
+
+.nurkin-page.project-page > .project-container .project-feature-card:not(.nurkin-view-card):nth-child(4n + 4) {
+  --step-color: #E4A436;
+  --step-text: #1A3552;
+}
+
+.nurkin-page.project-page > .project-container .project-feature-card:not(.nurkin-view-card) {
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
+  border-top: 4px solid var(--step-color);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  color: var(--project-text-primary);
+}
+
+body.dark .nurkin-page.project-page > .project-container .project-feature-card:not(.nurkin-view-card),
+.nurkin-page.project-page.dark > .project-container .project-feature-card:not(.nurkin-view-card) {
+  background: var(--project-card-bg);
+  border-color: #2c3a4f;
+  border-top-color: var(--step-color);
+}
+
+.nurkin-page.project-page > .project-container .project-feature-card:not(.nurkin-view-card) h4 {
+  color: var(--project-text-primary);
+}
+
+.nurkin-page.project-page > .project-container .project-feature-card:not(.nurkin-view-card) p {
+  color: var(--project-text-secondary);
+}
+
+/* The step number in a filled circle */
+.nurkin-page.project-page > .project-container .project-feature-card:not(.nurkin-view-card) h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--step-color);
+  color: var(--step-text);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* Built With tags, which were near-black in light mode, are navy */
+body:not(.dark) .nurkin-page.project-page:not(.dark) > .project-container .project-tech-item {
+  background: #224467;
+  border-color: #224467;
+  color: #ffffff;
+}

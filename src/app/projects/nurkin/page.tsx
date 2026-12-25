@@ -30,45 +30,81 @@ export default function NurKinProject() {
   const screenshots = [
     {
       src: '/nurkin/login.png',
-      title: 'Sign-In',
-      description: 'Sign-in uses email and password through NextAuth.js, with passwords stored as bcrypt hashes. The login form includes validation and clear error feedback for invalid credentials. Visitors can sign in with a demo account to try every feature.',
-      tag: 'Security',
+      title: 'Sign In',
+      alt: 'NurKin sign-in screen with email and password fields and two demo account options',
+      description: 'Sign in with email and password, or use one of two demo accounts: a parent who manages the record, and a caregiver who only sees what the parent has shared. Google sign-in and account creation are designed flows; in the demo they explain that they are not available.',
     },
     {
       src: '/nurkin/dashboard.png',
       title: 'Health Dashboard',
-      description: 'The central dashboard provides a quick overview of active medications, care team size, upcoming appointments, and active therapy goals. All key information is visible at a glance, and the totals update on screen as you add items. The dashboard is filled with sample data.',
-      tag: 'Dashboard',
+      alt: 'NurKin health dashboard with the emergency card, summary counts, next appointment, open tasks and recent changes',
+      description: 'One screen shows what needs attention: medications, care team, upcoming appointments and therapy goals, plus the next appointment, open tasks and recent changes. The emergency card sits at the top, one tap away.',
     },
     {
-      src: '/nurkin/add-medication.png',
-      title: 'Medication Tracking',
-      description: 'Easily add and manage medications with dosage, frequency, and purpose. The modal form captures all necessary details and updates the medication list instantly without a page reload.',
-      tag: 'Medications',
+      src: '/nurkin/emergency.png',
+      title: 'Emergency Info',
+      alt: 'Emergency info screen listing diagnoses, allergies, medications, the emergency plan and contacts with Call buttons',
+      description: 'Everything a caregiver or paramedic needs in one place: diagnoses, allergies, current medications, the care card number, the doctor\'s emergency plan, and contacts in the order to call, each with a Call button.',
     },
     {
-      src: '/nurkin/appointment.png',
-      title: 'Appointment Scheduler',
-      description: 'Schedule upcoming appointments with healthcare providers. The form captures appointment type, provider name, date, and time, and is designed to help families stay organized and never miss a visit.',
-      tag: 'Scheduling',
+      src: '/nurkin/emergency-full-screen.png',
+      title: 'Full Screen for Paramedics',
+      alt: 'High-contrast full-screen emergency view with large text and a reminder to call 911 first',
+      description: 'A high-contrast, large-text view of the essentials, made to be read at a glance in a stressful moment. It reminds the reader to call 911 first.',
     },
     {
-      src: '/nurkin/update-goals.png',
-      title: 'Therapy Goal Progress',
-      description: 'Track progress on therapy goals with interactive sliders. Each goal has a target percentage, and caregivers can update the current level. Progress bars update instantly to show how close each goal is to its target.',
-      tag: 'Progress Tracking',
+      src: '/nurkin/records.png',
+      title: 'Records',
+      alt: 'Records screen listing the child\'s profile, medications, therapy goals, school and daycare, routines and emergency plan',
+      description: 'All of the child\'s information in one list: profile, medications, therapy goals, school and daycare, routines and the emergency plan.',
+    },
+    {
+      src: '/nurkin/medications.png',
+      title: 'Medications with Undo',
+      alt: 'Medications screen with current and past medications and a confirmation message with an Undo button',
+      description: 'Edit a dose or stop a medication, while past medications stay on record. Every change shows a confirmation with an Undo button, so mistakes are easy to reverse.',
+    },
+    {
+      src: '/nurkin/therapy-goals.png',
+      title: 'Therapy Goals',
+      alt: 'Therapy goals with progress bars showing current progress and the therapist\'s target',
+      description: 'Each goal shows current progress and the therapist\'s target on the same bar, so families can see at a glance how close each goal is.',
+    },
+    {
+      src: '/nurkin/calendar.png',
+      title: 'Calendar',
+      alt: 'Month calendar highlighting today and appointment days, with upcoming and past appointments below',
+      description: 'A month view highlights today and appointment days, with upcoming and past appointments below. New appointments can include a location and a reminder.',
     },
     {
       src: '/nurkin/care-team.png',
-      title: 'Care Team Directory',
-      description: 'Keep a directory of the healthcare providers involved in a child\'s care. Add doctors, therapists, and specialists with their names and roles.',
-      tag: 'Care Team',
+      title: 'Care Team',
+      alt: 'Care team screen with emergency contacts, doctors, therapists and caregivers, each with a Call button',
+      description: 'Emergency contacts in order, doctors and therapists, and daily caregivers, each with a Call button.',
     },
     {
-      src: '/nurkin/edit-profile.png',
-      title: 'Child Profile Management',
-      description: 'View and edit the child\'s profile, including name, birth date, blood type, allergies, and diagnoses. All fields are editable through a comprehensive modal form that updates instantly.',
-      tag: 'Profile',
+      src: '/nurkin/who-can-see-what.png',
+      title: 'Who Can See What',
+      alt: 'Sharing settings showing which parts of the record each person can see',
+      description: 'Parents decide which parts of the record each person can see, such as emergency info, routines or schedule, and can change it at any time.',
+    },
+    {
+      src: '/nurkin/invite.png',
+      title: 'Invite Someone',
+      alt: 'Invite form for a caregiver, educator or doctor with choices for what they can see',
+      description: 'Invite a caregiver, educator or doctor and choose exactly what they can see before they join. In the demo, no email is sent.',
+    },
+    {
+      src: '/nurkin/caregiver-home.png',
+      title: 'Caregiver View',
+      alt: 'Caregiver home screen with today\'s schedule, the emergency card and shared sections',
+      description: 'A caregiver signs in to a simpler home: today\'s schedule, the emergency card, and only the parts the parent shared. Sections that are not shared are clearly marked.',
+    },
+    {
+      src: '/nurkin/routines.png',
+      title: 'Routines and What Helps',
+      alt: 'Routines screen with the daily routine, what helps and what to avoid',
+      description: 'The daily routine, what helps and what to avoid, so a new caregiver or educator can support the child the way the family does.',
     },
   ]
 
@@ -91,7 +127,7 @@ export default function NurKinProject() {
               href="https://nurkin.mahsa.website"
               target="_blank"
               rel="noopener noreferrer"
-              className="project-btn project-btn-primary"
+              className="project-btn project-btn-primary nurkin-btn-demo"
             >
               Live Demo
             </a>
@@ -99,7 +135,7 @@ export default function NurKinProject() {
               href="https://github.com/mahsakhakpour/nurkin"
               target="_blank"
               rel="noopener noreferrer"
-              className="project-btn project-btn-dark"
+              className="project-btn project-btn-dark nurkin-btn-github"
             >
               Source Code
             </a>
@@ -107,7 +143,7 @@ export default function NurKinProject() {
               href="/nurkin/NurKin-UX-Case-Study.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="project-btn project-btn-primary"
+              className="project-btn project-btn-primary nurkin-btn-case"
               aria-label="Case Study (PDF, opens in a new tab)"
             >
               Case Study
@@ -118,38 +154,79 @@ export default function NurKinProject() {
 
       <div className="project-container">
         <section>
+          <h2 className="project-section-title">Two Views, <span>One Record</span></h2>
+          <p className="nurkin-intro">
+            Parents manage the full record. Caregivers see only what parents choose to share. Try both views in the live demo.
+          </p>
+          <div className="project-features nurkin-two-col">
+            <div className="project-feature-card nurkin-view-card">
+              <h4>Parent</h4>
+              <p>parent@example.com<br />NurKinDemo2026</p>
+              <p>Full record, sharing and invites</p>
+            </div>
+            <div className="project-feature-card nurkin-view-card">
+              <h4>Caregiver</h4>
+              <p>caregiver@example.com<br />NurKinDemo2026</p>
+              <p>Routines, schedule and emergency info</p>
+            </div>
+          </div>
+          <div className="project-links nurkin-demo-actions">
+            <div className="project-buttons">
+              <a
+                href="https://nurkin.mahsa.website"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-btn project-btn-primary nurkin-btn-demo"
+              >
+                Try the Live Demo
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section>
           <h2 className="project-section-title">Project <span>Walkthrough</span></h2>
-          {screenshots.map((screenshot, index) => (
-            <div key={index} className={`project-screenshot-item ${index % 2 === 1 ? 'reverse' : ''}`}>
-              <div className="project-screenshot-image">
-                <img src={screenshot.src} alt={screenshot.title} />
-              </div>
-              <div className="project-screenshot-content">
+          <div className="nurkin-walk-grid">
+            {screenshots.map((screenshot, index) => (
+              <article key={index} className="nurkin-walk-card">
+                {/* Focusable so keyboard users can scroll through the screenshot too */}
+                <div
+                  className="nurkin-walk-frame"
+                  tabIndex={0}
+                  role="group"
+                  aria-label={`${screenshot.title} screenshot`}
+                >
+                  <img src={screenshot.src} alt={screenshot.alt} />
+                </div>
                 <h3>{screenshot.title}</h3>
                 <p>{screenshot.description}</p>
-                <span className="project-tag">{screenshot.tag}</span>
-              </div>
-            </div>
-          ))}
+              </article>
+            ))}
+          </div>
         </section>
 
         <section>
           <h2 className="project-section-title">How It <span>Works</span></h2>
-          <div className="project-features">
+          <div className="project-features nurkin-two-col">
             <div className="project-feature-card">
               <h3>1</h3>
               <h4>Sign In</h4>
-              <p>Sign in with email and password. Visitors can use the demo account to try every feature.</p>
+              <p>Sign in with a demo account, as a parent or as a caregiver.</p>
             </div>
             <div className="project-feature-card">
               <h3>2</h3>
-              <h4>Manage Health Records</h4>
-              <p>Add medications, schedule appointments, track therapy goals, and update the child's profile from a single dashboard interface.</p>
+              <h4>Manage the Record</h4>
+              <p>Add medications, appointments, goals and care team members from the dashboard.</p>
             </div>
             <div className="project-feature-card">
               <h3>3</h3>
-              <h4>Monitor Progress</h4>
-              <p>Progress bars and stats update on screen as soon as a form is submitted, so changes are easy to see at a glance.</p>
+              <h4>Share Only What's Needed</h4>
+              <p>Choose what each person can see, and invite them.</p>
+            </div>
+            <div className="project-feature-card">
+              <h3>4</h3>
+              <h4>Caregivers Get Their Own View</h4>
+              <p>Caregivers see a focused view with routines, schedule and the emergency card.</p>
             </div>
           </div>
         </section>
@@ -172,7 +249,7 @@ export default function NurKinProject() {
                 href="https://nurkin.mahsa.website"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="project-btn project-btn-primary"
+                className="project-btn project-btn-primary nurkin-btn-demo"
               >
                 Live Demo
               </a>
@@ -180,7 +257,7 @@ export default function NurKinProject() {
                 href="https://github.com/mahsakhakpour/nurkin"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="project-btn project-btn-dark"
+                className="project-btn project-btn-dark nurkin-btn-github"
               >
                 Source Code
               </a>
@@ -188,7 +265,7 @@ export default function NurKinProject() {
                 href="/nurkin/NurKin-UX-Case-Study.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="project-btn project-btn-primary"
+                className="project-btn project-btn-primary nurkin-btn-case"
                 aria-label="Case Study (PDF, opens in a new tab)"
               >
                 Case Study
