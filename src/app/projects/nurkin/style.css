@@ -928,3 +928,11 @@ body:not(.dark) .nurkin-page.project-page:not(.dark) > .project-container .proje
   border-color: #224467;
   color: #ffffff;
 }
+
+/* Section titles on phones: 1.3rem (20.8px), the same as the InteriYOUR
+   page (2rem and 1.5rem at the wider sizes already match). */
+@media (max-width: 480px) {
+  .nurkin-page .project-section-title {
+    font-size: 1.3rem;
+  }
+}

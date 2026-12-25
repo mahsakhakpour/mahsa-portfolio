@@ -908,3 +908,11 @@ body .kanbas-page.project-page.dark > .project-container .project-feature-card.k
     gap: 2rem;
   }
 }
+
+/* Section titles on phones: 1.3rem (20.8px), the same as the InteriYOUR
+   page (2rem and 1.5rem at the wider sizes already match). */
+@media (max-width: 480px) {
+  .kanbas-page .project-section-title {
+    font-size: 1.3rem;
+  }
+}

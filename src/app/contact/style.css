@@ -381,3 +381,114 @@ body.dark .contact-page .contact-form input::placeholder,
 body.dark .contact-page .contact-form textarea::placeholder {
   color: #cbd5e1;
 }
+
+/* LinkedIn and GitHub buttons in the logo colours, as on the About page.
+   Size, shape and border stay; the border takes the button colour in both
+   modes. Hover is a slightly darker shade (plus the shared hover shadow).
+   LinkedIn: dark orange #C2410C, white 5.2:1; hover #9A3412, 7.3:1.
+   GitHub: navy #224467, white 10.0:1; hover #1A3552, 12.5:1. */
+.contact-page .contact-links a.contact-btn-linkedin {
+  background: #C2410C;
+  border-color: #C2410C;
+  color: #ffffff;
+}
+
+.contact-page .contact-links a.contact-btn-linkedin:hover {
+  background: #9A3412;
+  border-color: #9A3412;
+}
+
+.contact-page .contact-links a.contact-btn-github {
+  background: #224467;
+  border-color: #224467;
+  color: #ffffff;
+}
+
+.contact-page .contact-links a.contact-btn-github:hover {
+  background: #1A3552;
+  border-color: #1A3552;
+}
+
+/* Send Message: logo yellow #E4A436 with dark navy #1A3552 text (5.77:1),
+   like the other yellow buttons; hover #D9962A (4.98:1). Size and shape
+   stay. The disabled "Sending..." state keeps its 0.7 opacity. */
+.contact-page .contact-form button {
+  background: #E4A436;
+  color: #1A3552;
+}
+
+.contact-page .contact-form button:hover:not(:disabled) {
+  background: #D9962A;
+}
+
+/* ==================== TEXT MATCHES "ABOUT ME" ====================
+   The "Get in Touch" heading and the paragraph text (including the Email
+   and Location lines) use the same styles as the About Me section on the
+   home page (.about-text in src/app/style.css): heading weight 700,
+   normal letter spacing, 1.2rem below it, with the same 60 x 4px green
+   underline; text 1.15rem, line height 1.8, in var(--text-light), which is
+   black in light mode (21:1 on the white card) and white in dark mode
+   (14.6:1 on the #1e293b card); 1rem text on phones (480px and below).
+   Heading size: the InteriYOUR section titles (2rem; 1.5rem at 768px and
+   below; 1.3rem at 480px and below). Spacing between paragraphs is
+   unchanged. */
+.contact-page .contact-info h2 {
+  font-size: 2rem;
+  margin-bottom: 1.2rem;
+  letter-spacing: normal;
+}
+
+.contact-page .contact-info h2::after {
+  width: 60px;
+  height: 4px;
+}
+
+.contact-page .contact-info p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+.contact-page .contact-info p,
+.contact-page .contact-info p strong,
+body.dark .contact-page .contact-info p,
+body.dark .contact-page .contact-info p strong {
+  color: var(--text-light);
+}
+
+@media (max-width: 768px) {
+  .contact-page .contact-info h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-page .contact-info h2 {
+    font-size: 1.3rem;
+  }
+
+  .contact-page .contact-info p {
+    font-size: 1rem;
+  }
+}
+
+/* The two boxes (Get in Touch and the form) line up with the header box
+   above them: the row is exactly as wide as the header, min(1152px,
+   100vw - 48px), or 100vw - 24px at 768px and below, and centred the same
+   way, with no side padding. The vertical padding and the gap between the
+   boxes are unchanged. */
+.contact-page > .contact-container {
+  --cc-w: min(1152px, calc(100vw - 48px));
+  box-sizing: border-box;
+  width: var(--cc-w);
+  max-width: none;
+  margin-left: calc(50% - var(--cc-w) / 2);
+  margin-right: calc(50% - var(--cc-w) / 2);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media (max-width: 768px) {
+  .contact-page > .contact-container {
+    --cc-w: calc(100vw - 24px);
+  }
+}

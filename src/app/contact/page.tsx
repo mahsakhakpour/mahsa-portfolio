@@ -58,8 +58,8 @@ export default function ContactPage() {
             <p><strong>Email:</strong> mahsa54@gmail.com</p>
             <p><strong>Location:</strong> Vancouver, BC</p>
             <div className="contact-links">
-              <a href="https://www.linkedin.com/in/mahsa-khakpour/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href="https://github.com/mahsakhakpour" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/mahsa-khakpour/" target="_blank" rel="noopener noreferrer" className="contact-btn-linkedin">LinkedIn</a>
+              <a href="https://github.com/mahsakhakpour" target="_blank" rel="noopener noreferrer" className="contact-btn-github">GitHub</a>
             </div>
           </div>
 

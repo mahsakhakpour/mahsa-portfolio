@@ -639,7 +639,7 @@ body.dark .cta-button {
    shade of each colour (plus the shared hover shadow).
    Send Email: logo yellow #E4A436, navy #1A3552 text 5.77:1; hover #D9962A, 4.98:1.
    LinkedIn: dark orange #C2410C, white 5.2:1; hover #9A3412, 7.3:1.
-   GitHub: dark teal #1F7A7D, white 5.1:1; hover #186265, 7.1:1. */
+   GitHub: navy #224467, white 10.0:1; hover #1A3552, 12.5:1. */
 .contact-links a.cta-button.cta-email {
   background: #E4A436;
   color: #1A3552;
@@ -659,12 +659,12 @@ body.dark .cta-button {
 }
 
 .contact-links a.cta-button.cta-github {
-  background: #1F7A7D;
+  background: #224467;
   color: #ffffff;
 }
 
 .contact-links a.cta-button.cta-github:hover {
-  background: #186265;
+  background: #1A3552;
 }
 
 /* ==================== CHAT STYLES - WIDER WITH VISIBLE BUTTONS ==================== */
@@ -1466,4 +1466,101 @@ html body :is(.hero.page-hero, .projects-page > .page-hero, .contact-page > .pag
 .summary h2::after {
   left: 15px;
   transform: none;
+}
+
+/* ==================== WHAT I DO CARDS (About page) ====================
+   The cards keep their size, padding, spacing and layout from before. The
+   only additions: a 4px top bar cycling navy, dark teal, dark orange, logo
+   yellow, and the icon in the same colour (same shape and size as before).
+   The bar is the card's own 1px top border in the colour plus a 3px strip
+   drawn just inside it, so the card's size does not change. */
+.offer .offer-card:nth-child(4n + 1) {
+  --card-color: #224467;
+}
+
+.offer .offer-card:nth-child(4n + 2) {
+  --card-color: #1F7A7D;
+}
+
+.offer .offer-card:nth-child(4n + 3) {
+  --card-color: #C2410C;
+}
+
+.offer .offer-card:nth-child(4n + 4) {
+  --card-color: #E4A436;
+}
+
+.offer .offer-card {
+  position: relative;
+  overflow: hidden;
+  border-top-color: var(--card-color);
+}
+
+.offer .offer-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--card-color);
+  pointer-events: none;
+}
+
+.offer .offer-card .offer-icon {
+  color: var(--card-color);
+}
+
+/* Icon colours with at least 3:1 against their card. The top bars keep
+   the logo colours above; only the icons change.
+   Light mode: the yellow icon is a darker yellow #B57D1C (3.6:1 on white;
+   navy 10.0:1, teal 5.1:1 and orange 5.2:1 already pass).
+   Dark mode, on #1e293b: lighter navy #7A9CC6 (5.2:1), teal #4FB3B6
+   (5.9:1) and orange #F07A45 (5.3:1); yellow already passes (6.7:1). */
+body:not(.dark) .offer .offer-card:nth-child(4n + 4) .offer-icon {
+  color: #B57D1C;
+}
+
+body.dark .offer .offer-card:nth-child(4n + 1) .offer-icon {
+  color: #7A9CC6;
+}
+
+body.dark .offer .offer-card:nth-child(4n + 2) .offer-icon {
+  color: #4FB3B6;
+}
+
+body.dark .offer .offer-card:nth-child(4n + 3) .offer-icon {
+  color: #F07A45;
+}
+
+/* Home page, dark mode only: the About Me and Contact sections use the page
+   background instead of their own lighter box, so only one background
+   colour shows. Light mode is unchanged. */
+body.dark .about,
+body.dark .contact {
+  background: transparent;
+}
+
+/* Home page section titles (About Me, Design Philosophy, How I Work,
+   What I Do, Contact).
+   Section titles: the same as the InteriYOUR page (Inter, weight 700, the
+   heading green #0b825b in light mode and #10b981 in dark mode): 2rem
+   (32px), 1.5rem (24px) at 768px and below, 1.3rem (20.8px) at 480px and
+   below. */
+body :is(.about-text, .summary, .offer, .contact) h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--heading-green);
+}
+
+@media (max-width: 768px) {
+  body :is(.about-text, .summary, .offer, .contact) h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body :is(.about-text, .summary, .offer, .contact) h2 {
+    font-size: 1.3rem;
+  }
 }

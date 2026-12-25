@@ -32,7 +32,7 @@ export default function HomePage() {
         {/* About */}
         <section className="about">
           <div className="about-content">
-            <img src="/Mahsa.png" alt="Mahsa Khakpour" className="about-photo" />
+            <img src="/mahsa-profile.jpg" alt="Portrait of Mahsa Khakpour, smiling, with shoulder-length dark hair" className="about-photo" />
 
             <div className="about-text">
               <h2>About <span>Me</span></h2>
