@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Account</title>
+<style>body{visibility:hidden}</style>
+<script src="runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#8A1C1C}a:hover{color:#6A1212}
+</style>
+</helmet>
+<div style="width: 760px; height: 390px; display: flex; overflow: hidden; background: #FFFFFF; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #231C1C">
+<div style="width: 676px; flex-shrink: 0; display: flex; flex-direction: column">
+<dc-import name="TopBar" title="Account" back="Welcome.html" hint-size="100%,56px"></dc-import>
+<div style="flex: 1; min-height: 0; box-sizing: border-box; padding: 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="flex: 1; display: flex; gap: 24px; align-items: center">
+<div style="width: 180px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<div style="width: 110px; height: 110px; flex-shrink: 0; border-radius: 50%; border: 5px solid #8A1C1C; padding: 3px; background: #FFFFFF; box-sizing: border-box"><img src="assets/iy-mia.jpg" alt="Mia Lee" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block"></div>
+<span style="font-size: 16px; font-weight: 800; text-transform: uppercase; color: #8A1C1C; text-align: center">Mia Lee</span>
+<a href="Account.html" style="height: 44px; padding: 0 20px; box-sizing: border-box; border: 2px solid #8A1C1C; background: #FFFFFF; color: #8A1C1C; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; display: flex; align-items: center; justify-content: center; height: 38px; font-size: 11px">Change photo</a>
+</div>
+<div style="flex: 1; border: 2px solid #E3D9D6">
+<div style="height: 46px; border-bottom: 1px solid #E3D9D6; display: flex; align-items: center; gap: 12px; padding: 0 6px 0 16px"><span style="width: 100px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #8A1C1C">Name</span><span style="flex: 1; font-size: 14px">Mia Lee</span><a href="Account.html" style="height: 40px; padding: 0 12px; display: flex; align-items: center; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none">Edit</a></div>
+<div style="height: 46px; border-bottom: 1px solid #E3D9D6; display: flex; align-items: center; gap: 12px; padding: 0 6px 0 16px"><span style="width: 100px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #8A1C1C">Email</span><span style="flex: 1; font-size: 14px">mia@example.com</span><a href="Account.html" style="height: 40px; padding: 0 12px; display: flex; align-items: center; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none">Edit</a></div>
+<div style="height: 46px; border-bottom: 1px solid #E3D9D6; display: flex; align-items: center; gap: 12px; padding: 0 6px 0 16px"><span style="width: 100px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #8A1C1C">Password</span><span style="flex: 1; font-size: 14px">••••••••</span><a href="Account.html" style="height: 40px; padding: 0 12px; display: flex; align-items: center; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none">Edit</a></div>
+<div style="height: 46px; border-bottom: 1px solid #E3D9D6; display: flex; align-items: center; gap: 12px; padding: 0 6px 0 16px"><span style="width: 100px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #8A1C1C">Payment</span><span style="flex: 1; font-size: 14px">Visa ending in 1234</span><a href="Account.html" style="height: 40px; padding: 0 12px; display: flex; align-items: center; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none">Edit</a></div>
+<div style="height: 46px; display: flex; align-items: center; gap: 12px; padding: 0 6px 0 16px"><span style="width: 100px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #8A1C1C">Address</span><span style="flex: 1; font-size: 14px">[YOUR ADDRESS]</span><a href="Account.html" style="height: 40px; padding: 0 12px; display: flex; align-items: center; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none">Edit</a></div>
+</div>
+</div>
+</div>
+</div>
+<dc-import name="Rail" hint-size="84px,390px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":390}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

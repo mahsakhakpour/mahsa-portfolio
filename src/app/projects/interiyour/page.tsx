@@ -15,12 +15,12 @@ type CaseStudyImage = {
 
 const caseStudyImages: CaseStudyImage[] = [
   {
-    src: '/interiYour/interiyour-persona-harold.jpg',
-    width: 1562,
-    height: 1362,
-    alt: 'Persona page for Harold Hammington, a 45-year-old office manager and homeowner, listing his characteristics, pain points such as needing storage without clutter, and needs such as easy-to-use technology.',
+    src: '/interiYour/interiyour-persona-simon.jpg',
+    width: 1445,
+    height: 1870,
+    alt: 'Persona page for Simon Pereira, a 48-year-old network administrator, listing his characteristics, pain points such as wanting a unique space that matches exactly what he has in mind, and needs such as a big, private home office.',
     title: 'Persona',
-    text: 'One of four personas built from user interviews and surveys. Harold, an office manager and homeowner, wants a polished, high-end space with plenty of storage, and many options without clutter. This shaped a core goal: offer lots of choice while keeping the app easy to use.',
+    text: 'One of four personas built from user interviews and surveys. Simon, a network administrator who sometimes works from home, wants a stylish, private home office and knows exactly what he wants. This shaped a core goal: give users precise control over every choice.',
   },
   {
     src: '/interiYour/interiyour-user-flows.jpg',
@@ -47,14 +47,6 @@ const caseStudyImages: CaseStudyImage[] = [
     text: 'Followed users across six stages, style, photo, space, design, purchase and delivery, noting what they think, do and feel at each step. Taking the photo felt neutral, and testing showed that naming and saving a space was the hardest step, so later iterations simplified the saving flow.',
   },
   {
-    src: '/interiYour/interiyour-wireframe-sketches.jpg',
-    width: 1500,
-    height: 1250,
-    alt: 'Hand-drawn wireframe sketches of the home screen, the profile menu and landscape room views with shopping cart, wish list and camera controls.',
-    title: 'Wireframe Sketches',
-    text: 'Early hand sketches explored the home screen, the profile menu and the landscape room view, with the shopping cart and wish list always within reach.',
-  },
-  {
     src: '/interiYour/interiyour-wireframes-iteration-5.jpg',
     width: 1500,
     height: 1134,
@@ -64,25 +56,25 @@ const caseStudyImages: CaseStudyImage[] = [
   },
   {
     src: '/interiYour/interiyour-final-prototype-1.jpg',
-    width: 1313,
-    height: 1224,
-    alt: 'Final prototype splash screen with the InteriYOUR Design logo, next to a profile screen with an avatar and Styles, Spaces, Account and Logout buttons.',
+    width: 3000,
+    height: 811,
+    alt: 'Final prototype splash screen with the InteriYOUR Design logo, next to the profile screen for Mia Lee with buttons for capturing a new space, saved spaces, styles, account and logout.',
     title: 'Final Prototype: Profile',
-    text: 'The splash screen and the user profile, with quick access to styles, saved spaces and account settings.',
+    text: 'The splash screen and the user profile, with quick access to a new capture, saved spaces, styles and account settings.',
   },
   {
     src: '/interiYour/interiyour-final-prototype-2.jpg',
-    width: 1600,
-    height: 826,
-    alt: 'Final prototype living room view with question-mark markers on the furniture, an armchair detail showing price, delivery, wish list and cart options, and the open side menu.',
+    width: 3000,
+    height: 811,
+    alt: 'Final prototype living room photo with question-mark markers on the furniture, next to a large pop-up showing a grey armchair, its old and new price, and add-to-cart and wish list buttons.',
     title: 'Final Prototype: Shopping in the Room',
-    text: 'Tapping a marker on any item shows its price, delivery and wish list options, without leaving the room view.',
+    text: 'Hover over any item to see a large photo, its sale price and delivery, then add it to the cart or wish list without leaving the room view.',
   },
   {
     src: '/interiYour/interiyour-final-prototype-3.jpg',
-    width: 1600,
-    height: 839,
-    alt: 'Final prototype kitchen screens for saving a space by name, scrolling around the panoramic view, and switching between saved rooms such as My Kitchen, Foyer and Living Room.',
+    width: 3000,
+    height: 811,
+    alt: "Final prototype screens for saving a captured space by name, the My Kitchen view with scroll arrows, and the room switcher listing Kid's Room, Dad's Den, My Kitchen, Foyer and Living Room.",
     title: 'Final Prototype: Saved Spaces',
     text: 'Users can name each space they capture and switch between saved rooms instantly, so they can redesign several rooms in one place.',
   },
@@ -123,11 +115,21 @@ export default function InteriYOURProject() {
     return () => observer.disconnect();
   }, []);
 
-  // Figma prototype URL - WITHOUT the flow panel
-  const figmaUrl = "https://www.figma.com/proto/nmi051KM3K6MfcTOqCSSQo/interiYOUR?node-id=196-468&p=f&t=WvbdHpBc3OSTWwJT-1&scaling=scale-down&content-scaling=fixed&page-id=45%3A71&starting-point-node-id=196%3A468&hide-ui=1";
-  
-  // Figma embed URL
-  const figmaEmbedUrl = `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(figmaUrl)}`;
+  // Coded prototype: every screen is a fixed 760 x 390 px, so the iframe keeps
+  // that size and is scaled down to fit the phone screen's current width.
+  const PROTOTYPE_WIDTH = 760;
+  const prototypeScreenRef = useRef<HTMLDivElement>(null);
+  const [prototypeScale, setPrototypeScale] = useState(1);
+
+  useEffect(() => {
+    const screen = prototypeScreenRef.current;
+    if (!screen) return;
+    const update = () => setPrototypeScale(screen.clientWidth / PROTOTYPE_WIDTH);
+    update();
+    const resizeObserver = new ResizeObserver(update);
+    resizeObserver.observe(screen);
+    return () => resizeObserver.disconnect();
+  }, []);
 
   return (
     <div className={`project-page interiyour-page ${isDark ? 'dark' : ''}`}>
@@ -135,7 +137,7 @@ export default function InteriYOURProject() {
       <section className="project-hero">
         <div className="project-container">
           <h1>InteriYOUR Design</h1>
-          <p>UX case study for an interior design mobile app. Features user interviews, surveys, personas, wireframes, and a fully interactive Figma prototype.</p>
+          <p>UX case study for an interior design mobile app. Features user interviews, surveys, personas, wireframes, and a clickable coded prototype.</p>
           <a
             href="/interiYour/InteriYOUR-Design_UX-Case-Study.pdf"
             target="_blank"
@@ -169,34 +171,31 @@ export default function InteriYOURProject() {
 
         {/* Team & Role */}
         <section className="interiyour-card">
-          <h2 className="project-section-title">Team <span>&amp; Role</span></h2>
+          <h2 className="project-section-title">Team</h2>
           <div className="project-overview">
             <p>
-              <strong>Team:</strong> 2 (UX Designer &amp; Graphic Designer)
-            </p>
-            <br />
-            <p>
-              <strong>My role:</strong> UX research, personas, user journeys, sketches and wireframes. I later independently designed and built the full interactive prototype in Figma.
-            </p>
-            <br />
-            <p>
-              <strong>Collaborator:</strong> Graphic Designer (illustrations and visual design)
+              A two-person project: a UX designer and a graphic designer. The clickable prototype was later rebuilt in code.
             </p>
           </div>
         </section>
 
-        {/* Live Prototype - Figma Embedded */}
+        {/* Live Prototype - coded prototype in a landscape phone frame */}
         <section className="interiyour-card">
           <h2 className="project-section-title">Live <span>Prototype</span></h2>
           <div className="project-iframe-container">
-            <iframe 
-              src={figmaEmbedUrl}
-              className="project-iframe"
-              title="InteriYOUR Design Figma Prototype"
-              width="100%"
-              height="650"
-              allowFullScreen
-            />
+            <div className="iy-phone">
+              <span className="iy-phone-camera" aria-hidden="true" />
+              <div className="iy-phone-screen" ref={prototypeScreenRef}>
+                <iframe
+                  src="/interiYour/InteriYOUR-prototype/index.html"
+                  className="iy-phone-iframe"
+                  title="InteriYOUR clickable prototype"
+                  loading="lazy"
+                  scrolling="no"
+                  style={{ transform: `scale(${prototypeScale})` }}
+                />
+              </div>
+            </div>
           </div>
         </section>
 
@@ -222,7 +221,7 @@ export default function InteriYOURProject() {
             <div className="project-feature-card">
               <h3>4</h3>
               <h4>Final Prototype</h4>
-              <p>Delivered a high-fidelity interactive prototype in Figma with intuitive navigation, clear user flows, and a polished visual design ready for development.</p>
+              <p>Rebuilt the final screens as a coded, clickable prototype with real photos, clear navigation and the missing screens added.</p>
             </div>
           </div>
         </section>
@@ -232,8 +231,11 @@ export default function InteriYOURProject() {
           <h2 className="project-section-title">Case Study <span>Highlights</span></h2>
           {/* Grid of cards like the NurKin walkthrough: image on top, then the text */}
           <div className="iy-cs-grid">
-            {caseStudyImages.map((image) => (
-              <article key={image.src} className="iy-cs-card">
+            {caseStudyImages.map((image) => {
+              // The wide final-prototype screenshots take a full row each
+              const isWide = image.title.startsWith('Final Prototype');
+              return (
+              <article key={image.src} className={isWide ? 'iy-cs-card iy-cs-card--wide' : 'iy-cs-card'}>
                 <button
                   type="button"
                   className="case-study-thumb"
@@ -246,13 +248,14 @@ export default function InteriYOURProject() {
                     width={image.width}
                     height={image.height}
                     loading="lazy"
-                    sizes="(max-width: 768px) calc(100vw - 4rem), 470px"
+                    sizes={isWide ? '(max-width: 768px) calc(100vw - 4rem), 1100px' : '(max-width: 768px) calc(100vw - 4rem), 470px'}
                   />
                 </button>
                 <h3>{image.title}</h3>
                 <p>{image.text}</p>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           <dialog
@@ -313,7 +316,7 @@ export default function InteriYOURProject() {
         <section className="interiyour-card">
           <h2 className="project-section-title">Built <span>With</span></h2>
           <div className="project-tech-stack">
-            {['Figma', 'User Interviews', 'Surveys', 'Personas', 'Wireframes', 'User Flows', 'Journey Maps', 'AR Concept Design', 'UX/UI Design'].map((tech, index) => (
+            {['Figma', 'HTML', 'CSS', 'JavaScript', 'User Interviews', 'Surveys', 'Personas', 'Wireframes', 'User Flows', 'Journey Maps', 'AR Concept Design', 'UX/UI Design'].map((tech, index) => (
               <span key={index} className="project-tech-item">{tech}</span>
             ))}
           </div>

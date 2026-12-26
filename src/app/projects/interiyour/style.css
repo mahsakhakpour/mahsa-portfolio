@@ -653,22 +653,70 @@ body.dark .interiyour-page .project-iframe-container {
   border-radius: 8px;
 }
 
-/* Live Prototype: the embed takes the prototype's own shape. The prototype
-   (a landscape phone frame) is 904 x 436 px, and the Figma link uses
-   scaling=scale-down, which never enlarges it, so the old 650px-tall embed
-   was mostly black. The embed now has the same aspect ratio and is never
-   wider than 904px. Figma still draws its own black margin around the phone
-   inside the embed; that is set in Figma, not here. */
+/* Live Prototype: the coded prototype inside a CSS-only landscape phone.
+   Every prototype screen is a fixed 760 x 390 px, so the screen keeps that
+   aspect ratio and the iframe is scaled to fit it (scale set in page.tsx). */
 .interiyour-page .project-iframe-container {
   max-width: calc(904px + 2 * 16px + 2px); /* prototype + frame padding + border */
   margin: 0 auto;
 }
 
-.interiyour-page .project-iframe {
+.interiyour-page .iy-phone {
+  position: relative;
+  max-width: 900px;
+  margin: 16px;
+  padding: 14px 40px;
+  background: #111418;
+  border-radius: 36px;
+  box-shadow: inset 0 0 0 2px #2a2f36;
+}
+
+.interiyour-page .iy-phone-camera {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: #2b3340;
+  box-shadow: inset 0 0 0 2px #1c222b;
+}
+
+.interiyour-page .iy-phone-screen {
+  position: relative;
   width: 100%;
-  height: auto;
-  aspect-ratio: 904 / 436;
-  border-radius: 8px;
+  aspect-ratio: 760 / 390;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000;
+}
+
+.interiyour-page .iy-phone-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 760px;
+  height: 390px;
+  border: 0;
+  overflow: hidden;
+  transform-origin: top left;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .interiyour-page .iy-phone {
+    margin: 0;
+    padding: 8px 24px;
+    border-radius: 24px;
+  }
+
+  .interiyour-page .iy-phone-camera {
+    left: 9px;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+  }
 }
 
 /* Phones and small tablets: 16px to the window edge, 24px inside cards */
@@ -784,7 +832,7 @@ body.dark .interiyour-page .interiyour-card .project-btn,
 /* ==================== LOGO COLOURS (same styles as the NurKin page) ==================== */
 
 /* Image frames (case-study thumbnails and the Figma prototype): 4px
-   logo-teal border, 12px corners, soft light shadow, no dark padding.
+   project-red (#8A1C1C) border, 12px corners, soft light shadow, no dark padding.
    The prototype frame keeps its width: 904px plus the border. Figma still
    draws its own margin inside the embed. */
 body .interiyour-page.project-page .case-study-thumb,
@@ -795,7 +843,7 @@ body.dark .interiyour-page.project-page .project-iframe-container,
 body .interiyour-page.project-page.dark .project-iframe-container {
   padding: 0;
   background: none;
-  border: 4px solid #2FA2A5;
+  border: 4px solid #8A1C1C; /* InteriYOUR project red */
   border-radius: 12px;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
 }
@@ -1053,6 +1101,36 @@ body .interiyour-page.project-page .interiyour-card .project-screenshot-item:las
 
 .interiyour-page .iy-cs-card .case-study-thumb img {
   display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Two-up items: every frame has the same square shape, so images in a row
+   match. Each image is shown in full (contain, never cropped) on the card's
+   own background colour. */
+body .interiyour-page.project-page .iy-cs-card:not(.iy-cs-card--wide) .case-study-thumb {
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+}
+
+body.dark .interiyour-page.project-page .iy-cs-card:not(.iy-cs-card--wide) .case-study-thumb,
+body .interiyour-page.project-page.dark .iy-cs-card:not(.iy-cs-card--wide) .case-study-thumb {
+  background: #1a2433;
+}
+
+.interiyour-page .iy-cs-card:not(.iy-cs-card--wide) .case-study-thumb img {
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Final prototype screenshots: one per row across the full grid width */
+.interiyour-page .iy-cs-card--wide {
+  grid-column: 1 / -1;
+}
+
+/* Their frames are exactly as wide as the card's content area, with no
+   padding inside, and the image keeps its own shape (never cropped). */
+.interiyour-page .iy-cs-card--wide .case-study-thumb img {
   width: 100%;
   height: auto;
 }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checkout</title>
+<style>body{visibility:hidden}</style>
+<script src="runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#8A1C1C}a:hover{color:#6A1212}
+</style>
+</helmet>
+<div style="width: 760px; height: 390px; display: flex; overflow: hidden; background: #FFFFFF; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #231C1C">
+<div style="width: 676px; flex-shrink: 0; display: flex; flex-direction: column">
+<dc-import name="TopBar" title="Checkout" back="Cart.html" hint-size="100%,56px"></dc-import>
+<div style="flex: 1; min-height: 0; box-sizing: border-box; padding: 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="border: 2px solid #E3D9D6; padding: 12px 8px 12px 14px; display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #8A1C1C">Deliver to</span><span style="font-size: 14px; font-weight: 700">Mia Lee, [YOUR ADDRESS]</span></div>
+<a href="Account.html" style="height: 40px; padding: 0 10px; display: flex; align-items: center; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none">Change</a>
+</div>
+<fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #8A1C1C; padding: 0; margin-bottom: 8px">Payment method</legend>
+<sc-for list="{{ methods }}" as="item" hint-placeholder-count="2">
+<label style="height: 50px; box-sizing: border-box; padding: 0 14px; border: 2px solid {{ item.border }}; display: flex; align-items: center; gap: 12px; cursor: pointer">
+<input type="radio" name="pay" checked="{{ item.checked }}" onChange="{{ item.pick }}" style="width: 18px; height: 18px; accent-color: #8A1C1C; margin: 0">
+<span style="flex: 1; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px">{{ item.label }}</span>
+<span style="font-size: 12px; color: #5E5454">{{ item.note }}</span>
+</label>
+</sc-for>
+</fieldset>
+</div>
+<div style="width: 220px; flex-shrink: 0; border: 2px solid #8A1C1C; display: flex; flex-direction: column">
+<span style="height: 34px; background: #8A1C1C; color: #FFFFFF; display: flex; align-items: center; padding: 0 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px">Order summary</span>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #5E5454"><span>Subtotal</span><span>{{ subtotal }}</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #5E5454"><span>Delivery</span><span>Free</span></div>
+<div style="height: 1px; background: #E3D9D6"></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; text-transform: uppercase"><span>Total</span><span style="color: #8A1C1C">{{ subtotal }}</span></div>
+<a href="Confirmed.html" style="height: 44px; padding: 0 22px; box-sizing: border-box; background: #8A1C1C; color: #FFFFFF; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; display: flex; align-items: center; justify-content: center">Place order</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<dc-import name="Rail" hint-size="84px,390px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":390}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { pay: 'card' };
+}
+renderVals() {
+const list = [
+{ id: 'card', label: 'Credit card', note: 'Visa ending in 1234' },
+{ id: 'paypal', label: 'PayPal', note: 'Log in at the next step' }
+];
+const pay = this.state.pay;
+return {
+subtotal: '$418.00',
+methods: list.map((m) => ({
+...m,
+checked: m.id === pay,
+border: m.id === pay ? '#8A1C1C' : '#E3D9D6',
+pick: () => this.setState({ pay: m.id })
+}))
+};
+}
+}
+</script>
+</body>
+</html>

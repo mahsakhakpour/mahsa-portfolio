@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Help</title>
+<style>body{visibility:hidden}</style>
+<script src="runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#8A1C1C}a:hover{color:#6A1212}
+</style>
+</helmet>
+<div style="width: 760px; height: 390px; display: flex; overflow: hidden; background: #FFFFFF; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #231C1C">
+<div style="width: 676px; flex-shrink: 0; display: flex; flex-direction: column">
+<dc-import name="TopBar" title="Help" back="Welcome.html" hint-size="100%,56px"></dc-import>
+<div style="flex: 1; min-height: 0; box-sizing: border-box; padding: 14px 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="border: 2px solid #E3D9D6">
+<sc-for list="{{ faqs }}" as="item" hint-placeholder-count="4">
+<div style="border-bottom: {{ item.line }}">
+<button type="button" onClick="{{ item.toggle }}" aria-expanded="{{ item.expanded }}" style="width: 100%; height: 46px; box-sizing: border-box; padding: 0 16px; border: none; background: none; display: flex; align-items: center; justify-content: space-between; font-family: inherit; font-size: 14px; font-weight: 700; color: #231C1C; cursor: pointer; text-align: left">{{ item.q }}<span aria-hidden="true" style="font-size: 20px; font-weight: 700; color: #8A1C1C">{{ item.sign }}</span></button>
+<sc-if value="{{ item.open }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 0 16px 12px; font-size: 13px; line-height: 1.5; color: #5E5454">{{ item.a }}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #8A1C1C">Still need help?</span>
+<a href="Help.html" style="height: 44px; padding: 0 22px; box-sizing: border-box; background: #8A1C1C; color: #FFFFFF; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; display: flex; align-items: center; justify-content: center">Contact support</a>
+</div>
+</div>
+</div>
+<dc-import name="Rail" hint-size="84px,390px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":390}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { open: 0 };
+}
+renderVals() {
+const list = [
+{ q: 'How do I capture a room?', a: 'Tap Capture, stand in the middle of the room and slowly turn so the camera sees every wall.' },
+{ q: 'What if the app guesses the wrong room?', a: 'Tap No and pick the right room from the list. You can rename it before you save.' },
+{ q: 'How do I switch between saved spaces?', a: 'Tap the room name at the bottom left of the room view and choose another space.' },
+{ q: 'How does delivery work?', a: 'Each item shows its delivery time. You can follow your order after checkout.' }
+];
+const open = this.state.open;
+return {
+faqs: list.map((f, i) => ({
+...f,
+open: i === open,
+expanded: i === open ? 'true' : 'false',
+sign: i === open ? '−' : '+',
+line: i < list.length - 1 ? '1px solid #E3D9D6' : 'none',
+toggle: () => this.setState({ open: i === open ? -1 : i })
+}))
+};
+}
+}
+</script>
+</body>
+</html>

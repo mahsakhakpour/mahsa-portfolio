@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Top bar</title>
+<style>body{visibility:hidden}</style>
+<script src="runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#8A1C1C}a:hover{color:#6A1212}
+</style>
+</helmet>
+<header style="width: 100%; height: 56px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: center; gap: 8px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #8A1C1C; border-bottom: 2px solid #8A1C1C; background: #FFFFFF">
+<sc-if value="{{ hasBack }}" hint-placeholder-val="{{ true }}">
+<a href="{{ back }}" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #8A1C1C">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M16 12H8M11 8l-4 4 4 4"></path></svg>
+</a>
+</sc-if>
+<sc-if value="{{ noBack }}" hint-placeholder-val="{{ false }}">
+<a href="Menu.html" aria-label="Open menu" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #8A1C1C">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+</a>
+</sc-if>
+<h1 style="margin: 0; font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px">{{ title }}</h1>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title":{"editor":null,"default":"Screen title"},"back":{"editor":null,"default":""},"$preview":{"width":676,"height":56}}'>
+class Component extends DCLogic {
+renderVals() {
+const back = this.props.back ?? '';
+return { title: this.props.title ?? 'Screen title', back: back, hasBack: back !== '', noBack: back === '' };
+}
+}
+</script>
+</body>
+</html>

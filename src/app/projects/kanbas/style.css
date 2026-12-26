@@ -719,14 +719,14 @@ body .kanbas-page.project-page.dark .project-links a.project-btn {
 
 /* ==================== LOGO COLOURS (same styles as the NurKin page) ==================== */
 
-/* Screenshot frames: 4px logo-teal border, 12px corners, soft light
+/* Screenshot frames: 4px Kanbas-red border, 12px corners, soft light
    shadow, no dark padding. Image size and layout are unchanged. */
 body .kanbas-page.project-page > .project-container .project-screenshot-image img,
 body.dark .kanbas-page.project-page > .project-container .project-screenshot-image img,
 body .kanbas-page.project-page.dark > .project-container .project-screenshot-image img {
   padding: 0;
   background: none;
-  border: 4px solid #2FA2A5;
+  border: 4px solid #A72121; /* Kanbas red, sampled from the link text in kanbas-images/module.png */
   border-radius: 12px;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
 }
@@ -860,7 +860,7 @@ body .kanbas-page.project-page.dark > .project-container .project-feature-card.k
 /* ==================== KEY FEATURES GRID ====================
    Cards like the InteriYOUR Case Study Highlights: 2 per row on desktop,
    1 on phones. Each image fills the card width at its own shape (height
-   follows the image; nothing is cropped or stretched) in a 4px logo-teal
+   follows the image; nothing is cropped or stretched) in a 4px Kanbas-red
    frame with 12px corners and a soft shadow, then the title and paragraph.
    No hover scroll. */
 .kanbas-page .kb-feat-grid {
@@ -885,7 +885,7 @@ body .kanbas-page.project-page.dark > .project-container .project-feature-card.k
   margin-bottom: 1.25rem;
   padding: 0;
   background: #ffffff;
-  border: 4px solid #2FA2A5;
+  border: 4px solid #A72121; /* Kanbas red, sampled from the link text in kanbas-images/module.png */
   border-radius: 12px;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
 }

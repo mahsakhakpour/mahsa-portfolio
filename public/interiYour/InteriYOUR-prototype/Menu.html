@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Menu</title>
+<style>body{visibility:hidden}</style>
+<script src="runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#8A1C1C}a:hover{color:#6A1212}
+.hs:hover{background:rgba(255,255,255,0.22)}.hs:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 760px; height: 390px; display: flex; overflow: hidden; background: #FFFFFF; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<div style="width: 676px; height: 390px; flex-shrink: 0; position: relative; overflow: hidden">
+<img src="assets/real-living.jpg" alt="Living room with a grey armchair, grey sofa, wooden coffee table, floor lamp and framed art" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; left: 16px; bottom: 14px; display: flex; flex-direction: column; align-items: flex-start; line-height: 1; color: #8A1C1C; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-shadow: 0 1px 2px rgba(255,255,255,0.6)">
+<span style="font-size: 30px; font-weight: 300; letter-spacing: -1px">interi</span>
+<span style="font-size: 34px; font-weight: 900; letter-spacing: -1.5px; margin-top: -3px">YOUR</span>
+<span style="margin-top: 4px; background: #8A1C1C; color: #FFFFFF; font-size: 8px; font-weight: 700; letter-spacing: 6px; padding: 2px 6px 2px 12px; text-shadow: none">DESIGN</span>
+</div>
+<sc-for list="{{ marks }}" as="m" hint-placeholder-count="7">
+<button type="button" onClick="{{ m.open }}" onMouseEnter="{{ m.open }}" aria-label="{{ m.aria }}" style="position: absolute; left: {{ m.l }}; top: {{ m.t }}; width: 30px; height: 38px; transform: translate(-50%, -100%); border: none; background: none; padding: 0; cursor: pointer; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.35))"><svg aria-hidden="true" width="30" height="38" viewBox="0 0 34 42"><path d="M17 41C17 41 2 25 2 16a15 15 0 0 1 30 0c0 9-15 25-15 25Z" fill="#8A1C1C" stroke="#FFFFFF" stroke-width="2"></path><circle cx="17" cy="16" r="10" fill="#FFFFFF"></circle><text x="17" y="21.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="900" fill="#8A1C1C">?</text></svg></button>
+</sc-for>
+<a href="Room.html" aria-label="Previous space: My kitchen" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,0.9); border: 3px solid #8A1C1C; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #8A1C1C; box-shadow: 0 2px 6px rgba(0,0,0,0.25)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"></path></svg></a>
+<a href="Room.html" aria-label="Next space: My kitchen" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,0.9); border: 3px solid #8A1C1C; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #8A1C1C; box-shadow: 0 2px 6px rgba(0,0,0,0.25)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+<button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuExpanded }}" aria-label="Menu" style="position: absolute; left: 12px; top: 10px; width: 52px; height: 46px; border: none; background: none; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 0 6px; box-sizing: border-box; z-index: 7">
+<span style="height: 6px; border-radius: 3px; background: #8A1C1C; box-shadow: 0 0 0 1px rgba(255,255,255,0.7)"></span><span style="height: 6px; border-radius: 3px; background: #8A1C1C; box-shadow: 0 0 0 1px rgba(255,255,255,0.7)"></span><span style="height: 6px; border-radius: 3px; background: #8A1C1C; box-shadow: 0 0 0 1px rgba(255,255,255,0.7)"></span>
+</button>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ toggleMenu }}" aria-label="Close menu" style="position: absolute; inset: 0; border: none; background: rgba(35,28,28,0.12); cursor: default; z-index: 7"></button>
+<nav aria-label="Menu" style="position: absolute; left: 72px; top: 12px; width: 200px; display: flex; flex-direction: column; gap: 2px; z-index: 8; box-shadow: 0 4px 14px rgba(0,0,0,0.3)">
+<a href="Account.html" style="height: 48px; display: flex; align-items: center; justify-content: center; background: #8A1C1C; color: #FFFFFF; text-decoration: none; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 800; letter-spacing: 2.5px">PROFILE</a>
+<a href="Help.html" style="height: 48px; display: flex; align-items: center; justify-content: center; background: #8A1C1C; color: #FFFFFF; text-decoration: none; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 800; letter-spacing: 2.5px">HELP</a>
+<a href="Account.html" style="height: 48px; display: flex; align-items: center; justify-content: center; background: #8A1C1C; color: #FFFFFF; text-decoration: none; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 800; letter-spacing: 2.5px">SETTINGS</a>
+<a href="LogIn.html" style="height: 48px; display: flex; align-items: center; justify-content: center; background: #8A1C1C; color: #FFFFFF; text-decoration: none; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 800; letter-spacing: 2.5px">LOGOUT</a>
+</nav>
+</sc-if>
+<sc-if value="{{ hasItem }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{ itemName }} details" onMouseLeave="{{ closeItem }}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 440px; height: 236px; box-sizing: border-box; border-radius: 20px; border: 3px solid #FFFFFF; background: rgba(255,255,255,0.95); box-shadow: 0 10px 30px rgba(0,0,0,0.35); display: flex; align-items: center; gap: 18px; padding: 18px 20px; z-index: 9; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: #231C1C">{{ itemName }}</span>
+<span style="font-size: 26px; font-weight: 800; color: #8A1C1C; text-decoration: line-through; text-decoration-thickness: 3px">{{ itemOld }}</span>
+<span style="font-size: 38px; font-weight: 900; color: #8A1C1C; line-height: 1">{{ itemPrice }}</span>
+<span style="font-size: 12px; color: #5E5454; margin-top: 2px">Free delivery in 3 to 5 days</span>
+<div style="display: flex; gap: 8px; margin-top: 8px">
+<a href="Cart.html" style="height: 38px; padding: 0 14px; background: #8A1C1C; color: #FFFFFF; display: flex; align-items: center; gap: 6px; text-decoration: none; font-size: 12px; font-weight: 800; letter-spacing: 1px; white-space: nowrap"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 7H6"></path></svg>ADD TO CART</a>
+<a href="Wishlist.html" aria-label="Save to wish list" style="width: 38px; height: 38px; box-sizing: border-box; border: 2px solid #8A1C1C; color: #8A1C1C; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"></path></svg></a>
+</div>
+</div>
+<div role="img" aria-label="{{ itemName }} photo" style="width: 190px; height: 190px; flex-shrink: 0; border-radius: 14px; border: 2px solid #E3D9D6; box-sizing: border-box; background-image: url(assets/real-living.jpg); background-size: {{ bgSize }}; background-position: {{ bgPos }}; background-color: #FFFFFF"></div>
+<button type="button" onClick="{{ closeItem }}" aria-label="Close" style="position: absolute; top: -14px; right: -14px; width: 32px; height: 32px; border-radius: 50%; border: 2px solid #FFFFFF; background: #8A1C1C; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+</sc-if>
+<div style="position: absolute; left: 32%; bottom: 4%; width: 31%; display: flex; flex-direction: column; gap: 6px; z-index: 5">
+<sc-if value="{{ swOpen }}" hint-placeholder-val="{{ false }}">
+<div role="list" style="display: flex; flex-direction: column; gap: 3px">
+<sc-for list="{{ rooms }}" as="item" hint-placeholder-count="5">
+<a role="listitem" href="{{ item.href }}" style="height: 34px; box-sizing: border-box; padding: 0 10px; border: 2px solid #8A1C1C; background: {{ item.bg }}; color: {{ item.color }}; display: flex; align-items: center; justify-content: space-between; text-decoration: none; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.5px">{{ item.label }}</span>
+<span style="font-size: 9px; font-weight: 700; letter-spacing: 1px; opacity: 0.75">{{ item.note }}</span>
+</a>
+</sc-for>
+</div>
+</sc-if>
+<button type="button" onClick="{{ swToggle }}" aria-expanded="{{ swExpanded }}" aria-label="LIVING ROOM, switch space" style="height: 46px; box-sizing: border-box; border: 2px solid #FFFFFF; background: #8A1C1C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 0.5px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.25)">LIVING ROOM
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="{{ swChevron }}"></path></svg>
+</button>
+</div>
+</div>
+<dc-import name="Rail" hint-size="84px,390px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":390}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { item: -1, menu: true, swOpen: false };
+}
+renderVals() {
+const s = this.state;
+const items = [
+{ name: 'GREY ARMCHAIR', price: '$459.00', old: '$549.00', mx: 0.1615, my: 0.47, zx: 0.2, zy: 0.58, rw: 0.3 },
+{ name: 'FLOOR LAMP', price: '$89.00', old: '$109.00', mx: 0.3462, my: 0.37, zx: 0.35, zy: 0.48, rw: 0.14 },
+{ name: 'WOOD BLINDS', price: '$65.00', old: '$79.00', mx: 0.2333, my: 0.12, zx: 0.19, zy: 0.22, rw: 0.28 },
+{ name: 'WALL ART SET', price: '$149.00', old: '$189.00', mx: 0.7051, my: 0.11, zx: 0.76, zy: 0.24, rw: 0.34 },
+{ name: 'GREY SOFA', price: '$899.00', old: '$1,099.00', mx: 0.6026, my: 0.53, zx: 0.7, zy: 0.64, rw: 0.48 },
+{ name: 'COFFEE TABLE', price: '$129.00', old: '$159.00', mx: 0.4385, my: 0.66, zx: 0.42, zy: 0.78, rw: 0.32 },
+{ name: 'JUTE RUG', price: '$119.00', old: '$149.00', mx: 0.2641, my: 0.86, zx: 0.45, zy: 0.9, rw: 0.52 }
+];
+const it = s.item >= 0 ? items[s.item] : null;
+const D = 186, BW = it ? D / it.rw : 1344, BH = BW * 756 / 1344;
+const rooms = [
+{ label: 'KID’S ROOM', href: 'Camera.html', note: 'CAPTURE' },
+{ label: 'DAD’S DEN', href: 'Camera.html', note: 'CAPTURE' },
+{ label: 'MY KITCHEN', href: 'Room.html', note: '' },
+{ label: 'FOYER', href: 'Camera.html', note: 'CAPTURE' },
+{ label: 'LIVING ROOM', href: 'Living.html', note: '' }
+];
+const sw = {
+swOpen: this.state.swOpen,
+swExpanded: this.state.swOpen ? 'true' : 'false',
+swChevron: this.state.swOpen ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6',
+swToggle: () => this.setState({ swOpen: !this.state.swOpen }),
+rooms: rooms.map((r) => ({
+...r,
+bg: r.label === 'LIVING ROOM' ? '#8A1C1C' : (r.note ? '#F3EFEE' : '#FFFFFF'),
+color: r.label === 'LIVING ROOM' ? '#FFFFFF' : '#8A1C1C'
+}))
+};
+return {
+...sw,
+marks: items.map((m, i) => ({
+l: (m.mx * 100) + '%',
+t: (m.my * 100) + '%',
+aria: 'View ' + m.name.toLowerCase(),
+open: () => this.setState({ item: i, menu: false, swOpen: false })
+})),
+hasItem: !!it,
+itemName: it ? it.name : '',
+itemPrice: it ? it.price : '',
+itemOld: it ? it.old : '',
+bgSize: BW + 'px ' + BH + 'px',
+bgPos: it ? (-(it.zx * BW - D / 2)) + 'px ' + (-(it.zy * BH - D / 2)) + 'px' : '0 0',
+closeItem: () => this.setState({ item: -1 }),
+menuOpen: s.menu,
+menuExpanded: s.menu ? 'true' : 'false',
+toggleMenu: () => this.setState({ menu: !this.state.menu, item: -1 })
+};
+}
+}
+</script>
+</body>
+</html>

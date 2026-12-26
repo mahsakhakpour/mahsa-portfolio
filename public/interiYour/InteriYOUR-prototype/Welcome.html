@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your profile</title>
+<style>body{visibility:hidden}</style>
+<script src="runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#8A1C1C}a:hover{color:#6A1212}
+</style>
+</helmet>
+<div style="width: 760px; height: 390px; display: flex; overflow: hidden; background: #FFFFFF; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #231C1C">
+<div style="width: 676px; flex-shrink: 0; display: flex; flex-direction: column">
+<dc-import name="TopBar" title="Your profile" back="" hint-size="100%,56px"></dc-import>
+<div style="flex: 1; min-height: 0; box-sizing: border-box; padding: 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="flex: 1; display: flex; align-items: center; gap: 36px; padding: 0 12px">
+<div style="width: 220px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="width: 124px; height: 124px; flex-shrink: 0; border-radius: 50%; border: 5px solid #8A1C1C; padding: 3px; background: #FFFFFF; box-sizing: border-box"><img src="assets/iy-mia.jpg" alt="Mia Lee" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block"></div>
+<span style="font-size: 20px; font-weight: 800; text-transform: uppercase; color: #8A1C1C; text-align: center; line-height: 1.1">Mia Lee</span>
+<span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px">Shabby chic</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<a href="Camera.html" style="height: 44px; padding: 0 22px; box-sizing: border-box; background: #8A1C1C; color: #FFFFFF; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; display: flex; align-items: center; justify-content: center">Capture a new space</a>
+<a href="Spaces.html" style="height: 44px; padding: 0 22px; box-sizing: border-box; background: #8A1C1C; color: #FFFFFF; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; display: flex; align-items: center; justify-content: center">My spaces</a>
+<a href="Styles.html" style="height: 44px; padding: 0 22px; box-sizing: border-box; background: #8A1C1C; color: #FFFFFF; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; display: flex; align-items: center; justify-content: center">Styles</a>
+<a href="Account.html" style="height: 44px; padding: 0 22px; box-sizing: border-box; background: #8A1C1C; color: #FFFFFF; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; display: flex; align-items: center; justify-content: center">Account</a>
+<a href="LogIn.html" style="height: 44px; padding: 0 22px; box-sizing: border-box; background: #8A1C1C; color: #FFFFFF; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; display: flex; align-items: center; justify-content: center">Logout</a>
+</div>
+</div>
+</div>
+</div>
+<dc-import name="Rail" hint-size="84px,390px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":390}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

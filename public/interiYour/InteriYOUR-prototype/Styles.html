@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Choose your style</title>
+<style>body{visibility:hidden}</style>
+<script src="runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#8A1C1C}a:hover{color:#6A1212}
+</style>
+</helmet>
+<div style="width: 760px; height: 390px; display: flex; overflow: hidden; background: #FFFFFF; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #231C1C">
+<div style="width: 676px; flex-shrink: 0; display: flex; flex-direction: column">
+<dc-import name="TopBar" title="Choose your style" back="Welcome.html" hint-size="100%,56px"></dc-import>
+<div style="flex: 1; min-height: 0; box-sizing: border-box; padding: 14px 24px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; color: #5E5454">Pick a style and we’ll suggest furniture and colours to match.</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ styles }}" as="item" hint-placeholder-count="8">
+<button type="button" onClick="{{ item.pick }}" aria-pressed="{{ item.pressed }}" style="height: 84px; box-sizing: border-box; padding: 0; border: 2px solid {{ item.border }}; background: #FFFFFF; display: flex; flex-direction: column; cursor: pointer; font-family: inherit">
+<span style="height: 50px; width: 100%; display: flex">
+<span style="flex: 1; background: {{ item.c1 }}"></span>
+<span style="flex: 1; background: {{ item.c2 }}"></span>
+<span style="flex: 1; background: {{ item.c3 }}"></span>
+</span>
+<span style="flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; background: {{ item.bg }}; color: {{ item.color }}; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px">{{ item.label }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 10px">
+<a href="Welcome.html" style="height: 44px; padding: 0 20px; box-sizing: border-box; border: 2px solid #8A1C1C; background: #FFFFFF; color: #8A1C1C; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; display: flex; align-items: center; justify-content: center">Skip for now</a>
+<a href="Welcome.html" style="height: 44px; padding: 0 22px; box-sizing: border-box; background: #8A1C1C; color: #FFFFFF; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; display: flex; align-items: center; justify-content: center">Save my style</a>
+</div>
+</div>
+</div>
+<dc-import name="Rail" hint-size="84px,390px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":390}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { picked: 'shabby' };
+}
+renderVals() {
+const list = [
+{ id: 'modern', label: 'Modern', c1: '#2F3A40', c2: '#C9CED1', c3: '#F4F4F2' },
+{ id: 'shabby', label: 'Shabby chic', c1: '#E9D8D2', c2: '#B9C7C4', c3: '#F7F1EA' },
+{ id: 'scandi', label: 'Scandinavian', c1: '#D8C3A5', c2: '#EAE7E1', c3: '#8A9A8C' },
+{ id: 'industrial', label: 'Industrial', c1: '#3B3B3B', c2: '#8C6A4F', c3: '#BDB5AC' },
+{ id: 'boho', label: 'Boho', c1: '#C0703F', c2: '#E3C08D', c3: '#6E7F5A' },
+{ id: 'midcentury', label: 'Mid-century', c1: '#B5651D', c2: '#2E6F68', c3: '#E8C547' },
+{ id: 'coastal', label: 'Coastal', c1: '#2D5D7B', c2: '#A7C8D8', c3: '#F2EDE4' },
+{ id: 'minimal', label: 'Minimal', c1: '#FFFFFF', c2: '#E5E2DE', c3: '#1F1F1F' }
+];
+const picked = this.state.picked;
+return {
+styles: list.map((s) => ({
+...s,
+pressed: s.id === picked ? 'true' : 'false',
+border: s.id === picked ? '#8A1C1C' : '#E3D9D6',
+bg: s.id === picked ? '#8A1C1C' : '#FFFFFF',
+color: s.id === picked ? '#FFFFFF' : '#8A1C1C',
+pick: () => this.setState({ picked: s.id })
+}))
+};
+}
+}
+</script>
+</body>
+</html>

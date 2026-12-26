@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My kitchen</title>
+<style>body{visibility:hidden}</style>
+<script src="runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#8A1C1C}a:hover{color:#6A1212}
+.hs:hover{background:rgba(255,255,255,0.22)}.hs:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 760px; height: 390px; display: flex; overflow: hidden; background: #FFFFFF; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<div style="width: 676px; height: 390px; flex-shrink: 0; position: relative; overflow: hidden">
+<div style="position: absolute; width: {{ panSize }}; height: {{ panSize }}; left: {{ panLeft }}; top: {{ panTop }}; transition: left 0.35s ease, top 0.35s ease, width 0.35s ease, height 0.35s ease">
+<img src="assets/iy-kitchen-clean-v2.jpg" alt="Kitchen with pendant lamps, a white dining table and item markers" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<sc-for list="{{ marks }}" as="m" hint-placeholder-count="6">
+<button type="button" class="hs" onClick="{{ m.open }}" onMouseEnter="{{ m.open }}" aria-label="{{ m.aria }}" style="position: absolute; left: {{ m.l }}; top: {{ m.t }}; width: 6%; height: 11%; border: none; border-radius: 50%; background: transparent; cursor: pointer; padding: 0"></button>
+</sc-for>
+</div>
+<a href="Menu.html" aria-label="Open menu" style="position: absolute; left: 12px; top: 10px; width: 48px; height: 44px; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 6px; box-sizing: border-box; z-index: 5">
+<span style="height: 5px; background: #8A1C1C; box-shadow: 0 0 0 1px rgba(255,255,255,0.8)"></span><span style="height: 5px; background: #8A1C1C; box-shadow: 0 0 0 1px rgba(255,255,255,0.8)"></span><span style="height: 5px; background: #8A1C1C; box-shadow: 0 0 0 1px rgba(255,255,255,0.8)"></span>
+</a>
+<div style="position: absolute; left: 50%; top: 50%; width: 220px; height: 130px; transform: translate(-50%, -50%); pointer-events: none">
+<div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 40px; padding: 0 18px; border: 2px solid #FFFFFF; border-radius: 8px; background: rgba(255,255,255,0.22); color: #FFFFFF; display: flex; align-items: center; font-size: 17px; font-weight: 800; letter-spacing: 1.5px; text-shadow: 0 1px 3px rgba(0,0,0,0.55); box-shadow: 0 1px 4px rgba(0,0,0,0.25)">SCROLL</div>
+<div style="pointer-events: auto">
+<button type="button" onClick="{{ panUp }}" aria-label="Look up" style="position: absolute; left: 90px; top: 0; width: 40px; height: 40px; border: none; background: none; cursor: pointer; opacity: {{ panUpOp }}; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6))"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+<button type="button" onClick="{{ panDown }}" aria-label="Look down" style="position: absolute; left: 90px; bottom: 0; width: 40px; height: 40px; border: none; background: none; cursor: pointer; opacity: {{ panDownOp }}; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6))"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></button>
+<button type="button" onClick="{{ panLeftBtn }}" aria-label="Look left" style="position: absolute; left: 0; top: 45px; width: 40px; height: 40px; border: none; background: none; cursor: pointer; opacity: {{ panLeftBtnOp }}; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6))"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"></path></svg></button>
+<button type="button" onClick="{{ panRight }}" aria-label="Look right" style="position: absolute; right: 0; top: 45px; width: 40px; height: 40px; border: none; background: none; cursor: pointer; opacity: {{ panRightOp }}; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6))"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button>
+</div>
+</div>
+<sc-if value="{{ hasItem }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{ itemName }} details" onMouseLeave="{{ closeItem }}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 440px; height: 236px; box-sizing: border-box; border-radius: 20px; border: 3px solid #FFFFFF; background: rgba(255,255,255,0.95); box-shadow: 0 10px 30px rgba(0,0,0,0.35); display: flex; align-items: center; gap: 18px; padding: 18px 20px; z-index: 9; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: #231C1C">{{ itemName }}</span>
+<span style="font-size: 26px; font-weight: 800; color: #8A1C1C; text-decoration: line-through; text-decoration-thickness: 3px">{{ itemOld }}</span>
+<span style="font-size: 38px; font-weight: 900; color: #8A1C1C; line-height: 1">{{ itemPrice }}</span>
+<span style="font-size: 12px; color: #5E5454; margin-top: 2px">Free delivery in 3 to 5 days</span>
+<div style="display: flex; gap: 8px; margin-top: 8px">
+<a href="Cart.html" style="height: 38px; padding: 0 14px; background: #8A1C1C; color: #FFFFFF; display: flex; align-items: center; gap: 6px; text-decoration: none; font-size: 12px; font-weight: 800; letter-spacing: 1px; white-space: nowrap"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 7H6"></path></svg>ADD TO CART</a>
+<a href="Wishlist.html" aria-label="Save to wish list" style="width: 38px; height: 38px; box-sizing: border-box; border: 2px solid #8A1C1C; color: #8A1C1C; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"></path></svg></a>
+</div>
+</div>
+<div role="img" aria-label="{{ itemName }} photo" style="width: 190px; height: 190px; flex-shrink: 0; border-radius: 14px; border: 2px solid #E3D9D6; box-sizing: border-box; background-image: url(assets/iy-kitchen-clean-v2.jpg); background-size: {{ bgSize }}; background-position: {{ bgPos }}; background-color: #FFFFFF"></div>
+<button type="button" onClick="{{ closeItem }}" aria-label="Close" style="position: absolute; top: -14px; right: -14px; width: 32px; height: 32px; border-radius: 50%; border: 2px solid #FFFFFF; background: #8A1C1C; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+</sc-if>
+<div style="position: absolute; left: 3%; bottom: 4%; width: 31%; display: flex; flex-direction: column; gap: 6px; z-index: 5">
+<sc-if value="{{ swOpen }}" hint-placeholder-val="{{ false }}">
+<div role="list" style="display: flex; flex-direction: column; gap: 3px">
+<sc-for list="{{ rooms }}" as="item" hint-placeholder-count="5">
+<a role="listitem" href="{{ item.href }}" style="height: 34px; box-sizing: border-box; padding: 0 10px; border: 2px solid #8A1C1C; background: {{ item.bg }}; color: {{ item.color }}; display: flex; align-items: center; justify-content: space-between; text-decoration: none; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.5px">{{ item.label }}</span>
+<span style="font-size: 9px; font-weight: 700; letter-spacing: 1px; opacity: 0.75">{{ item.note }}</span>
+</a>
+</sc-for>
+</div>
+</sc-if>
+<button type="button" onClick="{{ swToggle }}" aria-expanded="{{ swExpanded }}" aria-label="MY KITCHEN, switch space" style="height: 46px; box-sizing: border-box; border: 2px solid #FFFFFF; background: #8A1C1C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 0.5px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.25)">MY KITCHEN
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="{{ swChevron }}"></path></svg>
+</button>
+</div>
+</div>
+<dc-import name="Rail" hint-size="84px,390px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":390}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { dx: 0, dy: 0, item: -1, swOpen: false };
+}
+renderVals() {
+const s = this.state;
+const items = [
+{ name: 'PENDANT LAMP', price: '$64.00', old: '$79.99', zx: 0.49, zy: 0.15, rw: 0.16, mx: 0.39, my: 0.1 },
+{ name: 'WALL CABINET', price: '$210.00', old: '$259.00', zx: 0.66, zy: 0.14, rw: 0.36, mx: 0.8, my: 0.13 },
+{ name: 'PANTRY CABINET', price: '$340.00', old: '$420.00', zx: 0.08, zy: 0.38, rw: 0.22, mx: 0.11, my: 0.3 },
+{ name: 'KETTLE', price: '$49.00', old: '$59.99', zx: 0.81, zy: 0.42, rw: 0.1, mx: 0.76, my: 0.36 },
+{ name: 'DINING CHAIR', price: '$79.00', old: '$99.99', zx: 0.09, zy: 0.8, rw: 0.24, mx: 0.19, my: 0.51 },
+{ name: 'WALL OVEN', price: '$899.00', old: '$1,099.00', zx: 0.68, zy: 0.61, rw: 0.16, mx: 0.75, my: 0.84 }
+];
+const pan = (ax, d) => {
+const next = Math.max(-1, Math.min(1, s[ax] + d));
+this.setState({ [ax]: next });
+};
+const it = s.item >= 0 ? items[s.item] : null;
+const Z = (s.dx || s.dy) ? 1.2 : 1;
+const D = 186, BW = it ? D / it.rw : 676, BH = BW * 390 / 676;
+const rooms = [
+{ label: 'KID’S ROOM', href: 'Camera.html', note: 'CAPTURE' },
+{ label: 'DAD’S DEN', href: 'Camera.html', note: 'CAPTURE' },
+{ label: 'MY KITCHEN', href: 'Room.html', note: '' },
+{ label: 'FOYER', href: 'Camera.html', note: 'CAPTURE' },
+{ label: 'LIVING ROOM', href: 'Living.html', note: '' }
+];
+const sw = {
+swOpen: this.state.swOpen,
+swExpanded: this.state.swOpen ? 'true' : 'false',
+swChevron: this.state.swOpen ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6',
+swToggle: () => this.setState({ swOpen: !this.state.swOpen }),
+rooms: rooms.map((r) => ({
+...r,
+bg: r.label === 'MY KITCHEN' ? '#8A1C1C' : (r.note ? '#F3EFEE' : '#FFFFFF'),
+color: r.label === 'MY KITCHEN' ? '#FFFFFF' : '#8A1C1C'
+}))
+};
+return {
+...sw,
+panSize: (Z * 100) + '%',
+panLeft: Z > 1 ? (-10 - 10 * s.dx) + '%' : '0%',
+panTop: Z > 1 ? (-10 - 10 * s.dy) + '%' : '0%',
+panUp: () => pan('dy', -1),
+panDown: () => pan('dy', 1),
+panLeftBtn: () => pan('dx', -1),
+panRight: () => pan('dx', 1),
+panUpOp: s.dy === -1 ? '0.35' : '1',
+panDownOp: s.dy === 1 ? '0.35' : '1',
+panLeftBtnOp: s.dx === -1 ? '0.35' : '1',
+panRightOp: s.dx === 1 ? '0.35' : '1',
+marks: items.map((m, i) => ({
+l: (m.mx * 100 - 3) + '%',
+t: (m.my * 100 - 5.5) + '%',
+aria: 'View ' + m.name.toLowerCase(),
+open: () => this.setState({ item: i, swOpen: false })
+})),
+hasItem: !!it,
+itemName: it ? it.name : '',
+itemPrice: it ? it.price : '',
+itemOld: it ? it.old : '',
+bgSize: BW + 'px ' + BH + 'px',
+bgPos: it ? (-(it.zx * BW - D / 2)) + 'px ' + (-(it.zy * BH - D / 2)) + 'px' : '0 0',
+closeItem: () => this.setState({ item: -1 })
+};
+}
+}
+</script>
+</body>
+</html>

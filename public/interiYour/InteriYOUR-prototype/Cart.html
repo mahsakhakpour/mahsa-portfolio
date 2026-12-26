@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shopping cart</title>
+<style>body{visibility:hidden}</style>
+<script src="runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#8A1C1C}a:hover{color:#6A1212}
+</style>
+</helmet>
+<div style="width: 760px; height: 390px; display: flex; overflow: hidden; background: #FFFFFF; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #231C1C">
+<div style="width: 676px; flex-shrink: 0; display: flex; flex-direction: column">
+<dc-import name="TopBar" title="Shopping cart" back="Living.html" hint-size="100%,56px"></dc-import>
+<div style="flex: 1; min-height: 0; box-sizing: border-box; padding: 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; border: 2px solid #E3D9D6">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="2">
+<div style="height: 86px; box-sizing: border-box; border-bottom: {{ item.line }}; padding: 0 12px; display: flex; align-items: center; gap: 12px">
+<img data-dc-src="{{ item.img }}" alt="{{ item.name }}" style="width: 58px; height: 58px; flex-shrink: 0; border-radius: 50%; object-fit: cover; border: 3px solid #8A1C1C; box-sizing: border-box; display: block">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px">{{ item.name }}</span>
+<span style="font-size: 13px; color: #5E5454">{{ item.unit }} each</span>
+</div>
+<div style="display: flex; align-items: center; border: 2px solid #8A1C1C">
+<button type="button" onClick="{{ item.dec }}" aria-label="Decrease quantity" style="width: 34px; height: 36px; border: none; background: none; font-size: 18px; font-weight: 700; color: #8A1C1C; cursor: pointer">−</button>
+<span style="width: 22px; text-align: center; font-size: 14px; font-weight: 800">{{ item.qty }}</span>
+<button type="button" onClick="{{ item.inc }}" aria-label="Increase quantity" style="width: 34px; height: 36px; border: none; background: none; font-size: 18px; font-weight: 700; color: #8A1C1C; cursor: pointer">+</button>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="width: 220px; flex-shrink: 0; border: 2px solid #8A1C1C; display: flex; flex-direction: column">
+<span style="height: 34px; background: #8A1C1C; color: #FFFFFF; display: flex; align-items: center; padding: 0 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px">Order summary</span>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #5E5454"><span>Subtotal</span><span>{{ subtotal }}</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #5E5454"><span>Delivery</span><span>Free</span></div>
+<div style="height: 1px; background: #E3D9D6"></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; text-transform: uppercase"><span>Total</span><span style="color: #8A1C1C">{{ subtotal }}</span></div>
+<a href="Checkout.html" style="height: 44px; padding: 0 22px; box-sizing: border-box; background: #8A1C1C; color: #FFFFFF; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; display: flex; align-items: center; justify-content: center">Checkout</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<dc-import name="Rail" hint-size="84px,390px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":390}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { q: [1, 1] };
+}
+renderVals() {
+const base = [
+{ name: 'Striped armchair', img: 'assets/iy-armchair.jpg', price: 289.0 },
+{ name: 'Coffee table', img: 'assets/real-table2.jpg', price: 129.0 }
+];
+const q = this.state.q;
+const set = (i, d) => {
+const next = q.slice();
+next[i] = Math.max(1, next[i] + d);
+this.setState({ q: next });
+};
+const total = base.reduce((sum, b, i) => sum + b.price * q[i], 0);
+return {
+subtotal: '$' + total.toFixed(2),
+items: base.map((b, i) => ({
+name: b.name,
+img: b.img,
+unit: '$' + b.price.toFixed(2),
+qty: q[i],
+line: i < base.length - 1 ? '1px solid #E3D9D6' : 'none',
+dec: () => set(i, -1),
+inc: () => set(i, 1)
+}))
+};
+}
+}
+</script>
+</body>
+</html>
